@@ -12,59 +12,55 @@ import sys
 
 # Per-LCSC verified (rotation_offset_deg, dx_local_mm, dy_local_mm) against
 # EasyEDA / JLCPCB 0-degree footprint origins in KiCad's unrotated local frame
-# (+X right, +Y down).
+# (+X right, +Y down). See docs/research/m7-lcsc-cpl-rotations.md.
 LCSC_CORRECTIONS: dict[str, tuple[float, float, float]] = {
-    "C7434410": (0.0, 0.0, 0.0),  # U1 PY32F071C1BU6TR: VQFN-48 -TL matches KiCad
+    "C7434411": (
+        270.0,
+        0.0,
+        0.0,
+    ),  # U1 PY32F071R1BU6TR: QFN-64 -BL -> +270 deg CCW to TL
+    "C128577": (
+        270.0,
+        0.0,
+        0.0,
+    ),  # U10, U11 MCP23S17T-E/SS: SSOP-28 -BL -> +270 deg CCW to TL
+    "C192893": (270.0, 0.0, 0.0),  # U4 SL2.1A: SOP-16 -BL -> +270 deg CCW to TL
+    "C2977777": (270.0, 0.0, 0.0),  # U8 CH340N: SOP-8 -BL -> +270 deg CCW to TL
+    "C368730": (0.0, 0.0, 0.0),  # Y2 K3A120002010: CRYSTAL-SMD_4P -BL == KiCad
     "C22466350": (270.0, 0.0, 0.0),  # D5 BAT54C: SOT-23-3 -BL -> +270 deg CCW to TL
     "C20615829": (270.0, 0.0, 0.0),  # U5 SRV05-4A: SOT-23-6 -BL -> +270 deg CCW to TL
     "C3021093": (180.0, 0.0, 0.0),  # U2 TPMIC5504-3.3YM5: SOT-23-5 -BR -> +180 deg
     "C970558": (180.0, 0.0, 0.0),  # U3 ST LDL1117S50R: SOT-223-3 -BR -> +180 deg
     "C3113": (180.0, 0.0, 0.0),  # U6 CJ431: SOT-23-3 -BR -> +180 deg
-    "C3235557": (270.0, 0.0, 0.0),  # U7 TI TPS2116DRLR: SOT-583-8 -BL -> +270 deg
-    "C15127": (
-        180.0,
-        0.0,
-        0.0,
-    ),  # historical (removed in R3): AO3401A SOT-23-3 -BR -> +180 deg
+    "C3235557": (270.0, 0.0, 0.0),  # U7, U9 TI TPS2116DRLR: SOT-583-8 -BL -> +270 deg
     "C2894897": (0.0, 0.0, -1.335),  # J2 HC-TYPE-C-16P-01A: pad-box center shift
     "C2297": (0.0, 0.0, 0.0),  # D2 KT-0805G: LED0805-R-RD (K on left == KiCad)
     "C84256": (0.0, 0.0, 0.0),  # D3, D4 NCD0805R1: LED0805-RD (K on left == KiCad)
     "C70590": (0.0, 0.0, 0.0),  # Y1 X322524MOB4SI: CRYSTAL-SMD_4P -BL == KiCad
-    "C318884": (0.0, 0.0, 0.0),  # SW1, SW2, SW3 TS-1187A-B-A-B: SW-SMD_4P -TL == KiCad
+    "C318884": (
+        0.0,
+        0.0,
+        0.0,
+    ),  # SW2, SW3, SW701, SW703 TS-1187A-B-A-B: SW-SMD_4P -TL == KiCad
     "C95872": (
         0.0,
         0.0,
         0.0,
     ),  # D1 M7 (1N4007): SMA_L4.3-W2.6-LS5.2-RD (K=1 left == KiCad)
     "C13585": (0.0, 0.0, 0.0),  # C13 CL31A106KBHNNNE: symmetric 2-pin 1206 MLCC
-    "C347223": (
-        180.0,
-        0.0,
-        0.0,
-    ),  # historical (removed in R3): UMW AMS1117-5.0 SOT-223 -BR -> +180 deg
-    "C6187": (
-        180.0,
-        0.0,
-        0.0,
-    ),  # historical (removed in R3): Basic alt AMS1117-5.0 SOT-223 -BR -> +180 deg
-    "C8020": (
-        0.0,
-        0.0,
-        0.0,
-    ),  # historical (removed in R3): TAJB226K016RNJ CASE-B_3528 == KiCad
-    "C129568": (
-        0.0,
-        0.0,
-        0.0,
-    ),  # historical (removed in R3): CA45-B-16V-22uF-K CASE-B_3528 == KiCad
 }
 
-# Package-prefix fallback when an LCSC code is not listed in LCSC_CORRECTIONS.
-ROTATION_OFFSETS: tuple[tuple[str, float], ...] = (
-    ("QFN-", 90.0),
-    ("SOT-23", 180.0),
-    ("SOT-223", 180.0),
-    ("SOT-583", 270.0),
+# Only non-polarized, symmetric 2-pin passives may default to (0.0, 0.0, 0.0)
+# without an explicit LCSC_CORRECTIONS entry.
+SYMMETRIC_PASSIVE_PREFIXES: tuple[str, ...] = ("R_", "C_", "L_", "Fuse_")
+
+# New M7 LCSC parts requiring visual Pin-1 sign-off in JLCPCB's 3D SMT preview.
+PREVIEW_SIGNOFF_LCSC: tuple[str, ...] = (
+    "C7434411",
+    "C128577",
+    "C192893",
+    "C2977777",
+    "C368730",
 )
 
 SIDE_MAP: dict[str, str] = {
@@ -73,24 +69,33 @@ SIDE_MAP: dict[str, str] = {
 }
 
 
-def rotation_offset_for_package(package: str) -> float:
-    """Return the fallback JLCPCB placement rotation offset for a KiCad footprint name."""
-    pkg = package.strip()
-    for prefix, offset in ROTATION_OFFSETS:
-        if pkg.startswith(prefix):
-            return offset
-    return 0.0
+def is_symmetric_passive_package(package: str) -> bool:
+    """Return True if a KiCad footprint name is a symmetric 2-pin passive."""
+    return package.strip().startswith(SYMMETRIC_PASSIVE_PREFIXES)
 
 
 def correction_for_part(
-    package: str, lcsc: str | None = None
+    package: str,
+    lcsc: str | None = None,
+    designator: str | None = None,
 ) -> tuple[float, float, float]:
-    """Return (rotation_offset_deg, dx_local_mm, dy_local_mm) for a part."""
+    """Return (rotation_offset_deg, dx_local_mm, dy_local_mm) for a part.
+
+    Raises ValueError if a non-passive footprint is not explicitly mapped in
+    LCSC_CORRECTIONS.
+    """
     if lcsc:
         norm = lcsc.strip().upper()
         if norm in LCSC_CORRECTIONS:
             return LCSC_CORRECTIONS[norm]
-    return (rotation_offset_for_package(package), 0.0, 0.0)
+    if is_symmetric_passive_package(package):
+        return (0.0, 0.0, 0.0)
+    who = f" {designator}" if designator else ""
+    raise ValueError(
+        f"Unmapped non-passive part{who} (package={package.strip()!r}, "
+        f"LCSC={lcsc!r}) is missing from LCSC_CORRECTIONS; add a verified "
+        "entry before exporting CPL."
+    )
 
 
 def apply_centroid_offset(
@@ -207,7 +212,9 @@ def convert_rows(
         layer = SIDE_MAP[side_key]
 
         lcsc = bom_lcsc_map.get(designator) if bom_lcsc_map else None
-        rot_offset, dx_local, dy_local = correction_for_part(row["Package"], lcsc)
+        rot_offset, dx_local, dy_local = correction_for_part(
+            row["Package"], lcsc, designator=designator
+        )
         raw_rot = float(row["Rot"])
         rot_str = format_rotation(row["Rot"], rot_offset)
         adj_x, adj_y = apply_centroid_offset(
@@ -283,9 +290,28 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     all_rows = [*front_rows, *back_rows] if args.allow_back else front_rows
-    bom_lcsc_map = read_bom_lcsc_map(args.bom)
-    bom_designators = set(bom_lcsc_map.keys())
-    placements = convert_rows(all_rows, bom_lcsc_map)
+    if not args.allow_back:
+        bottom_in_front = [
+            row["Ref"].strip()
+            for row in front_rows
+            if row["Side"].strip().lower() == "bottom"
+        ]
+        if bottom_in_front:
+            print(
+                f"ERROR: Found {len(bottom_in_front)} Bottom-layer placements in front CSV "
+                f"({', '.join(bottom_in_front)}), which violates the single-sided F.Cu PCBA rule. "
+                "Pass --allow-back to include them.",
+                file=sys.stderr,
+            )
+            return 1
+
+    try:
+        bom_lcsc_map = read_bom_lcsc_map(args.bom)
+        bom_designators = set(bom_lcsc_map.keys())
+        placements = convert_rows(all_rows, bom_lcsc_map)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     cpl_designators = {row[0] for row in placements}
 
     missing_in_cpl = sorted(
@@ -311,6 +337,10 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Wrote {count} SMT placements to {args.output} "
         f"(BOM parity: {count}/{len(bom_designators)}, back SMT: {len(back_rows)})"
+    )
+    print(
+        "PRE-ORDER REMINDER: Visually verify Pin-1 orientations in JLCPCB's 3D SMT "
+        f"assembly preview for: {', '.join(PREVIEW_SIGNOFF_LCSC)}."
     )
     return 0
 

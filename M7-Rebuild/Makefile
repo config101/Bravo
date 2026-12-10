@@ -2,32 +2,34 @@
 .DELETE_ON_ERROR:
 
 KICAD_CLI ?= $(shell command -v kicad-cli 2>/dev/null || echo /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli)
+KICAD_PYTHON ?= /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 PYTHON ?= python3
 VENV_PYTHON ?= .venv/bin/python
+RUFF ?= ruff
+XDG_DATA_HOME ?= /tmp/xdg_data
 
-BOARD := micropetal_uno_r3
+BOARD := bravo_m7
 PCB := $(BOARD).kicad_pcb
 SCH := $(BOARD).kicad_sch
 BOM_SRC := jlcpcb_bom.csv
 
 OUT_DIR ?= production
 GERBER_DIR := $(OUT_DIR)/gerbers
-ARCHIVE := $(OUT_DIR)/MicroPetal_Uno_R3_gerbers.zip
+ARCHIVE := $(OUT_DIR)/Bravo_M7_gerbers.zip
 BOM_OUT := $(OUT_DIR)/bom.csv
 CPL_OUT := $(OUT_DIR)/cpl.csv
 IPC_OUT := $(OUT_DIR)/netlist.ipc
 
-RENDERS_DIR ?= analysis
 IMAGES_DIR ?= docs/images
 IMAGE_FILES := $(IMAGES_DIR)/top-populated.png $(IMAGES_DIR)/top-unpopulated.png $(IMAGES_DIR)/bottom.png
-SILK_SCRIPT := .agents/skills/kicad-silkscreen-markup/scripts/silk_annotator.py
+SILK_SCRIPT := ../.agents/skills/kicad-silkscreen-markup/scripts/silk_annotator.py
 KICAD_TEMPLATE_DIR ?= $(firstword $(wildcard /Applications/KiCad/KiCad.app/Contents/SharedSupport/template /usr/share/kicad/template))
 KICAD_3DMODEL_DIR ?= $(firstword $(wildcard /Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels /usr/share/kicad/3dmodels))
 RENDER_3D_VAR := $(if $(KICAD_3DMODEL_DIR),-D KICAD10_3DMODEL_DIR=$(KICAD_3DMODEL_DIR))
 
 .PHONY: all production gerbers bom cpl ipc \
-	netlist schematic pcb pcb-regen-silk sync sync-diff sync-pcb rebuild \
-	erc drc silk check test images renders clean help
+	netlist schematic pcb rebuild \
+	erc drc silk check test lint images renders clean help
 
 all: production
 
@@ -87,30 +89,17 @@ $(IPC_OUT): $(PCB)
 	"$(KICAD_CLI)" pcb export ipcd356 -o $@ $(PCB)
 
 netlist:
-	$(VENV_PYTHON) micropetal_uno_r3.py
+	$(VENV_PYTHON) $(BOARD).py
 
 schematic:
-	$(VENV_PYTHON) micropetal_uno_r3_sch.py
+	$(VENV_PYTHON) $(BOARD)_sch.py
 
 pcb:
-	$(PYTHON) micropetal_uno_r3_pcb.py
+	"$(KICAD_PYTHON)" $(BOARD)_pcb.py
 	$(MAKE) images
-
-pcb-regen-silk:
-	$(PYTHON) micropetal_uno_r3_pcb.py --regenerate-silk
-	$(MAKE) images
-
-sync:
-	$(PYTHON) sync_pcb_positions.py
-
-sync-diff:
-	$(PYTHON) sync_pcb_positions.py --dry-run
-
-sync-pcb:
-	$(MAKE) sync && $(MAKE) pcb
 
 rebuild:
-	$(MAKE) netlist && $(MAKE) pcb && $(MAKE) production
+	$(MAKE) netlist && $(MAKE) schematic && $(MAKE) pcb && $(MAKE) production
 
 erc:
 	mkdir -p $(OUT_DIR)
@@ -125,7 +114,7 @@ erc:
 			done; \
 		done; \
 	fi; \
-	KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_DATA_HOME="$$tmpcfg/xdg_data" \
+	KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
 		"$(KICAD_CLI)" sch erc --severity-all --format json -o $(OUT_DIR)/erc.json $(SCH); \
 	$(PYTHON) -c 'import json, sys; d = json.load(open("$(OUT_DIR)/erc.json")); vs = [v for s in d.get("sheets", []) for v in s.get("violations", [])]; errs = [v for v in vs if v.get("severity") == "error"]; lib_w = [v for v in vs if v.get("severity") != "error" and v.get("type") in ("lib_symbol_issues", "footprint_link_issues")]; other_w = [v for v in vs if v.get("severity") != "error" and v.get("type") not in ("lib_symbol_issues", "footprint_link_issues")]; print(f"ERC: errors={len(errs)}, warnings={len(other_w)} (embedded/lib notices={len(lib_w)})"); sys.exit(1 if (errs or other_w) else 0)'
 
@@ -142,18 +131,27 @@ drc:
 			done; \
 		done; \
 	fi; \
-	KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_DATA_HOME="$$tmpcfg/xdg_data" \
+	KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
 		"$(KICAD_CLI)" pcb drc --severity-all --refill-zones --schematic-parity --format json \
 		-o $(OUT_DIR)/drc.json $(PCB); \
 	$(PYTHON) -c 'import json, sys; d = json.load(open("$(OUT_DIR)/drc.json")); v = len(d.get("violations", [])); u = len(d.get("unconnected_items", [])); p = len(d.get("schematic_parity", [])); print(f"DRC: violations={v}, unconnected={u}, parity={p}"); sys.exit(1 if (v or u or p) else 0)'
 
 silk:
-	$(PYTHON) $(SILK_SCRIPT) --inspect $(PCB)
+	set -e; \
+	out=$$("$(KICAD_PYTHON)" $(SILK_SCRIPT) --inspect $(PCB) --no-fail); \
+	printf '%s\n' "$$out"; \
+	printf '%s\n' "$$out" | $(PYTHON) -c 'import re, sys; txt = sys.stdin.read(); allowed = {"H701", "H702"}; unl = re.findall(r"^\s*UNLABELED:\s+(\S+)", txt, re.M); bad_unl = [r for r in unl if r not in allowed]; metrics = ["Raw Values on Silk", "Text/shape overlaps", "Keepout/pad hits", "Out-of-bounds", "QR via/track hits", "Tether drift hits", "Split pair hits"]; bad = [f"{m}={int(mo.group(1))}" for m in metrics for mo in [re.search(rf"{re.escape(m)}:\s+(\d+)", txt)] if not mo or int(mo.group(1)) != 0]; sys.exit(0 if (not bad_unl and not bad) else f"Silkscreen check failed: unlabeled={bad_unl}, violations={bad}")'
 
 check: erc drc silk
 
 test:
-	$(PYTHON) -m unittest -v test_r3_tooling.py
+	$(PYTHON) -m unittest -v test_m7_tooling.py
+
+lint:
+	$(RUFF) check .
+	$(RUFF) format --check .
+	$(RUFF) check --target-version py39 $(BOARD)_pcb.py
+	$(RUFF) format --check $(BOARD)_pcb.py
 
 images: $(IMAGE_FILES)
 
@@ -163,11 +161,10 @@ $(IMAGES_DIR)/top-populated.png: $(PCB)
 	tmpcfg=$$(mktemp -d); \
 	trap 'rm -rf "$$tmpcfg"' EXIT; \
 	sed \
-		-e 's|QFN-48-1EP_6x6mm_P0\.4mm_EP4\.4x4\.4mm\.step|UQFN-48-1EP_6x6mm_P0.4mm_EP4.45x4.45mm.step|g' \
 		-e 's|USB_C_Receptacle_HCTL_HC-TYPE-C-16P-01A\.step|USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step|g' \
 		$(PCB) > "$$tmpcfg/$(PCB)"; \
 	[ -f $(BOARD).kicad_pro ] && cp $(BOARD).kicad_pro "$$tmpcfg/$(BOARD).kicad_pro" || true; \
-	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$$tmpcfg/data" \
+	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
 		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_pcb_editor $(RENDER_3D_VAR) -o $@ "$$tmpcfg/$(PCB)"
 
 $(IMAGES_DIR)/top-unpopulated.png: $(PCB)
@@ -178,7 +175,7 @@ $(IMAGES_DIR)/top-unpopulated.png: $(PCB)
 	mkdir -p "$$tmpcfg/no3d"; \
 	cp $(PCB) "$$tmpcfg/$(PCB)"; \
 	[ -f $(BOARD).kicad_pro ] && cp $(BOARD).kicad_pro "$$tmpcfg/$(BOARD).kicad_pro" || true; \
-	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$$tmpcfg/data" \
+	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
 		"$(KICAD_CLI)" pcb render --side top --width 1600 --height 1200 --quality high --preset follow_pcb_editor -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ "$$tmpcfg/$(PCB)"
 
 $(IMAGES_DIR)/bottom.png: $(PCB)
@@ -189,37 +186,30 @@ $(IMAGES_DIR)/bottom.png: $(PCB)
 	mkdir -p "$$tmpcfg/no3d"; \
 	cp $(PCB) "$$tmpcfg/$(PCB)"; \
 	[ -f $(BOARD).kicad_pro ] && cp $(BOARD).kicad_pro "$$tmpcfg/$(BOARD).kicad_pro" || true; \
-	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$$tmpcfg/data" \
+	HOME="$$tmpcfg" KICAD_CONFIG_HOME="$$tmpcfg" XDG_CONFIG_HOME="$$tmpcfg" XDG_CACHE_HOME="$$tmpcfg/cache" XDG_DATA_HOME="$(XDG_DATA_HOME)" \
 		"$(KICAD_CLI)" pcb render --side bottom --width 1600 --height 1200 --quality high --preset follow_pcb_editor -D KICAD10_3DMODEL_DIR="$$tmpcfg/no3d" -o $@ "$$tmpcfg/$(PCB)"
 
 renders: images
-	mkdir -p $(RENDERS_DIR)
-	cp $(IMAGES_DIR)/top-populated.png $(RENDERS_DIR)/r3_top_populated.png
-	cp $(IMAGES_DIR)/top-unpopulated.png $(RENDERS_DIR)/r3_top.png
-	cp $(IMAGES_DIR)/bottom.png $(RENDERS_DIR)/r3_bottom.png
 	"$(KICAD_CLI)" sch export pdf -o $(BOARD).pdf $(SCH)
 
 clean:
 	rm -rf $(OUT_DIR)
 
 help:
-	@echo "MicroPetal Uno R3 Manufacturing Targets:"
+	@echo "Bravo M7 Manufacturing Targets:"
 	@echo "  production (default)  Build Gerbers zip, JLCPCB BOM/CPL CSVs, and IPC-D-356 netlist in $(OUT_DIR)/"
 	@echo "  gerbers               Export 9 Protel Gerbers + Excellon drills/maps and zip archive"
 	@echo "  bom                   Copy verified JLCPCB BOM to $(BOM_OUT)"
 	@echo "  cpl                   Export JLCPCB CPL with rotation offsets and BOM parity check"
 	@echo "  ipc                   Export IPC-D-356 test netlist to $(IPC_OUT)"
 	@echo "  check                 Run KiCad ERC, DRC (--schematic-parity), and silkscreen audit"
-	@echo "  test                  Run Rev R3 tooling and pre-fab regression tests (test_r3_tooling.py)"
+	@echo "  test                  Run Bravo M7 tooling and pre-fab regression tests (test_m7_tooling.py)"
+	@echo "  lint                  Run ruff check and ruff format --check (py39 on bravo_m7_pcb.py)"
 	@echo "  erc / drc / silk      Run individual verification checks"
-	@echo "  images                Refresh README top/bottom board renders in $(IMAGES_DIR)/"
-	@echo "  renders               Refresh $(IMAGES_DIR)/, copy PNGs to $(RENDERS_DIR)/, and export schematic PDF"
-	@echo "  netlist               Regenerate SKiDL netlist, BOM, schematic, and PDF (uses .venv)"
+	@echo "  images                Refresh top/bottom 3D board renders in $(IMAGES_DIR)/"
+	@echo "  renders               Refresh $(IMAGES_DIR)/ and export schematic PDF ($(BOARD).pdf)"
+	@echo "  netlist               Regenerate SKiDL netlist and BOM (uses .venv)"
 	@echo "  schematic             Regenerate clean wired KiCad schematic (uses .venv)"
-	@echo "  pcb                   Regenerate routed KiCad PCB from netlist (uses silk_layout.json) and refresh $(IMAGES_DIR)/"
-	@echo "  pcb-regen-silk        Regenerate PCB, rebuild silk_layout.json procedurally, and refresh $(IMAGES_DIR)/"
-	@echo "  sync                  Sync KiCad PCB footprint positions, QR box & silkscreen into Python/JSON"
-	@echo "  sync-diff             Preview sync diffs without modifying files"
-	@echo "  sync-pcb              Sync PCB positions/silkscreen then re-route and regenerate PCB"
-	@echo "  rebuild               Run netlist -> pcb -> production end-to-end"
+	@echo "  pcb                   Regenerate routed KiCad PCB from netlist and refresh $(IMAGES_DIR)/"
+	@echo "  rebuild               Run netlist -> schematic -> pcb -> production end-to-end"
 	@echo "  clean                 Remove $(OUT_DIR) outputs"

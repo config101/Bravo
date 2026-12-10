@@ -1,3 +1,10 @@
 # Python
 __pycache__/
 .venv/
+.ruff_cache/
+
+# KiCad & SKiDL transient outputs
+*.erc
+*.log
+M7-Rebuild/production/gerbers/
+M7-Rebuild/production/*.json
