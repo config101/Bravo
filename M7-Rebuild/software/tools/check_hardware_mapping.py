@@ -1,27 +1,186 @@
 #!/usr/bin/env python3
-"""Check Rev R1/R3 board tables, variants, mirrored examples, vectors, and CAD netlist."""
+"""Check MicroPetal R1/R3 and Bravo M7 board tables, variants, examples, vectors, and CAD netlist."""
+
+from __future__ import annotations
 
 import argparse
+import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+EXPECTED_BRAVO_M7_NATIVE_PINS: list[str] = [
+    # 0..10 (GPIOB)
+    "PB0",
+    "PB1",
+    "PB2",
+    "PB3",
+    "PB4",
+    "PB10",
+    "PB11",
+    "PB12",
+    "PB13",
+    "PB14",
+    "PB15",
+    # 11..22 (GPIOA)
+    "PA0",
+    "PA1",
+    "PA2",
+    "PA3",
+    "PA4",
+    "PA5",
+    "PA6",
+    "PA7",
+    "PA8",
+    "PA9",
+    "PA10",
+    "PA15",
+    # 23..38 (GPIOC)
+    "PC0",
+    "PC1",
+    "PC2",
+    "PC3",
+    "PC4",
+    "PC5",
+    "PC6",
+    "PC7",
+    "PC8",
+    "PC9",
+    "PC10",
+    "PC11",
+    "PC12",
+    "PC13",
+    "PC14",
+    "PC15",
+    # 39..44 (GPIOF)
+    "PF3",
+    "PF4",
+    "PF5",
+    "PF6",
+    "PF7",
+    "PF9",
+]
+
+# Expected U1 pin -> net name (with leading '/' stripped) for all 45 native pins.
+EXPECTED_M7_U1_NETS: dict[str, str] = {
+    "PB0": "MCU_UART_RX",
+    "PB1": "#AO",
+    "PB2": "MCU_UART_TX",
+    "PB3": "#BI",
+    "PB4": "#BO",
+    "PB10": "SPI_CS_ADD",
+    "PB11": "MCP_NRST",
+    "PB12": "SPI_CS_AB",
+    "PB13": "SPI2_SCK",
+    "PB14": "SPI2_MISO",
+    "PB15": "SPI2_MOSI",
+    "PA0": "CO",
+    "PA1": "CEME",
+    "PA2": "TR",
+    "PA3": "#IC",
+    "PA4": "#EO",
+    "PA5": "HI",
+    "PA6": "MI",
+    "PA7": "RI",
+    "PA8": "BUS3",
+    "PA9": "BUS2",
+    "PA10": "BUS1",
+    "PA15": "CLK",
+    "PC0": "FLZ",
+    "PC1": "FLN",
+    "PC2": "FLC",
+    "PC3": "CI",
+    "PC4": "#RO",
+    "PC5": "#AI",
+    "PC6": "BUS7",
+    "PC7": "BUS6",
+    "PC8": "BUS5",
+    "PC9": "BUS4",
+    "PC10": "RX",
+    "PC11": "TX",
+    "PC12": "MCU_SYSRST",
+    "PC13": "TO",
+    "PC14": "TI",
+    "PC15": "#HI",
+    "PF3": "EC",
+    "PF4": "ES",
+    "PF5": "BUS0",
+    "PF6": "CLK_OUT",
+    "PF7": "MANUAL_CLK",
+    "PF9": "LED_STATUS",
+}
+
+EXPECTED_BRAVO_CONSTANTS: dict[str, int] = {
+    "BRAVO_NAO": 1,
+    "BRAVO_NBI": 3,
+    "BRAVO_NBO": 4,
+    "BRAVO_CO": 11,
+    "BRAVO_CEME": 12,
+    "BRAVO_TR": 13,
+    "BRAVO_NIC": 14,
+    "BRAVO_NEO": 15,
+    "BRAVO_HI": 16,
+    "BRAVO_MI": 17,
+    "BRAVO_RI": 18,
+    "BRAVO_BUS3": 19,
+    "BRAVO_BUS2": 20,
+    "BRAVO_BUS1": 21,
+    "BRAVO_CLK_IN": 22,
+    "BRAVO_FLZ": 23,
+    "BRAVO_FLN": 24,
+    "BRAVO_FLC": 25,
+    "BRAVO_CI": 26,
+    "BRAVO_NRO": 27,
+    "BRAVO_NAI": 28,
+    "BRAVO_BUS7": 29,
+    "BRAVO_BUS6": 30,
+    "BRAVO_BUS5": 31,
+    "BRAVO_BUS4": 32,
+    "BRAVO_UART_RX": 33,
+    "BRAVO_UART_TX": 34,
+    "BRAVO_NRST": 35,
+    "BRAVO_TO": 36,
+    "BRAVO_TI": 37,
+    "BRAVO_NHI": 38,
+    "BRAVO_EC": 39,
+    "BRAVO_ES": 40,
+    "BRAVO_BUS0": 41,
+    "BRAVO_CLK_OUT": 42,
+    "BRAVO_MANUAL_CLK": 43,
+    **{f"BRAVO_A{i}": 45 + i for i in range(8)},
+    **{f"BRAVO_B{i}": 53 + i for i in range(8)},
+    **{f"BRAVO_ADD{i}": 61 + i for i in range(16)},
+}
 
 
 def _parse_pins(text: str) -> list[str]:
     return [
         f"P{port}{bit}"
-        for port, bit in re.findall(r"\{GPIO([AB]),\s*1\s*<<\s*(\d+)\}", text)
+        for port, bit in re.findall(r"\{GPIO([ABCF]),\s*1\s*<<\s*(\d+)\}", text)
     ]
 
 
 def _check_wiring_tables(core: Path, expected_r1: list[str]) -> None:
     wiring = (core / "wiring.cpp").read_text()
 
-    # 1. boardPins[] validation (R1 base + R3 #ifdef PA8 addition)
+    # 1. boardPins[] validation (Bravo M7 45-pin + R1/R3 #ifdef PA8 addition)
     board_block = wiring.split("static int")[0]
+    m7_m = re.search(
+        r"#ifdef\s+ARDUINO_BRAVO_M7\b(.*?)#else\b(.*?)#endif\s*$",
+        board_block.strip(),
+        re.DOTALL,
+    )
+    assert m7_m, "Missing #ifdef ARDUINO_BRAVO_M7 ... #else ... #endif in boardPins[]"
+    actual_m7 = _parse_pins(m7_m.group(1))
+    assert actual_m7 == EXPECTED_BRAVO_M7_NATIVE_PINS, (
+        actual_m7,
+        EXPECTED_BRAVO_M7_NATIVE_PINS,
+    )
+
+    uno_block = m7_m.group(2)
     m = re.search(
         r"(.*?)#ifdef\s+ARDUINO_MICROPETAL_UNO_R3\b(.*?)#endif(.*)",
-        board_block,
+        uno_block,
         re.DOTALL,
     )
     assert m, "Missing #ifdef ARDUINO_MICROPETAL_UNO_R3 block in boardPins[]"
@@ -75,13 +234,95 @@ def _check_variants(root: Path) -> None:
         assert not ld.is_symlink(), f"{name}: linker.ld must not be a symlink"
         assert "128K" in ld.read_text(), f"{name}: linker.ld missing 128K"
 
+    # Bravo M7 variant checks
+    m7_dir = variants / "bravo_m7"
+    m7_pins = (m7_dir / "pins_arduino.h").read_text()
+    for macro, expected_val in [
+        ("NUM_NATIVE_PINS", "45"),
+        ("NUM_DIGITAL_PINS", "77"),
+        ("NUM_ANALOG_INPUTS", "0"),
+        ("LED_BUILTIN", "44"),
+        ("LED_ON", "LOW"),
+        ("LED_OFF", "HIGH"),
+        ("BUTTON_BUILTIN", "43"),
+        ("BUTTON_ACTIVE_HIGH", "1"),
+        ("PIN_SERIAL_RX", "0"),
+        ("PIN_SERIAL_TX", "2"),
+    ]:
+        assert re.search(
+            rf"^#define\s+{macro}\s+{expected_val}\b", m7_pins, re.MULTILINE
+        ), f"bravo_m7: expected #define {macro} {expected_val}"
+
+    m7_pwm = re.search(
+        r"^#define\s+digitalPinHasPWM\(p\)\s+(.+)$", m7_pins, re.MULTILINE
+    )
+    assert m7_pwm and "false" in m7_pwm.group(1), (
+        "bravo_m7: digitalPinHasPWM must be false"
+    )
+
+    for forbidden in ("A0", "SDA", "SCL", "MOSI", "MISO", "SCK", "SS"):
+        assert not re.search(
+            rf"\b(?:const\s+uint8_t|#define)\s+{forbidden}\b", m7_pins
+        ), f"bravo_m7 pins_arduino.h must omit bare {forbidden}"
+
+    m7_ld = m7_dir / "linker.ld"
+    assert m7_ld.is_file() and not m7_ld.is_symlink(), (
+        "bravo_m7: linker.ld must be a regular file"
+    )
+    assert "128K" in m7_ld.read_text(), "bravo_m7: linker.ld missing 128K"
+
+
+def _check_bravo_m7_header_and_manifests(root: Path) -> None:
+    hdr = (
+        root / "hardware/micropetal/py32/libraries/BravoM7/src/BravoM7.h"
+    ).read_text()
+    observed = {
+        name: int(val)
+        for name, val in re.findall(
+            r"constexpr\s+uint8_t\s+(BRAVO_[A-Z0-9_]+)\s*=\s*(\d+)\s*;", hdr
+        )
+    }
+    for name, want in EXPECTED_BRAVO_CONSTANTS.items():
+        assert observed.get(name) == want, (
+            f"BravoM7.h mismatch for {name}: got {observed.get(name)}, want {want}"
+        )
+
+    boards_txt = (root / "hardware/micropetal/py32/boards.txt").read_text()
+    for key, val in [
+        ("bravo_m7.build.board", "BRAVO_M7"),
+        ("bravo_m7.build.variant", "bravo_m7"),
+        ("bravo_m7.build.f_cpu", "72000000L"),
+        ("bravo_m7.build.hse_value", "24000000"),
+        ("bravo_m7.upload.maximum_size", "131072"),
+        ("bravo_m7.upload.maximum_data_size", "16384"),
+    ]:
+        assert re.search(
+            rf"^{re.escape(key)}={re.escape(val)}$", boards_txt, re.MULTILINE
+        ), f"boards.txt missing {key}={val}"
+    for clk in ("72mhz", "48mhz", "24mhz", "8mhz"):
+        assert f"bravo_m7.menu.clock.{clk}.build.f_cpu=" in boards_txt, (
+            f"boards.txt missing bravo_m7 clock menu {clk}"
+        )
+
+    pio_json = json.loads((root / "platform/boards/bravo_m7.json").read_text())
+    assert pio_json["build"]["board"] == "BRAVO_M7"
+    assert pio_json["build"]["variant"] == "bravo_m7"
+    assert pio_json["build"]["f_cpu"] == "72000000L"
+    assert pio_json["build"]["hse_value"] == 24000000
+    assert pio_json["upload"]["maximum_size"] == 131072
+    assert pio_json["upload"]["maximum_ram_size"] == 16384
+
 
 def _check_mirrored_examples(root: Path) -> None:
     ex_dir = root / "examples"
     lib_ex_dir = root / "hardware/micropetal/py32/libraries/MicroPetal/examples"
-    ex_files = sorted(p.relative_to(ex_dir) for p in ex_dir.glob("*/*.ino"))
+    ex_files = sorted(
+        p.relative_to(ex_dir)
+        for p in ex_dir.glob("*/*.ino")
+        if not p.parent.name.startswith("Bravo_")
+    )
     lib_files = sorted(p.relative_to(lib_ex_dir) for p in lib_ex_dir.glob("*/*.ino"))
-    assert ex_files, "No example .ino files found"
+    assert ex_files, "No generic MicroPetal example .ino files found"
     assert ex_files == lib_files, f"Example set mismatch: {ex_files} != {lib_files}"
     for rel in ex_files:
         assert (ex_dir / rel).read_bytes() == (lib_ex_dir / rel).read_bytes(), (
@@ -104,7 +345,102 @@ def _check_vectors(core: Path) -> None:
     assert entries[0] == "_estack" and entries[1] == "Reset_Handler"
 
 
+def _strip_net_slash(name: str) -> str:
+    return name.removeprefix("/")
+
+
+def _check_netlist_bravo_m7(cad: Path) -> None:
+    xml_root = ET.parse(cad).getroot()
+    nets = xml_root.findall("./nets/net")
+    comps = {
+        c.get("ref"): (c.findtext("value") or "")
+        for c in xml_root.findall("./components/comp")
+    }
+
+    # Map ref -> pinfunction_prefix -> net_name (stripped)
+    pin_nets: dict[str, dict[str, str]] = {}
+    ref_nets: dict[str, set[str]] = {}
+    net_refs: dict[str, set[str]] = {}
+    for net in nets:
+        nname = _strip_net_slash(net.get("name") or "")
+        for node in net:
+            ref = node.get("ref") or ""
+            pf = (node.get("pinfunction") or "").split("_")[0]
+            pin_nets.setdefault(ref, {})[pf] = nname
+            ref_nets.setdefault(ref, set()).add(nname)
+            net_refs.setdefault(nname, set()).add(ref)
+
+    # 1. All 45 native U1 pins
+    u1_pins = pin_nets.get("U1", {})
+    for mcu_pin, want_net in EXPECTED_M7_U1_NETS.items():
+        got = u1_pins.get(mcu_pin)
+        assert got == want_net, f"U1.{mcu_pin}: got net {got!r}, want {want_net!r}"
+
+    # Verify series resistors R33 (CLK_OUT -> CLK) and R34 (MCU_SYSRST -> #RST)
+    assert ref_nets.get("R33") == {"CLK_OUT", "CLK"}, ref_nets.get("R33")
+    assert ref_nets.get("R34") == {"MCU_SYSRST", "#RST"}, ref_nets.get("R34")
+
+    # 2. U10 (MCP23S17, addr 000, CS=PB12) & U11 (MCP23S17, addr 001, CS=PB10)
+    u10_pins = pin_nets.get("U10", {})
+    for i in range(8):
+        assert u10_pins.get(f"GPA{i}") == f"A{i}", (i, u10_pins.get(f"GPA{i}"))
+        assert u10_pins.get(f"GPB{i}") == f"B{i}", (i, u10_pins.get(f"GPB{i}"))
+    assert u10_pins.get("A0") == "GND"
+    assert u10_pins.get("A1") == "GND"
+    assert u10_pins.get("A2") == "GND"
+    assert u10_pins.get("~{CS}") == "SPI_CS_AB"
+    assert u10_pins.get("~{RESET}") == "MCP_NRST"
+    assert u10_pins.get("SCK") == "SPI2_SCK"
+    assert u10_pins.get("SI") == "SPI2_MOSI"
+    assert u10_pins.get("SO") == "SPI2_MISO"
+
+    u11_pins = pin_nets.get("U11", {})
+    for i in range(8):
+        assert u11_pins.get(f"GPA{i}") == f"ADD{i}", (i, u11_pins.get(f"GPA{i}"))
+        assert u11_pins.get(f"GPB{i}") == f"ADD{i + 8}", (i, u11_pins.get(f"GPB{i}"))
+    assert u11_pins.get("A0") == "+5V"
+    assert u11_pins.get("A1") == "GND"
+    assert u11_pins.get("A2") == "GND"
+    assert u11_pins.get("~{CS}") == "SPI_CS_ADD"
+    assert u11_pins.get("~{RESET}") == "MCP_NRST"
+    assert u11_pins.get("SCK") == "SPI2_SCK"
+    assert u11_pins.get("SI") == "SPI2_MOSI"
+    assert u11_pins.get("SO") == "SPI2_MISO"
+
+    # 3. Crystals Y1 (24 MHz on U1 PF0/PF1) and Y2 (12 MHz on U4 SL2.1A)
+    assert "24MHz" in comps.get("Y1", ""), comps.get("Y1")
+    y1_nets = ref_nets.get("Y1", set()) - {"GND"}
+    assert {u1_pins.get("PF0"), u1_pins.get("PF1")} == y1_nets, (
+        y1_nets,
+        u1_pins.get("PF0"),
+        u1_pins.get("PF1"),
+    )
+
+    assert "12MHz" in comps.get("Y2", ""), comps.get("Y2")
+    y2_nets = ref_nets.get("Y2", set()) - {"GND"}
+    assert len(y2_nets) == 2 and all("U4" in net_refs.get(n, set()) for n in y2_nets), (
+        f"Expected Y2 12 MHz crystal connected to U4 (SL2.1A): {y2_nets}"
+    )
+
+    # 4. Switches: SW2 (NRST), SW3 (BOOT0 via R4), SW701 (PF7 MANUAL_CLK), SW703 (#RST)
+    assert u1_pins.get("PF2-NRST") in ref_nets.get("SW2", set()), ref_nets.get("SW2")
+    assert "SW3" in comps and "R4" in comps
+    boot_net = u1_pins.get("PF8-BOOT0")
+    assert boot_net and "R4" in net_refs.get(boot_net, set()), (
+        f"Expected R4 connected to U1 PF8-BOOT0 ({boot_net})"
+    )
+    assert (ref_nets.get("SW3", set()) - {"+5V"}) & ref_nets.get("R4", set()), (
+        "Expected SW3 connected to R4 -> PF8-BOOT0"
+    )
+    assert "MANUAL_CLK" in ref_nets.get("SW701", set()), ref_nets.get("SW701")
+    assert "#RST" in ref_nets.get("SW703", set()), ref_nets.get("SW703")
+
+
 def _check_netlist(cad: Path, expected_r1: list[str], rev: str) -> None:
+    if rev == "bravo_m7":
+        _check_netlist_bravo_m7(cad)
+        return
+
     xml_root = ET.parse(cad).getroot()
     nets = xml_root.findall("./nets/net")
     header = {str(i): "D" + str(i - 15) for i in range(15, 29)}
@@ -231,7 +567,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--rev",
-        choices=["r3", "r1"],
+        choices=["r3", "r1", "bravo_m7"],
         default="r3",
         help="Hardware revision for netlist checks (default: r3)",
     )
@@ -239,6 +575,7 @@ def main() -> None:
 
     _check_wiring_tables(core, expected_r1)
     _check_variants(root)
+    _check_bravo_m7_header_and_manifests(root)
     _check_mirrored_examples(root)
     _check_vectors(core)
 
@@ -252,8 +589,8 @@ def main() -> None:
         cad_note = "no XML netlist provided"
 
     print(
-        "PASS: R1 (24-pin) & R3 (25-pin + D8 PWM) core/variants, mirrored examples, "
-        f"32 F071 peripheral IRQ slots ({cad_note})"
+        "PASS: R1 (24-pin), R3 (25-pin + D8 PWM), and Bravo M7 (45 native + 32 MCP23S17) "
+        f"core/variants, manifests, mirrored examples, 32 F071 IRQ slots ({cad_note})"
     )
 
 

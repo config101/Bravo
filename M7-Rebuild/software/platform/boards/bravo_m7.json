@@ -1,0 +1,25 @@
+{
+  "name": "Bravo M7 Controller",
+  "vendor": "Bravo",
+  "url": "https://github.com/domesticmouse/Bravo",
+  "frameworks": [
+    "arduino"
+  ],
+  "build": {
+    "core": "micropetal",
+    "variant": "bravo_m7",
+    "board": "BRAVO_M7",
+    "cpu": "cortex-m0plus",
+    "mcu": "py32f071r1bu6",
+    "f_cpu": "72000000L",
+    "hse_value": 24000000
+  },
+  "upload": {
+    "maximum_size": 131072,
+    "maximum_ram_size": 16384,
+    "protocol": "custom",
+    "protocols": [
+      "custom"
+    ]
+  }
+}

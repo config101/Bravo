@@ -46,7 +46,7 @@ void loop() {
   bool hse_rdy = (RCC->CR & RCC_CR_HSERDY) != 0;
   bool hse_active = (sws == RCC_CFGR_SWS_HSE) ||
                     (sws == RCC_CFGR_SWS_PLL && pllsrc == RCC_PLLCFGR_PLLSRC_HSE);
-#if defined(ARDUINO_MICROPETAL_UNO_R3) && (F_CPU != 8000000L)
+#if (defined(ARDUINO_MICROPETAL_UNO_R3) || defined(ARDUINO_BRAVO_M7)) && (F_CPU != 8000000L)
   bool expect_hse = true;
 #else
   bool expect_hse = false;
