@@ -110,6 +110,9 @@ HIGH_CURRENT_TRUNK_REFS = {
 QR_RECT_MM = (116.0, 76.0, 121.0, 81.0)
 REPO_URL = "https://github.com/domesticmouse/Bravo"
 
+# U3 (LDL1117S50R SOT-223) dual-sided LDO_5V thermal heatsink pour bounds (mm)
+U3_HEATSINK_RECT_MM = (27.20, 16.00, 36.80, 29.00)
+
 # Precomputed PathFinder grid-offset neighborhoods (step = 0.25 mm)
 PF_TRACK_OFFSETS: tuple[tuple[int, int], ...] = (
     (0, 0),
@@ -1337,11 +1340,12 @@ class _PathFinderRouter:
 def _pour_gnd_zones(
     board: pcbnew.BOARD,
     gnd_net: pcbnew.NETINFO_ITEM,
+    ldo_5v_net: pcbnew.NETINFO_ITEM,
     router: tpl.GridRouter,
     edge_clearance: float = EDGE_CLEARANCE,
     clearance: float = CLEARANCE,
 ) -> None:
-    """Add F.Cu/B.Cu GND zones matching the T-shaped outline and stitch small islands."""
+    """Add U3 LDO_5V thermal heatsink pour, F.Cu/B.Cu GND pours, and void stitching."""
     ec = edge_clearance
     cm = MAIN_CORNER_R + ec * 0.5
     ct = TAB_CORNER_R + ec * 0.5
@@ -1361,30 +1365,55 @@ def _pour_gnd_zones(
         (BOARD_X0 + ec, BOARD_MAIN_Y1 - cm),
         (BOARD_X0 + ec, BOARD_Y0 + cm),
     )
+
+    # 1. Dual-sided LDO_5V thermal heatsink pour around U3 (LDL1117S50R tab Pin 2)
+    hx0, hy0, hx1, hy1 = U3_HEATSINK_RECT_MM
+    hs_poly = ((hx0, hy0), (hx1, hy0), (hx1, hy1), (hx0, hy1))
+    hs_zones: list[pcbnew.ZONE] = []
+    for layer_id in (pcbnew.F_Cu, pcbnew.B_Cu):
+        hz = pcbnew.ZONE(board)
+        hz.SetLayer(layer_id)
+        hz.SetNet(ldo_5v_net)
+        hz.SetAssignedPriority(1)
+        hz.SetLocalClearance(pcbnew.FromMM(0.20))
+        hz.SetMinThickness(pcbnew.FromMM(0.25))
+        hz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        if hasattr(pcbnew, "ISLAND_REMOVAL_MODE_ALWAYS"):
+            hz.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        outline = hz.Outline()
+        outline.NewOutline()
+        for px, py in hs_poly:
+            outline.Append(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
+        board.Add(hz)
+        hs_zones.append(hz)
+
+    # 2. Board-wide F.Cu / B.Cu GND zones (start with NEVER to discover fillable voids)
+    gnd_zones: list[pcbnew.ZONE] = []
     for layer_id in (pcbnew.F_Cu, pcbnew.B_Cu):
         zone = pcbnew.ZONE(board)
         zone.SetLayer(layer_id)
         zone.SetNet(gnd_net)
+        zone.SetAssignedPriority(0)
         zone.SetLocalClearance(pcbnew.FromMM(clearance))
         zone.SetMinThickness(pcbnew.FromMM(0.25))
         zone.SetThermalReliefGap(pcbnew.FromMM(0.20))
         zone.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.25))
         zone.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
-        if hasattr(pcbnew, "ISLAND_REMOVAL_MODE_ALWAYS"):
-            zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        if hasattr(pcbnew, "ISLAND_REMOVAL_MODE_NEVER"):
+            zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
         outline = zone.Outline()
         outline.NewOutline()
         for px, py in poly:
             outline.Append(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
         board.Add(zone)
+        gnd_zones.append(zone)
 
     board.BuildConnectivity()
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
 
-    # Stitch any small filled GND zone islands (< 250 mm^2) to the opposite GND plane
     gnd_code = gnd_net.GetNetCode()
-    added_stitch = 0
+    ldo_code = ldo_5v_net.GetNetCode()
 
     def _pt_seg_dist(
         px: float, py: float, ax: float, ay: float, bx: float, by: float
@@ -1396,8 +1425,8 @@ def _pour_gnd_zones(
         t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / v2))
         return math.hypot(px - (ax + t * vx), py - (ay + t * vy))
 
-    # Pre-collect exact geometry for tight-island fallback via placement
-    non_gnd_segs: list[tuple[float, float, float, float, float]] = []
+    # Pre-collect exact geometry for DRC-safe via placement (both LDO_5V thermal & GND voids)
+    all_segs: list[tuple[float, float, float, float, float, int]] = []
     all_vias: list[tuple[float, float, float, float, int]] = []
     for trk in board.GetTracks():
         nc = trk.GetNetCode()
@@ -1412,15 +1441,16 @@ def _pour_gnd_zones(
                     nc,
                 )
             )
-        elif nc != gnd_code:
+        else:
             st, en = trk.GetStart(), trk.GetEnd()
-            non_gnd_segs.append(
+            all_segs.append(
                 (
                     pcbnew.ToMM(st.x),
                     pcbnew.ToMM(st.y),
                     pcbnew.ToMM(en.x),
                     pcbnew.ToMM(en.y),
                     pcbnew.ToMM(trk.GetWidth()) * 0.5,
+                    nc,
                 )
             )
     pad_boxes: list[tuple[float, float, float, float, float, int, bool]] = []
@@ -1437,30 +1467,39 @@ def _pour_gnd_zones(
                 (px0, py0, px1, py1, dr, pad.GetNetCode(), is_npth or dr > 0.0)
             )
 
-    def _exact_via_clear(vx: float, vy: float) -> bool:
+    def _exact_via_clear(vx: float, vy: float, target_ncode: int) -> bool:
         if not _is_inside_board_margin(vx, vy, 0.8):
             return False
         qx0, qy0, qx1, qy1 = QR_RECT_MM
         if (qx0 - 0.5) <= vx <= (qx1 + 0.5) and (qy0 - 0.5) <= vy <= (qy1 + 0.5):
             return False
+        if (
+            target_ncode != ldo_code
+            and (hx0 - 0.45) <= vx <= (hx1 + 0.45)
+            and (hy0 - 0.45) <= vy <= (hy1 + 0.45)
+        ):
+            return False
         vr = VIA_DIAM * 0.5
         vdr = VIA_DRILL * 0.5
-        for ax, ay, bx, by, hw in non_gnd_segs:
-            if _pt_seg_dist(vx, vy, ax, ay, bx, by) < vr + hw + CLEARANCE + 0.02:
+        for ax, ay, bx, by, hw, snc in all_segs:
+            if (
+                snc != target_ncode
+                and _pt_seg_dist(vx, vy, ax, ay, bx, by) < vr + hw + CLEARANCE + 0.03
+            ):
                 return False
         for ox, oy, orad, odr, onc in all_vias:
             d = math.hypot(vx - ox, vy - oy)
             if d < vdr + odr + 0.27:
                 return False
-            if onc != gnd_code and d < vr + orad + CLEARANCE + 0.02:
+            if onc != target_ncode and d < vr + orad + CLEARANCE + 0.03:
                 return False
         for px0, py0, px1, py1, dr, pnc, has_hole in pad_boxes:
             dx = max(0.0, px0 - vx, vx - px1)
             dy = max(0.0, py0 - vy, vy - py1)
             d_box = math.hypot(dx, dy)
-            if not has_hole and d_box < vr + 0.15:
+            if not has_hole and d_box < vr + 0.16:
                 return False
-            if pnc != gnd_code and d_box < vr + CLEARANCE + 0.02:
+            if pnc != target_ncode and d_box < vr + CLEARANCE + 0.03:
                 return False
             if has_hole:
                 pcx, pcy = (px0 + px1) * 0.5, (py0 + py1) * 0.5
@@ -1468,67 +1507,158 @@ def _pour_gnd_zones(
                     return False
         return True
 
-    for z in board.Zones():
+    # 3. Place LDO_5V thermal stitching vias inside U3 heatsink pour (1.5 mm pitch)
+    hs_f = hs_zones[0].GetFilledPolysList(pcbnew.F_Cu)
+    hs_b = hs_zones[1].GetFilledPolysList(pcbnew.B_Cu)
+    hs_vias = 0
+    vy = hy0 + 1.0
+    while vy <= hy1 - 0.8:
+        vx = hx0 + 1.0
+        while vx <= hx1 - 0.8:
+            pt_vec = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+            if (
+                hs_f.Contains(pt_vec)
+                and hs_b.Contains(pt_vec)
+                and _exact_via_clear(vx, vy, ldo_code)
+            ):
+                tpl.add_via(board, vx, vy, ldo_5v_net, diam=VIA_DIAM, drill=VIA_DRILL)
+                all_vias.append((vx, vy, VIA_DIAM * 0.5, VIA_DRILL * 0.5, ldo_code))
+                hs_vias += 1
+            vx = round(vx + 1.50, 2)
+        vy = round(vy + 1.50, 2)
+
+    # 4. Stitch all fillable GND copper voids (>= 2.0 mm^2) on F.Cu and B.Cu to opposite GND plane
+    gnd_f_ps = gnd_zones[0].GetFilledPolysList(pcbnew.F_Cu)
+    gnd_b_ps = gnd_zones[1].GetFilledPolysList(pcbnew.B_Cu)
+    # Identify the largest (main) GND polygon on each side to anchor void stitching
+    main_polys: dict[int, pcbnew.SHAPE_POLY_SET] = {}
+    for lyr_id, ps in ((pcbnew.F_Cu, gnd_f_ps), (pcbnew.B_Cu, gnd_b_ps)):
+        best_idx = max(range(ps.OutlineCount()), key=lambda idx: ps.Outline(idx).Area())
+        mp = pcbnew.SHAPE_POLY_SET()
+        mp.AddOutline(ps.Outline(best_idx))
+        main_polys[lyr_id] = mp
+
+    void_vias = 0
+    for z, opp_lyr in ((gnd_zones[0], pcbnew.B_Cu), (gnd_zones[1], pcbnew.F_Cu)):
         ps = z.GetFilledPolysList(z.GetLayer())
+        opp_main = main_polys[opp_lyr]
         for i in range(ps.OutlineCount()):
             ol = ps.Outline(i)
             area_mm2 = ol.Area() / 1e12
-            if area_mm2 >= 250.0:
+            if area_mm2 < 2.0 or area_mm2 >= 250.0:
                 continue
             sub = pcbnew.SHAPE_POLY_SET()
             sub.AddOutline(ol)
             bb = ol.BBox()
-            x0 = pcbnew.ToMM(bb.GetLeft())
-            y0 = pcbnew.ToMM(bb.GetTop())
-            x1 = pcbnew.ToMM(bb.GetRight())
-            y1 = pcbnew.ToMM(bb.GetBottom())
-            gx0, gy0 = router.to_grid(x0, y0)
-            gx1, gy1 = router.to_grid(x1, y1)
+            x0, y0 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop())
+            x1, y1 = pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())
+            placed_pts: list[tuple[float, float]] = []
+            max_vias = max(1, min(6, int(area_mm2 / 12.0) + 1))
+            min_sep = 4.5
+            # Try coarse 0.50 mm interior grid first, then 0.15 mm fine grid if needed
+            for step_mm in (0.50, 0.15):
+                if len(placed_pts) >= max_vias or (step_mm < 0.50 and placed_pts):
+                    break
+                ny_f = max(1, int((y1 - y0) / step_mm))
+                nx_f = max(1, int((x1 - x0) / step_mm))
+                for iy in range(ny_f + 1):
+                    if len(placed_pts) >= max_vias:
+                        break
+                    vy = round(y0 + iy * step_mm, 2)
+                    for ix in range(nx_f + 1):
+                        if len(placed_pts) >= max_vias:
+                            break
+                        vx = round(x0 + ix * step_mm, 2)
+                        if any(
+                            math.hypot(vx - px, vy - py) < min_sep
+                            for px, py in placed_pts
+                        ):
+                            continue
+                        pt_vec = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+                        if (
+                            sub.Contains(pt_vec)
+                            and opp_main.Contains(pt_vec)
+                            and _exact_via_clear(vx, vy, gnd_code)
+                        ):
+                            tpl.add_via(
+                                board,
+                                vx,
+                                vy,
+                                gnd_net,
+                                diam=VIA_DIAM,
+                                drill=VIA_DRILL,
+                            )
+                            all_vias.append(
+                                (
+                                    vx,
+                                    vy,
+                                    VIA_DIAM * 0.5,
+                                    VIA_DRILL * 0.5,
+                                    gnd_code,
+                                )
+                            )
+                            placed_pts.append((vx, vy))
+                            void_vias += 1
+
+    # 5. Switch GND zones to ISLAND_REMOVAL_MODE_ALWAYS, refill, and bridge any pad-attached pocket
+    for z in gnd_zones:
+        if hasattr(pcbnew, "ISLAND_REMOVAL_MODE_ALWAYS"):
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    filler.Fill(board.Zones())
+
+    # Final pass: stitch any remaining small (< 250 mm^2) island that lacks a GND via/PTH bridge
+    gnd_bridges = [
+        pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+        for vx, vy, _, _, nc in all_vias
+        if nc == gnd_code
+    ] + [
+        pad.GetPosition()
+        for fp in board.GetFootprints()
+        for pad in fp.Pads()
+        if pad.GetNetCode() == gnd_code and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
+    ]
+    extra_stitch = 0
+    for z in gnd_zones:
+        ps = z.GetFilledPolysList(z.GetLayer())
+        for i in range(ps.OutlineCount()):
+            ol = ps.Outline(i)
+            if ol.Area() / 1e12 >= 250.0:
+                continue
+            sub = pcbnew.SHAPE_POLY_SET()
+            sub.AddOutline(ol)
+            if any(sub.Contains(pt) for pt in gnd_bridges):
+                continue
+            bb = ol.BBox()
+            x0, y0 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop())
+            x1, y1 = pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())
             placed = False
-            for gy in range(max(2, gy0), min(router.ny - 2, gy1 + 1)):
+            ny_f = max(1, int((y1 - y0) / 0.10))
+            nx_f = max(1, int((x1 - x0) / 0.10))
+            for iy in range(ny_f + 1):
                 if placed:
                     break
-                for gx in range(max(2, gx0), min(router.nx - 2, gx1 + 1)):
-                    vx, vy = router.to_mm(gx, gy)
-                    if not _is_inside_board_margin(vx, vy, 1.0):
-                        continue
+                vy = round(y0 + iy * 0.10, 2)
+                for ix in range(nx_f + 1):
+                    vx = round(x0 + ix * 0.10, 2)
                     pt_vec = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
-                    if sub.Contains(pt_vec) and router.can_place_via(gx, gy, gnd_code):
+                    if sub.Contains(pt_vec) and _exact_via_clear(vx, vy, gnd_code):
                         tpl.add_via(
                             board, vx, vy, gnd_net, diam=VIA_DIAM, drill=VIA_DRILL
                         )
-                        router.mark_via_obstacle(vx, vy, VIA_OBS_R, gnd_code)
-                        router.mark_via_block_circle(vx, vy, VIA_HOLE_BLOCK_R)
                         all_vias.append(
                             (vx, vy, VIA_DIAM * 0.5, VIA_DRILL * 0.5, gnd_code)
                         )
-                        added_stitch += 1
+                        extra_stitch += 1
                         placed = True
                         break
-            if not placed:
-                # Fine 0.10 mm exact-clearance search for tight unbridged pockets
-                ny_f = max(1, int((y1 - y0) / 0.10))
-                nx_f = max(1, int((x1 - x0) / 0.10))
-                for iy in range(ny_f + 1):
-                    if placed:
-                        break
-                    vy = round(y0 + iy * 0.10, 2)
-                    for ix in range(nx_f + 1):
-                        vx = round(x0 + ix * 0.10, 2)
-                        pt_vec = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
-                        if sub.Contains(pt_vec) and _exact_via_clear(vx, vy):
-                            tpl.add_via(
-                                board, vx, vy, gnd_net, diam=VIA_DIAM, drill=VIA_DRILL
-                            )
-                            all_vias.append(
-                                (vx, vy, VIA_DIAM * 0.5, VIA_DRILL * 0.5, gnd_code)
-                            )
-                            added_stitch += 1
-                            placed = True
-                            break
-    if added_stitch:
+    if extra_stitch:
         filler.Fill(board.Zones())
     board.BuildConnectivity()
+    print(
+        f"  Thermal/GND pours: U3 heatsink={hs_vias} vias, "
+        f"void-stitched={void_vias + extra_stitch} GND vias",
+        flush=True,
+    )
 
 
 def _route_all_nets(
@@ -2191,12 +2321,15 @@ def _route_all_nets(
                     router.mark_via_block_circle(vx, vy, VIA_HOLE_BLOCK_R)
                     gnd_vias_grid.append((vgx, vgy))
 
-    # Board-wide GND stitching vias (~6.5 mm grid) inside T-shaped board & clear of QR box
+    # Board-wide GND stitching vias (~6.5 mm grid) inside T-shaped board & clear of QR / U3 heatsink
+    hx0, hy0, hx1, hy1 = U3_HEATSINK_RECT_MM
     gx_step = round(6.5 / router.step)
     for gy in range(8, router.ny - 8, gx_step):
         for gx in range(8, router.nx - 8, gx_step):
             vx, vy = router.to_mm(gx, gy)
             if not _is_inside_board_margin(vx, vy, 1.5):
+                continue
+            if (hx0 - 0.6) <= vx <= (hx1 + 0.6) and (hy0 - 0.6) <= vy <= (hy1 + 0.6):
                 continue
             if router.can_place_via(gx, gy, gnd_code, via_diam=0.60):
                 tpl.add_via(board, vx, vy, gnd_net, diam=0.60, drill=VIA_DRILL)
@@ -2211,7 +2344,12 @@ def _route_all_nets(
                 router.mark_via_block_circle(vx, vy, VIA_HOLE_BLOCK_R)
 
     _pour_gnd_zones(
-        board, gnd_net, router, edge_clearance=EDGE_CLEARANCE, clearance=CLEARANCE
+        board,
+        gnd_net,
+        net_items["LDO_5V"],
+        router,
+        edge_clearance=EDGE_CLEARANCE,
+        clearance=CLEARANCE,
     )
     return router
 
