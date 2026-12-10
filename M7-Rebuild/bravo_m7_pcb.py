@@ -206,10 +206,10 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "U6": (117.50, 19.00, 0.0, False),
         "R18": (111.50, 23.00, 0.0, False),
         "R19": (117.50, 23.50, 0.0, False),
-        "R12": (122.50, 14.50, 90.0, False),
-        "D3": (122.50, 20.00, 90.0, False),
-        "R14": (127.00, 14.50, 90.0, False),
-        "D4": (127.00, 20.00, 90.0, False),
+        "R12": (122.00, 11.50, 90.0, False),
+        "D3": (122.00, 16.50, 90.0, False),
+        "R14": (126.50, 12.50, 0.0, False),
+        "D4": (126.00, 16.50, 90.0, False),
         # Center: PY32F071R1BU6TR MCU + 24 MHz Crystal tight to pins 5-6 + Decoupling
         "U1": (70.00, 48.00, 0.0, False),
         "Y1": (59.75, 46.75, 180.0, False),
@@ -622,8 +622,7 @@ def _fanout_u1(
                         drill=VIA_DRILL,
                     )
                     pre_vias.append((lat_target, ys, net_items[nname].GetNetCode()))
-                    add_seg(1, lat_target, ys, lat_target, yt, w_b, nname)
-                    endpoints[("U1", pnum)] = (1, lat_target, yt)
+                    endpoints[("U1", pnum)] = (1, lat_target, ys)
 
     return endpoints, pre_segs, pre_vias
 
@@ -656,13 +655,12 @@ def _fanout_ssop28(
             xm = _snap_grid(ix + out_dir * 4.75)
             xs = _snap_grid(ix + out_dir * 6.25)
             sy = _snap_grid(iy + tan_sign * (-6.50 + k * 1.00))
-            echelon = min(k // 2, 6 - (k // 2)) * 0.50
-            tx = _snap_grid(ix + out_dir * (8.00 + echelon))
             tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, 0.18, net_items[nname])
             tpl.add_track(board, pcbnew.F_Cu, xm, py, xs, sy, 0.18, net_items[nname])
             pre_segs.append((0, px, py, xm, py, 0.18, ncode))
             pre_segs.append((0, xm, py, xs, sy, 0.18, ncode))
             if k % 2 == 0:
+                tx = _snap_grid(ix + out_dir * 7.00)
                 tpl.add_track(
                     board, pcbnew.F_Cu, xs, sy, tx, sy, 0.18, net_items[nname]
                 )
@@ -673,11 +671,7 @@ def _fanout_ssop28(
                     board, xs, sy, net_items[nname], diam=VIA_DIAM, drill=VIA_DRILL
                 )
                 pre_vias.append((xs, sy, ncode))
-                tpl.add_track(
-                    board, pcbnew.B_Cu, xs, sy, tx, sy, 0.20, net_items[nname]
-                )
-                pre_segs.append((1, xs, sy, tx, sy, 0.20, ncode))
-                endpoints[(ref, pnum)] = (1, tx, sy)
+                endpoints[(ref, pnum)] = (1, xs, sy)
         else:
             out_dir = 1.0 if py > iy else -1.0
             tan_sign = 1.0 if rot == 90 else -1.0
@@ -870,13 +864,16 @@ def _fanout_j2_usbc(
             drill=TRUNK_VIA_DRILL,
         )
         pre_vias.append((vpt[0], vpt[1], net_items["VBUS"].GetNetCode()))
-    seg(1, lv[0], lv[1], lv[0], bus_y, TRUNK_WIDTH, "VBUS")
-    seg(1, lv[0], bus_y, rv[0], bus_y, TRUNK_WIDTH, "VBUS")
-    seg(1, rv[0], bus_y, rv[0], rv[1], TRUNK_WIDTH, "VBUS")
+    # Clean single 45°-mitered B.Cu VBUS bridge between left and right VBUS vias
+    ch = 0.50
+    seg(1, lv[0], lv[1], lv[0], bus_y + ch, TRUNK_WIDTH, "VBUS")
+    seg(1, lv[0], bus_y + ch, lv[0] + ch, bus_y, TRUNK_WIDTH, "VBUS")
+    seg(1, lv[0] + ch, bus_y, rv[0] - ch, bus_y, TRUNK_WIDTH, "VBUS")
+    seg(1, rv[0] - ch, bus_y, rv[0], bus_y + ch, TRUNK_WIDTH, "VBUS")
+    seg(1, rv[0], bus_y + ch, rv[0], rv[1], TRUNK_WIDTH, "VBUS")
+    # lv and rv are already bridged on B.Cu; expose one deduplicated endpoint (lv) to the trunk router
     for pn in ("A4", "B4", "A9", "B9"):
-        px = _pad_center_mm(pads[pn][0])[0]
-        vpt = lv if px < jx else rv
-        endpoints[("J2", pn)] = (1, vpt[0], vpt[1])
+        endpoints[("J2", pn)] = (1, lv[0], lv[1])
 
 
 def _manhattan_route(
@@ -1878,6 +1875,11 @@ def _route_all_nets(
     router.mark_static_rect(
         0, ux - 4.7, uy - 5.2, ux + 5.2, uy + 5.2, margin=0.0, block_via=True
     )
+    # Reserve B.Cu GND thermal heatsink pad directly under U1 QFN-64 & its 3x3 thermal via array
+    u1_bx0, u1_by0, u1_bx1, u1_by1 = ux - 4.2, uy - 4.2, ux + 4.2, uy + 4.2
+    router.mark_static_rect(
+        1, u1_bx0, u1_by0, u1_bx1, u1_by1, margin=0.25, block_via=False
+    )
     for sref in ("U2", "U5", "U7", "U9"):
         sx = pcbnew.ToMM(footprints[sref].GetPosition().x)
         sy = pcbnew.ToMM(footprints[sref].GetPosition().y)
@@ -2222,6 +2224,13 @@ def _route_all_nets(
             err = connect_fixed_pts(net_name, hc, TRUNK_WIDTH, tc, cc)
             if err:
                 raise RuntimeError(f"Power trunk failed: {err}")
+            if net_name == "VBUS":
+                vbus_nc = net_items["VBUS"].GetNetCode()
+                for pvx, pvy, pvnc in pre_vias:
+                    if pvnc == vbus_nc:
+                        pgx, pgy = router.to_grid(pvx, pvy)
+                        tc.append((1, pgx, pgy))
+                        cc.append((pvx, pvy))
             trunk_trees[net_name] = (tc, cc)
             if taps:
                 trunk_tap_batches[net_name] = taps
@@ -2628,6 +2637,11 @@ def _route_all_nets(
             if _seg_aabb_dist(ax, ay, bx, by, qr_x0, qr_y0, qr_x1, qr_y1) < hw + 0.55:
                 return False
             if _seg_aabb_dist(ax, ay, bx, by, u3_x0, u3_y0, u3_x1, u3_y1) < hw + 0.30:
+                return False
+            if (
+                _seg_aabb_dist(ax, ay, bx, by, u1_bx0, u1_by0, u1_bx1, u1_by1)
+                < hw + 0.25
+            ):
                 return False
         min_x, max_x = (ax, bx) if ax <= bx else (bx, ax)
         min_y, max_y = (ay, by) if ay <= by else (by, ay)
