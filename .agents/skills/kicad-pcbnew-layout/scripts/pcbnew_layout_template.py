@@ -10,7 +10,7 @@ import os
 import pathlib
 import sys
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 KICAD_PYTHON = pathlib.Path(
     "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
@@ -1031,6 +1031,335 @@ class GridRouter:
         return None
 
 
+def path_score(
+    paths: Sequence[Sequence[tuple[int, int, int]]],
+) -> tuple[int, int, int]:
+    """Return `(vias, bends, steps)` lexicographic score for PathFinder polish (Pass A)."""
+    vias_n = 0
+    bends_n = 0
+    steps_n = 0
+    for path in paths:
+        steps_n += max(0, len(path) - 1)
+        prev_d: tuple[int, int] | None = None
+        for idx_p in range(len(path) - 1):
+            l_a, xa, ya = path[idx_p]
+            l_b, xb, yb = path[idx_p + 1]
+            if l_a != l_b:
+                vias_n += 1
+                prev_d = None
+            else:
+                cur_d = (xb - xa, yb - ya)
+                if prev_d is not None and cur_d != prev_d:
+                    bends_n += 1
+                prev_d = cur_d
+    return (vias_n, bends_n, steps_n)
+
+
+def _pt_seg_dist2(
+    px: float, py: float, ax: float, ay: float, bx: float, by: float
+) -> float:
+    vx, vy = bx - ax, by - ay
+    v2 = vx * vx + vy * vy
+    if v2 <= 1e-12:
+        return (px - ax) ** 2 + (py - ay) ** 2
+    t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / v2))
+    dx, dy = px - (ax + t * vx), py - (ay + t * vy)
+    return dx * dx + dy * dy
+
+
+def _segs_intersect(
+    ax: float,
+    ay: float,
+    bx: float,
+    by: float,
+    cx: float,
+    cy: float,
+    dx: float,
+    dy: float,
+) -> bool:
+    def _ccw(px: float, py: float, qx: float, qy: float, rx: float, ry: float) -> float:
+        return (qx - px) * (ry - py) - (qy - py) * (rx - px)
+
+    d1 = _ccw(ax, ay, bx, by, cx, cy)
+    d2 = _ccw(ax, ay, bx, by, dx, dy)
+    d3 = _ccw(cx, cy, dx, dy, ax, ay)
+    d4 = _ccw(cx, cy, dx, dy, bx, by)
+    return ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0))
+
+
+def _seg_seg_dist(
+    ax: float,
+    ay: float,
+    bx: float,
+    by: float,
+    cx: float,
+    cy: float,
+    dx: float,
+    dy: float,
+) -> float:
+    if _segs_intersect(ax, ay, bx, by, cx, cy, dx, dy):
+        return 0.0
+    return math.sqrt(
+        min(
+            _pt_seg_dist2(ax, ay, cx, cy, dx, dy),
+            _pt_seg_dist2(bx, by, cx, cy, dx, dy),
+            _pt_seg_dist2(cx, cy, ax, ay, bx, by),
+            _pt_seg_dist2(dx, dy, ax, ay, bx, by),
+        )
+    )
+
+
+def _seg_aabb_dist(
+    ax: float,
+    ay: float,
+    bx: float,
+    by: float,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+) -> float:
+    if (x0 <= ax <= x1 and y0 <= ay <= y1) or (x0 <= bx <= x1 and y0 <= by <= y1):
+        return 0.0
+    return min(
+        _seg_seg_dist(ax, ay, bx, by, x0, y0, x1, y0),
+        _seg_seg_dist(ax, ay, bx, by, x1, y0, x1, y1),
+        _seg_seg_dist(ax, ay, bx, by, x1, y1, x0, y1),
+        _seg_seg_dist(ax, ay, bx, by, x0, y1, x0, y0),
+    )
+
+
+def smooth_polylines_45(
+    chains: list[tuple[int, int, float, list[tuple[float, float]]]],
+    *,
+    fixed_segs_by_lyr: Sequence[
+        Sequence[tuple[float, float, float, float, float, int]]
+    ] = ((), ()),
+    vias_geom: Sequence[tuple[float, float, float, int]] = (),
+    pads_by_lyr: Sequence[Sequence[tuple[float, float, float, float, int, bool]]] = (
+        (),
+        (),
+    ),
+    clearance: float = 0.20,
+    clearance_margin: float = 0.03,
+    keepout_rects_by_lyr: Sequence[
+        Sequence[tuple[float, float, float, float, float]]
+    ] = ((), ()),
+    board_contains: Callable[[float, float, float], bool] | None = None,
+    edge_margin: float = 0.50,
+    max_chamfer_mm: float = 8.0,
+    step_mm: float = 0.25,
+    max_passes: int = 3,
+) -> int:
+    """Cascading exact-geometry 45-degree staircase collapse & corner diagonalizer (Pass B).
+
+    Mutates each chain's `pts` list in `chains` (`(layer, net_code, width_mm, pts)`)
+    in place across up to `max_passes` passes while checking exact Euclidean clearances
+    against other chains, `fixed_segs_by_lyr`, `vias_geom`, `pads_by_lyr`,
+    `keepout_rects_by_lyr` (`(x0, y0, x1, y1, extra_margin_mm)`), and `board_contains`.
+    Returns the total number of shortcuts and 90-degree bends smoothed.
+    """
+    chain_segs: list[list[tuple[float, float, float, float, float, int]]] = []
+    for _, ncode, width, pts_c in chains:
+        hw = width * 0.5
+        chain_segs.append(
+            [
+                (pts_c[i][0], pts_c[i][1], pts_c[i + 1][0], pts_c[i + 1][1], hw, ncode)
+                for i in range(len(pts_c) - 1)
+            ]
+        )
+
+    eff_clear = clearance + clearance_margin
+
+    def _seg_clear(
+        lyr: int,
+        ncode: int,
+        hw: float,
+        ax: float,
+        ay: float,
+        bx: float,
+        by: float,
+        skip_chain_idx: int,
+    ) -> bool:
+        if board_contains is not None and not (
+            board_contains(ax, ay, edge_margin)
+            and board_contains(bx, by, edge_margin)
+            and board_contains((ax + bx) * 0.5, (ay + by) * 0.5, edge_margin)
+        ):
+            return False
+        if lyr < len(keepout_rects_by_lyr):
+            for kx0, ky0, kx1, ky1, km in keepout_rects_by_lyr[lyr]:
+                if _seg_aabb_dist(ax, ay, bx, by, kx0, ky0, kx1, ky1) < hw + km:
+                    return False
+        min_x, max_x = (ax, bx) if ax <= bx else (bx, ax)
+        min_y, max_y = (ay, by) if ay <= by else (by, ay)
+        pad_m = hw + eff_clear
+        if lyr < len(pads_by_lyr):
+            for px0, py0, px1, py1, pnc, is_npth in pads_by_lyr[lyr]:
+                if not is_npth and pnc == ncode:
+                    continue
+                req = max(hw + 0.22, pad_m) if is_npth else pad_m
+                if (
+                    max_x + req < px0
+                    or min_x - req > px1
+                    or max_y + req < py0
+                    or min_y - req > py1
+                ):
+                    continue
+                if _seg_aabb_dist(ax, ay, bx, by, px0, py0, px1, py1) < req:
+                    return False
+        for vx, vy, vr, vnc in vias_geom:
+            if vnc == ncode:
+                continue
+            req = hw + vr + eff_clear
+            if (
+                max_x + req < vx
+                or min_x - req > vx
+                or max_y + req < vy
+                or min_y - req > vy
+            ):
+                continue
+            if _pt_seg_dist2(vx, vy, ax, ay, bx, by) < req * req:
+                return False
+        if lyr < len(fixed_segs_by_lyr):
+            for tx0, ty0, tx1, ty1, thw, tnc in fixed_segs_by_lyr[lyr]:
+                if tnc == ncode:
+                    continue
+                req = hw + thw + eff_clear
+                if (
+                    max_x + req < min(tx0, tx1)
+                    or min_x - req > max(tx0, tx1)
+                    or max_y + req < min(ty0, ty1)
+                    or min_y - req > max(ty0, ty1)
+                ):
+                    continue
+                if _seg_seg_dist(ax, ay, bx, by, tx0, ty0, tx1, ty1) < req:
+                    return False
+        for c_idx, segs_c in enumerate(chain_segs):
+            if (
+                c_idx == skip_chain_idx
+                or chains[c_idx][0] != lyr
+                or chains[c_idx][1] == ncode
+            ):
+                continue
+            for tx0, ty0, tx1, ty1, thw, _ in segs_c:
+                req = hw + thw + eff_clear
+                if (
+                    max_x + req < min(tx0, tx1)
+                    or min_x - req > max(tx0, tx1)
+                    or max_y + req < min(ty0, ty1)
+                    or min_y - req > max(ty0, ty1)
+                ):
+                    continue
+                if _seg_seg_dist(ax, ay, bx, by, tx0, ty0, tx1, ty1) < req:
+                    return False
+        return True
+
+    def _collapse_shortcuts(
+        pts_in: list[tuple[float, float]],
+        s_lyr: int,
+        s_ncode: int,
+        s_hw: float,
+        s_c_idx: int,
+    ) -> int:
+        hits = 0
+        changed = True
+        while changed and len(pts_in) >= 3:
+            changed = False
+            i = 0
+            while i < len(pts_in) - 2:
+                ax, ay = pts_in[i]
+                best_j = -1
+                for j in range(min(len(pts_in) - 1, i + 10), i + 1, -1):
+                    bx, by = pts_in[j]
+                    dx, dy = abs(bx - ax), abs(by - ay)
+                    if (dx < 1e-6 or dy < 1e-6 or abs(dx - dy) < 1e-6) and _seg_clear(
+                        s_lyr, s_ncode, s_hw, ax, ay, bx, by, s_c_idx
+                    ):
+                        best_j = j
+                        break
+                if best_j > 0:
+                    pts_in[i + 1 : best_j] = []
+                    hits += 1
+                    changed = True
+                else:
+                    i += 1
+        return hits
+
+    max_k_cap = max(1, round(max_chamfer_mm / step_mm))
+    total_smoothed = 0
+    for _ in range(max_passes):
+        pass_changes = 0
+        for c_idx, (lyr, ncode, width, pts_c) in enumerate(chains):
+            if len(pts_c) < 3:
+                continue
+            hw = width * 0.5
+            cur_pts = list(pts_c)
+
+            c_hits = _collapse_shortcuts(cur_pts, lyr, ncode, hw, c_idx)
+
+            i = 1
+            while i < len(cur_pts) - 1:
+                ax, ay = cur_pts[i - 1]
+                bx, by = cur_pts[i]
+                cx, cy = cur_pts[i + 1]
+                dx1, dy1 = bx - ax, by - ay
+                dx2, dy2 = cx - bx, cy - by
+                l1 = math.hypot(dx1, dy1)
+                l2 = math.hypot(dx2, dy2)
+                is_ortho = (abs(dx1) < 1e-6 and abs(dy2) < 1e-6) or (
+                    abs(dy1) < 1e-6 and abs(dx2) < 1e-6
+                )
+                if is_ortho and l1 >= step_mm - 0.01 and l2 >= step_mm - 0.01:
+                    max_k = min(max_k_cap, int(min(l1, l2) / step_mm + 1e-6))
+                    for k_step in range(max_k, 0, -1):
+                        ch = k_step * step_mm
+                        p1 = (
+                            round(bx - (dx1 / l1) * ch, 3),
+                            round(by - (dy1 / l1) * ch, 3),
+                        )
+                        p2 = (
+                            round(bx + (dx2 / l2) * ch, 3),
+                            round(by + (dy2 / l2) * ch, 3),
+                        )
+                        if _seg_clear(
+                            lyr, ncode, hw, p1[0], p1[1], p2[0], p2[1], c_idx
+                        ):
+                            rep: list[tuple[float, float]] = []
+                            if math.hypot(p1[0] - ax, p1[1] - ay) > 1e-4:
+                                rep.append(p1)
+                            if math.hypot(p2[0] - cx, p2[1] - cy) > 1e-4:
+                                rep.append(p2)
+                            cur_pts = cur_pts[:i] + rep + cur_pts[i + 1 :]
+                            i += len(rep)
+                            c_hits += 1
+                            break
+                    else:
+                        i += 1
+                else:
+                    i += 1
+
+            if c_hits:
+                c_hits += _collapse_shortcuts(cur_pts, lyr, ncode, hw, c_idx)
+                pts_c[:] = cur_pts
+                chain_segs[c_idx] = [
+                    (
+                        pts_c[k][0],
+                        pts_c[k][1],
+                        pts_c[k + 1][0],
+                        pts_c[k + 1][1],
+                        hw,
+                        ncode,
+                    )
+                    for k in range(len(pts_c) - 1)
+                ]
+                total_smoothed += c_hits
+                pass_changes += c_hits
+        if pass_changes == 0:
+            break
+    return total_smoothed
+
+
 def _merge_collinear_path(
     path: list[tuple[int, int, int]],
     junctions: set[tuple[int, int, int]] | None = None,
@@ -1095,6 +1424,341 @@ def add_via(
     return via
 
 
+def verify_thermal_pour(
+    zone: pcbnew.ZONE,
+    rect: tuple[float, float, float, float],
+    *,
+    min_fill_ratio: float = 0.95,
+) -> tuple[bool, int, float]:
+    """Verify a thermal heatsink zone filled as a single unbroken polygon (>= `min_fill_ratio`)."""
+    rx0, ry0, rx1, ry1 = rect
+    target_area = abs(rx1 - rx0) * abs(ry1 - ry0)
+    if target_area <= 0.0:
+        return (False, 0, 0.0)
+    ps = zone.GetFilledPolysList(zone.GetLayer())
+    poly_count = ps.OutlineCount()
+    filled_area = sum(ps.Outline(i).Area() / 1e12 for i in range(poly_count))
+    ratio = filled_area / target_area
+    return (poly_count == 1 and ratio >= min_fill_ratio, poly_count, ratio)
+
+
+def stitch_gnd_voids(
+    board: pcbnew.BOARD,
+    gnd_net: pcbnew.NETINFO_ITEM,
+    gnd_zones: Sequence[pcbnew.ZONE] | None = None,
+    *,
+    via_diam: float = 0.60,
+    via_drill: float = 0.30,
+    clearance: float = 0.20,
+    edge_margin: float = 0.80,
+    min_area_mm2: float = 2.0,
+    max_area_mm2: float | None = None,
+    max_passes: int = 3,
+    exclude_rects: Sequence[tuple[float, float, float, float]] = (),
+    board_contains: Callable[[float, float, float], bool] | None = None,
+) -> int:
+    """Iteratively stitch fillable GND voids against BFS-verified live opposite-layer GND polygons.
+
+    Rebuilds connectivity (`board.BuildConnectivity()`) before every `filler.Fill()` pass
+    after switching back to `ISLAND_REMOVAL_MODE_ALWAYS` so newly stitched islands can
+    anchor opposite-layer voids without creating disconnected island pairs.
+    """
+    gnd_code = gnd_net.GetNetCode()
+    zones = (
+        list(gnd_zones)
+        if gnd_zones is not None
+        else [
+            z
+            for z in board.Zones()
+            if z.GetNetCode() == gnd_code and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu)
+        ]
+    )
+    if not zones:
+        return 0
+
+    if board_contains is None:
+        ebb = board.GetBoardEdgesBoundingBox()
+        bx0 = pcbnew.ToMM(ebb.GetLeft())
+        by0 = pcbnew.ToMM(ebb.GetTop())
+        bx1 = pcbnew.ToMM(ebb.GetRight())
+        by1 = pcbnew.ToMM(ebb.GetBottom())
+
+        def _rect_contains(px: float, py: float, m: float) -> bool:
+            return (bx0 + m) <= px <= (bx1 - m) and (by0 + m) <= py <= (by1 - m)
+
+        board_contains = _rect_contains
+
+    all_segs: list[tuple[float, float, float, float, float, int]] = []
+    all_vias: list[tuple[float, float, float, float, int]] = []
+    for trk in board.GetTracks():
+        nc = trk.GetNetCode()
+        if isinstance(trk, pcbnew.PCB_VIA):
+            pos = trk.GetPosition()
+            all_vias.append(
+                (
+                    pcbnew.ToMM(pos.x),
+                    pcbnew.ToMM(pos.y),
+                    pcbnew.ToMM(trk.GetWidth(pcbnew.F_Cu)) * 0.5,
+                    pcbnew.ToMM(trk.GetDrill()) * 0.5,
+                    nc,
+                )
+            )
+        else:
+            st, en = trk.GetStart(), trk.GetEnd()
+            all_segs.append(
+                (
+                    pcbnew.ToMM(st.x),
+                    pcbnew.ToMM(st.y),
+                    pcbnew.ToMM(en.x),
+                    pcbnew.ToMM(en.y),
+                    pcbnew.ToMM(trk.GetWidth()) * 0.5,
+                    nc,
+                )
+            )
+
+    pad_boxes: list[tuple[float, float, float, float, float, int, bool]] = []
+    pth_gnd_pts: list[pcbnew.VECTOR2I] = []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            _, _, px0, py0, px1, py1, layers = extract_pad_geometry(pad)
+            is_npth = pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
+            is_pth = pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
+            pnc = pad.GetNetCode()
+            if is_pth and pnc == gnd_code:
+                pth_gnd_pts.append(pad.GetPosition())
+            dr = (
+                pcbnew.ToMM(max(pad.GetDrillSize().x, pad.GetDrillSize().y)) * 0.5
+                if (is_npth or (0 in layers and 1 in layers))
+                else 0.0
+            )
+            pad_boxes.append((px0, py0, px1, py1, dr, pnc, is_npth or dr > 0.0))
+
+    vr = via_diam * 0.5
+    vdr = via_drill * 0.5
+
+    def _exact_via_clear(vx: float, vy: float) -> bool:
+        if not board_contains(vx, vy, edge_margin):
+            return False
+        for ex0, ey0, ex1, ey1 in exclude_rects:
+            if (ex0 - 0.5) <= vx <= (ex1 + 0.5) and (ey0 - 0.5) <= vy <= (ey1 + 0.5):
+                return False
+        for ax, ay, bx, by, hw, snc in all_segs:
+            if (
+                snc != gnd_code
+                and _pt_seg_dist2(vx, vy, ax, ay, bx, by)
+                < (vr + hw + clearance + 0.03) ** 2
+            ):
+                return False
+        for ox, oy, orad, odr, onc in all_vias:
+            d = math.hypot(vx - ox, vy - oy)
+            if d < vdr + odr + 0.27:
+                return False
+            if onc != gnd_code and d < vr + orad + clearance + 0.03:
+                return False
+        for px0, py0, px1, py1, dr, pnc, has_hole in pad_boxes:
+            dx = max(0.0, px0 - vx, vx - px1)
+            dy = max(0.0, py0 - vy, vy - py1)
+            d_box = math.hypot(dx, dy)
+            if not has_hole and d_box < vr + 0.16:
+                return False
+            if pnc != gnd_code and d_box < vr + clearance + 0.03:
+                return False
+            if has_hole:
+                pcx, pcy = (px0 + px1) * 0.5, (py0 + py1) * 0.5
+                if math.hypot(vx - pcx, vy - pcy) < vdr + dr + 0.27:
+                    return False
+        return True
+
+    def _main_connected_polys() -> dict[int, pcbnew.SHAPE_POLY_SET]:
+        polys_meta: list[tuple[int, float, pcbnew.SHAPE_POLY_SET]] = []
+        for z in zones:
+            lyr = z.GetLayer()
+            ps = z.GetFilledPolysList(lyr)
+            for idx in range(ps.OutlineCount()):
+                ol = ps.Outline(idx)
+                sub = pcbnew.SHAPE_POLY_SET()
+                sub.AddOutline(ol)
+                polys_meta.append((lyr, ol.Area() / 1e12, sub))
+
+        if not polys_meta:
+            return {
+                pcbnew.F_Cu: pcbnew.SHAPE_POLY_SET(),
+                pcbnew.B_Cu: pcbnew.SHAPE_POLY_SET(),
+            }
+
+        bridges = [
+            pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+            for vx, vy, _, _, nc in all_vias
+            if nc == gnd_code
+        ] + pth_gnd_pts
+
+        adj: list[set[int]] = [set() for _ in range(len(polys_meta))]
+        for pt in bridges:
+            hits = [k for k, (_, _, sub) in enumerate(polys_meta) if sub.Contains(pt)]
+            for a in hits:
+                for b in hits:
+                    if a != b:
+                        adj[a].add(b)
+
+        for trk in board.GetTracks():
+            if isinstance(trk, pcbnew.PCB_VIA) or trk.GetNetCode() != gnd_code:
+                continue
+            lyr = trk.GetLayer()
+            st, en = trk.GetStart(), trk.GetEnd()
+            hits = [
+                k
+                for k, (pl, _, sub) in enumerate(polys_meta)
+                if pl == lyr and (sub.Contains(st) or sub.Contains(en))
+            ]
+            for a in hits:
+                for b in hits:
+                    if a != b:
+                        adj[a].add(b)
+
+        root = max(range(len(polys_meta)), key=lambda k: polys_meta[k][1])
+        visited = {root}
+        queue = [root]
+        while queue:
+            u = queue.pop()
+            for v in adj[u]:
+                if v not in visited:
+                    visited.add(v)
+                    queue.append(v)
+
+        res = {
+            pcbnew.F_Cu: pcbnew.SHAPE_POLY_SET(),
+            pcbnew.B_Cu: pcbnew.SHAPE_POLY_SET(),
+        }
+        for k in visited:
+            lyr, _, sub = polys_meta[k]
+            for j in range(sub.OutlineCount()):
+                res[lyr].AddOutline(sub.Outline(j))
+        return res
+
+    def _set_island_mode(mode_attr: str) -> None:
+        if hasattr(pcbnew, mode_attr):
+            mode_val = getattr(pcbnew, mode_attr)
+            for z in zones:
+                z.SetIslandRemovalMode(mode_val)
+
+    filler = pcbnew.ZONE_FILLER(board)
+    _set_island_mode("ISLAND_REMOVAL_MODE_ALWAYS")
+    board.BuildConnectivity()
+    filler.Fill(board.Zones())
+    live_polys = _main_connected_polys()
+
+    void_vias = 0
+    for _ in range(max_passes):
+        _set_island_mode("ISLAND_REMOVAL_MODE_NEVER")
+        filler.Fill(board.Zones())
+
+        pass_vias = 0
+        for z in zones:
+            lyr = z.GetLayer()
+            opp_lyr = pcbnew.B_Cu if lyr == pcbnew.F_Cu else pcbnew.F_Cu
+            ps = z.GetFilledPolysList(lyr)
+            own_live = live_polys[lyr]
+            opp_live = live_polys[opp_lyr]
+            for i in range(ps.OutlineCount()):
+                ol = ps.Outline(i)
+                area_mm2 = ol.Area() / 1e12
+                if area_mm2 < min_area_mm2 or (
+                    max_area_mm2 is not None and area_mm2 >= max_area_mm2
+                ):
+                    continue
+                sub = pcbnew.SHAPE_POLY_SET()
+                sub.AddOutline(ol)
+                bb = ol.BBox()
+                x0, y0 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop())
+                x1, y1 = pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())
+                cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+
+                already_live = False
+                for iy in range(max(1, int((y1 - y0) / 0.50)) + 1):
+                    sy = round(y0 + iy * 0.50, 2)
+                    for ix in range(max(1, int((x1 - x0) / 0.50)) + 1):
+                        sx = round(x0 + ix * 0.50, 2)
+                        pt_v = pcbnew.VECTOR2I(pcbnew.FromMM(sx), pcbnew.FromMM(sy))
+                        if sub.Contains(pt_v) and own_live.Contains(pt_v):
+                            already_live = True
+                            break
+                    if already_live:
+                        break
+                if already_live:
+                    continue
+
+                max_vias = max(1, min(6, int(area_mm2 / 12.0) + 1))
+                min_sep = 4.5
+                placed_pts: list[tuple[float, float]] = []
+
+                for step_mm in (0.50, 0.15):
+                    if placed_pts:
+                        break
+                    gx0 = math.ceil(x0 / step_mm) * step_mm
+                    gy0 = math.ceil(y0 / step_mm) * step_mm
+                    candidates: list[tuple[int, float, float, float]] = []
+                    vy = gy0
+                    while vy <= y1 + 1e-6:
+                        vx = gx0
+                        while vx <= x1 + 1e-6:
+                            rvx, rvy = round(vx, 2), round(vy, 2)
+                            pt_vec = pcbnew.VECTOR2I(
+                                pcbnew.FromMM(rvx), pcbnew.FromMM(rvy)
+                            )
+                            if (
+                                sub.Contains(pt_vec)
+                                and opp_live.Contains(pt_vec)
+                                and _exact_via_clear(rvx, rvy)
+                            ):
+                                margin = 0.45
+                                interior = 0
+                                for dx, dy in (
+                                    (margin, 0.0),
+                                    (-margin, 0.0),
+                                    (0.0, margin),
+                                    (0.0, -margin),
+                                ):
+                                    nb = pcbnew.VECTOR2I(
+                                        pcbnew.FromMM(rvx + dx),
+                                        pcbnew.FromMM(rvy + dy),
+                                    )
+                                    if sub.Contains(nb) and opp_live.Contains(nb):
+                                        interior += 1
+                                dist_c = math.hypot(rvx - cx, rvy - cy)
+                                candidates.append((-interior, dist_c, rvx, rvy))
+                            vx += step_mm
+                        vy += step_mm
+
+                    candidates.sort()
+                    for _, _, rvx, rvy in candidates:
+                        if len(placed_pts) >= max_vias:
+                            break
+                        if any(
+                            math.hypot(rvx - px, rvy - py) < min_sep
+                            for px, py in placed_pts
+                        ):
+                            continue
+                        if not _exact_via_clear(rvx, rvy):
+                            continue
+                        add_via(
+                            board, rvx, rvy, gnd_net, diam=via_diam, drill=via_drill
+                        )
+                        all_vias.append((rvx, rvy, vr, vdr, gnd_code))
+                        placed_pts.append((rvx, rvy))
+                        void_vias += 1
+                        pass_vias += 1
+
+        _set_island_mode("ISLAND_REMOVAL_MODE_ALWAYS")
+        board.BuildConnectivity()
+        filler.Fill(board.Zones())
+        live_polys = _main_connected_polys()
+        if pass_vias == 0:
+            break
+
+    board.BuildConnectivity()
+    return void_vias
+
+
 def pour_gnd_zones(
     board: pcbnew.BOARD,
     gnd_net: pcbnew.NETINFO_ITEM,
@@ -1104,10 +1768,16 @@ def pour_gnd_zones(
     y1: float,
     edge_clearance: float = 0.40,
     clearance: float = 0.20,
+    *,
+    stitch_voids: bool = False,
+    via_diam: float = 0.60,
+    via_drill: float = 0.30,
+    exclude_rects: Sequence[tuple[float, float, float, float]] = (),
 ) -> None:
     """Add F.Cu and B.Cu GND zones and rebuild connectivity before and after filling."""
     zx0, zy0 = x0 + edge_clearance, y0 + edge_clearance
     zx1, zy1 = x1 - edge_clearance, y1 - edge_clearance
+    gnd_zones: list[pcbnew.ZONE] = []
     for layer_id in (pcbnew.F_Cu, pcbnew.B_Cu):
         zone = pcbnew.ZONE(board)
         zone.SetLayer(layer_id)
@@ -1123,11 +1793,22 @@ def pour_gnd_zones(
         for px, py in ((zx0, zy0), (zx1, zy0), (zx1, zy1), (zx0, zy1)):
             outline.Append(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
         board.Add(zone)
+        gnd_zones.append(zone)
 
     board.BuildConnectivity()
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     board.BuildConnectivity()
+    if stitch_voids:
+        stitch_gnd_voids(
+            board,
+            gnd_net,
+            gnd_zones,
+            via_diam=via_diam,
+            via_drill=via_drill,
+            clearance=clearance,
+            exclude_rects=exclude_rects,
+        )
 
 
 def _attempt_route(

@@ -1,8 +1,8 @@
 {
   "skills": {
     "ask-matt": {
-      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "computedHash": "516f7650d0077f3f473aa21f3cdda6d7525c06c1163dfd7ce152405a8bac52e5",
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "computedHash": "e653ea2535f029528ffbc15f3380a530b860c330dcae274199b4132b2adcd877",
       "skillPath": "skills/engineering/ask-matt/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
@@ -134,8 +134,8 @@
       "sourceType": "github"
     },
     "kicad-pcbnew-layout": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "ced3be45ad8b6d5be9396776f32fa88625d5ad69ce3da6545851b205832e5a30",
+      "commit": "dddc3b2c93af88a11efd0fe4eb9a6eedcc54e6eb",
+      "computedHash": "e855634f246d3866cec1018496834ca7aab6d26c0d275a27db78a40880ef4fbc",
       "skillPath": "packs/hardware/kicad-pcbnew-layout/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
@@ -148,8 +148,8 @@
       "sourceType": "github"
     },
     "kicad-silkscreen-markup": {
-      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
-      "computedHash": "a8cb48d99bed9869acfc9d8af6a536aab77f152812fe68d7049963a74fc2b684",
+      "commit": "dddc3b2c93af88a11efd0fe4eb9a6eedcc54e6eb",
+      "computedHash": "9f1722628aa571aa4c6235c0ecbb84f58ea43ae4f76b751fe85e45cb7a5af91e",
       "skillPath": "packs/hardware/kicad-silkscreen-markup/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"

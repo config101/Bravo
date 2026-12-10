@@ -9,7 +9,7 @@ import os
 import pathlib
 import re
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 KICAD_PYTHON = pathlib.Path(
     "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
@@ -625,6 +625,8 @@ def place_board_label(
     clean = text.strip()
     if not clean:
         return None
+    height = max(height, SILK_HEIGHT)
+    thickness = max(thickness, SILK_THICKNESS)
     silk_layer = pcbnew.B_SilkS if side == 1 else pcbnew.F_SilkS
     mirrored = side == 1
     tw, th = grid.measure_text(clean, height, thickness)
@@ -710,6 +712,144 @@ def place_board_label(
             grid.reserve(side, *box)
             return (tx, ty, deg)
     return None
+
+
+def _default_pin_label(net_name: str) -> str:
+    """Format a pad net name into a concise silkscreen pin label."""
+    if not net_name or net_name.startswith("unconnected-"):
+        return "NC"
+    return net_name.lstrip("/")
+
+
+def _pad_sort_key(pad: pcbnew.PAD) -> tuple[int, int, str]:
+    pnum = pad.GetNumber().strip()
+    return (0, int(pnum), pnum) if pnum.isdigit() else (1, 0, pnum)
+
+
+def place_header_pin_labels(
+    grid: SilkGrid,
+    board: pcbnew.BOARD,
+    fp: pcbnew.FOOTPRINT,
+    *,
+    pin_labels: dict[str, str] | None = None,
+    label_formatter: Callable[[str, str], str] | None = None,
+    sides: Sequence[int] | None = None,
+    layout: str = "auto",
+    offset_mm: float | None = None,
+    height: float = SILK_HEIGHT,
+    thickness: float = SILK_THICKNESS,
+    max_distance: float = 1.5,
+    step: float = 0.20,
+) -> dict[tuple[int, str], tuple[float, float, float]]:
+    """Place grid-checked pin callouts for 1xN horizontal or 2xN vertical headers.
+
+    Call before the general footprint label loop so adjacent passive labels avoid
+    pin callouts. Clamps text to >= SILK_HEIGHT (0.80 mm) and >= SILK_THICKNESS
+    (0.15 mm) to prevent KiCad `[text_height]` DRC warnings.
+    """
+    height = max(height, SILK_HEIGHT)
+    thickness = max(thickness, SILK_THICKNESS)
+    pads = sorted(fp.Pads(), key=_pad_sort_key)
+    if not pads:
+        return {}
+
+    pad_coords = [
+        (pad, pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y))
+        for pad in pads
+    ]
+    resolved_layout = layout
+    if resolved_layout == "auto":
+        xs = {round(px, 1) for _, px, _ in pad_coords}
+        ys = {round(py, 1) for _, _, py in pad_coords}
+        if len(xs) == 2 and len(ys) >= 2:
+            resolved_layout = "2xN_vertical"
+        elif len(ys) == 1 and len(xs) >= 2:
+            resolved_layout = "1xN_horizontal"
+        else:
+            x_span = max(px for _, px, _ in pad_coords) - min(
+                px for _, px, _ in pad_coords
+            )
+            y_span = max(py for _, _, py in pad_coords) - min(
+                py for _, _, py in pad_coords
+            )
+            resolved_layout = "2xN_vertical" if y_span >= x_span else "1xN_horizontal"
+
+    if resolved_layout not in ("1xN_horizontal", "2xN_vertical"):
+        raise ValueError(
+            f"Unsupported header layout {resolved_layout!r}; "
+            "expected 'auto', '1xN_horizontal', or '2xN_vertical'"
+        )
+
+    target_sides = (
+        tuple(sides)
+        if sides is not None
+        else ((0, 1) if resolved_layout == "1xN_horizontal" else (0,))
+    )
+    hdr_bb = fp.GetBoundingBox(False, False)
+    x_left = pcbnew.ToMM(hdr_bb.GetLeft())
+    x_right = pcbnew.ToMM(hdr_bb.GetRight())
+    y_top = pcbnew.ToMM(hdr_bb.GetTop())
+    y_bottom = pcbnew.ToMM(hdr_bb.GetBottom())
+    mid_x = (x_left + x_right) * 0.5
+
+    placed_map: dict[tuple[int, str], tuple[float, float, float]] = {}
+    for pad, px, py in pad_coords:
+        pnum = pad.GetNumber().strip()
+        if pin_labels is not None:
+            if pnum not in pin_labels:
+                continue
+            lbl = pin_labels[pnum].strip()
+        elif label_formatter is not None:
+            lbl = label_formatter(pnum, pad.GetNetname()).strip()
+        else:
+            lbl = _default_pin_label(pad.GetNetname())
+        if not lbl:
+            continue
+
+        tw, _ = grid.measure_text(lbl, height, thickness)
+        if resolved_layout == "2xN_vertical":
+            off = 0.25 if offset_mm is None else offset_mm
+            is_left = px < mid_x
+            tx = (x_left - off - tw * 0.5) if is_left else (x_right + off + tw * 0.5)
+            for side in target_sides:
+                placed = place_board_label(
+                    grid,
+                    board,
+                    side,
+                    lbl,
+                    target=(tx, py),
+                    height=height,
+                    thickness=thickness,
+                    max_distance=max_distance,
+                    step=step,
+                    rotations=(0.0,),
+                )
+                if placed is not None:
+                    placed_map[(side, pnum)] = placed
+        else:
+            off = 0.40 if offset_mm is None else offset_mm
+            ty = (
+                (y_bottom + off + tw * 0.5)
+                if off >= 0.0
+                else (y_top + off - tw * 0.5)
+            )
+            for side in target_sides:
+                placed = place_board_label(
+                    grid,
+                    board,
+                    side,
+                    lbl,
+                    target=(px, ty),
+                    height=height,
+                    thickness=thickness,
+                    max_distance=max_distance,
+                    step=max(step, 0.25),
+                    rotations=(90.0,),
+                )
+                if placed is not None:
+                    placed_map[(side, pnum)] = placed
+
+    return placed_map
 
 
 _add_silk_text = add_silk_text
@@ -1433,6 +1573,8 @@ def inspect_board_silk(
         0: [],
         1: [],
     }
+    visible_refs: list[tuple[str, int, tuple[float, float, float, float]]] = []
+    board_texts: list[tuple[int, str, tuple[float, float, float, float]]] = []
     silk_layers = (pcbnew.F_SilkS, pcbnew.B_SilkS)
 
     for fp in footprints:
@@ -1485,6 +1627,7 @@ def inspect_board_silk(
 
         if has_ref:
             refs_visible += 1
+            visible_refs.append((ref.strip().upper(), ref_side, fp_box))
         if has_ref or user_texts:
             labeled += 1
             if not has_ref and user_texts:
@@ -1533,7 +1676,10 @@ def inspect_board_silk(
         side = 0 if dr.GetLayer() == pcbnew.F_SilkS else 1
         if hasattr(dr, "GetText"):
             if not hasattr(dr, "IsVisible") or dr.IsVisible():
-                silk_items[side].append((f"BOARD:{dr.GetText()}", _bbox_tuple(dr)))
+                btext = dr.GetText()
+                bbox = _bbox_tuple(dr)
+                silk_items[side].append((f"BOARD:{btext}", bbox))
+                board_texts.append((side, btext, bbox))
         else:
             shape_lbl = (
                 dr.GetShapeStr() if hasattr(dr, "GetShapeStr") else type(dr).__name__
@@ -1641,6 +1787,22 @@ def inspect_board_silk(
                             print(
                                 f"  QR TRACK HIT side={side}: track ({pcbnew.ToMM(sp.x):.2f},{pcbnew.ToMM(sp.y):.2f})->({pcbnew.ToMM(ep.x):.2f},{pcbnew.ToMM(ep.y):.2f}) inside {sname} {sbox}"
                             )
+
+    for ref_upper, ref_side, fp_box in visible_refs:
+        for bside, btext, bbox in board_texts:
+            if bside != ref_side:
+                continue
+            tokens = btext.strip().split()
+            if (
+                tokens
+                and tokens[0].upper() == ref_upper
+                and box_edge_distance(fp_box, bbox) <= 12.0
+            ):
+                print(
+                    f"  WARNING: DUPLICATE BOARD/FP LABEL side={ref_side}: "
+                    f"BOARD:{btext!r} duplicates visible {ref_upper}:REF "
+                    f"(add {ref_upper} to skip_refs and hide its REF/VAL on .Fab)"
+                )
 
     print(f"Silkscreen Inspection: {pcb_path.name}")
     print(f"  Footprints:         {len(footprints)} ({len(non_fid)} non-fiducial)")
