@@ -652,13 +652,21 @@ def _fanout_ssop28(
         if rot in (0, 180):
             out_dir = 1.0 if px > ix else -1.0
             tan_sign = 1.0 if rot == 0 else -1.0
-            xm = _snap_grid(ix + out_dir * 4.75)
             xs = _snap_grid(ix + out_dir * 6.25)
             sy = _snap_grid(iy + tan_sign * (-6.50 + k * 1.00))
+            # Crisp 0° + 45° fanout: horizontal exit to xm, then 45° diagonal to (xs, sy)
+            dy_abs = abs(sy - py)
+            min_xm = ix + out_dir * 4.75
+            xm_ideal = xs - out_dir * dy_abs
+            xm = max(min_xm, xm_ideal) if out_dir > 0 else min(min_xm, xm_ideal)
+            xm = round(xm, 3)
             tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, 0.18, net_items[nname])
-            tpl.add_track(board, pcbnew.F_Cu, xm, py, xs, sy, 0.18, net_items[nname])
             pre_segs.append((0, px, py, xm, py, 0.18, ncode))
-            pre_segs.append((0, xm, py, xs, sy, 0.18, ncode))
+            if math.hypot(xs - xm, sy - py) > 1e-4:
+                tpl.add_track(
+                    board, pcbnew.F_Cu, xm, py, xs, sy, 0.18, net_items[nname]
+                )
+                pre_segs.append((0, xm, py, xs, sy, 0.18, ncode))
             if k % 2 == 0:
                 tx = _snap_grid(ix + out_dir * 7.00)
                 tpl.add_track(
@@ -727,12 +735,15 @@ def _fanout_sot23_like(
         )
         tx = _snap_grid(cx + dx * 2.75)
         w = 0.25 if (nname in LOW_CURRENT_RAILS or nname in TRUNK_NETS) else 0.16
-        xm = _snap_grid(cx + dx * 2.00)
-        tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, w, net_items[nname])
-        tpl.add_track(board, pcbnew.F_Cu, xm, py, tx, ty, w, net_items[nname])
-        ncode = net_items[nname].GetNetCode()
-        pre_segs.append((0, px, py, xm, py, w, ncode))
-        pre_segs.append((0, xm, py, tx, ty, w, ncode))
+        min_xm = cx + dx * 1.75
+        xm_ideal = tx - dx * abs(ty - py)
+        xm = round(max(min_xm, xm_ideal) if dx > 0 else min(min_xm, xm_ideal), 3)
+        if math.hypot(xm - px, 0.0) > 1e-4:
+            tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, w, net_items[nname])
+            pre_segs.append((0, px, py, xm, py, w, net_items[nname].GetNetCode()))
+        if math.hypot(tx - xm, ty - py) > 1e-4:
+            tpl.add_track(board, pcbnew.F_Cu, xm, py, tx, ty, w, net_items[nname])
+            pre_segs.append((0, xm, py, tx, ty, w, net_items[nname].GetNetCode()))
         endpoints[(ref, pad.GetNumber())] = (0, tx, ty)
 
 
@@ -767,12 +778,16 @@ def _fanout_sot583(
         tx = _snap_grid(cx + out_dir * 2.75)
         ty = _snap_grid(cy + splay_y[pnum])
         w = 0.25 if nname in TRUNK_NETS else 0.16
-        xm = cx + out_dir * 1.40
-        tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, w, net_items[nname])
-        tpl.add_track(board, pcbnew.F_Cu, xm, py, tx, ty, w, net_items[nname])
+        min_xm = cx + out_dir * 1.05
+        xm_ideal = tx - out_dir * abs(ty - py)
+        xm = round(max(min_xm, xm_ideal) if out_dir > 0 else min(min_xm, xm_ideal), 3)
         ncode = net_items[nname].GetNetCode()
-        pre_segs.append((0, px, py, xm, py, w, ncode))
-        pre_segs.append((0, xm, py, tx, ty, w, ncode))
+        if math.hypot(xm - px, 0.0) > 1e-4:
+            tpl.add_track(board, pcbnew.F_Cu, px, py, xm, py, w, net_items[nname])
+            pre_segs.append((0, px, py, xm, py, w, ncode))
+        if math.hypot(tx - xm, ty - py) > 1e-4:
+            tpl.add_track(board, pcbnew.F_Cu, xm, py, tx, ty, w, net_items[nname])
+            pre_segs.append((0, xm, py, tx, ty, w, ncode))
         endpoints[(ref, pnum)] = (0, tx, ty)
 
 
@@ -835,13 +850,18 @@ def _fanout_j2_usbc(
     endpoints[("J2", "A7")] = (1, dm_out[0], dm_out[1])
     endpoints[("J2", "B7")] = (1, dm_out[0], dm_out[1])
 
-    for pnum, dx, dy_off in (("A5", 1.75, 2.50), ("B5", -1.75, 2.75)):
-        px, py = _pad_center_mm(pads[pnum][0])
-        ox, oy = _snap_grid(jx + dx), _snap_grid(pad_y + dy_off)
-        mid_y = pad_y + 1.25
-        seg(0, px, py, px, mid_y, 0.18, pads[pnum][0].GetNetname())
-        seg(0, px, mid_y, ox, oy, 0.18, pads[pnum][0].GetNetname())
-        endpoints[("J2", pnum)] = (0, ox, oy)
+    # A5 (CC1) exits cleanly north (y=6.50, well clear of J2 pads at y=7.545) toward R2's top route
+    a5_x, a5_y = _pad_center_mm(pads["A5"][0])
+    a5_out = (_snap_grid(a5_x), _snap_grid(pad_y - 1.00))
+    seg(0, a5_x, a5_y, a5_out[0], a5_out[1], 0.18, pads["A5"][0].GetNetname())
+    endpoints[("J2", "A5")] = (0, a5_out[0], a5_out[1])
+
+    b5_x, b5_y = _pad_center_mm(pads["B5"][0])
+    b5_ox, b5_oy = _snap_grid(jx - 1.75), _snap_grid(pad_y + 2.75)
+    b5_mid_y = pad_y + 1.25
+    seg(0, b5_x, b5_y, b5_x, b5_mid_y, 0.18, pads["B5"][0].GetNetname())
+    seg(0, b5_x, b5_mid_y, b5_ox, b5_oy, 0.18, pads["B5"][0].GetNetname())
+    endpoints[("J2", "B5")] = (0, b5_ox, b5_oy)
 
     for pn in ("A4", "B4", "A9", "B9"):
         for p in pads.get(pn, []):
@@ -871,9 +891,9 @@ def _fanout_j2_usbc(
     seg(1, lv[0] + ch, bus_y, rv[0] - ch, bus_y, TRUNK_WIDTH, "VBUS")
     seg(1, rv[0] - ch, bus_y, rv[0], bus_y + ch, TRUNK_WIDTH, "VBUS")
     seg(1, rv[0], bus_y + ch, rv[0], rv[1], TRUNK_WIDTH, "VBUS")
-    # lv and rv are already bridged on B.Cu; expose one deduplicated endpoint (lv) to the trunk router
+    # lv and rv are already bridged on B.Cu with vias to F.Cu; expose lv on F.Cu to the trunk router
     for pn in ("A4", "B4", "A9", "B9"):
-        endpoints[("J2", pn)] = (1, lv[0], lv[1])
+        endpoints[("J2", pn)] = (0, lv[0], lv[1])
 
 
 def _manhattan_route(
@@ -1350,6 +1370,95 @@ class _PathFinderRouter:
                     bumped_v.add(idx)
 
 
+def _prune_dangling_gnd_tracks(board: pcbnew.BOARD, gnd_code: int) -> int:
+    """Iteratively remove dead-end GND track tails whose free end has no pad/via/T-junction."""
+    anchors: list[tuple[set[int], float, float, float, float]] = []
+    gnd_tracks: list[tuple[pcbnew.PCB_TRACK, int, float, float, float, float]] = []
+    for trk in list(board.GetTracks()):
+        if trk.GetNetCode() != gnd_code:
+            continue
+        if isinstance(trk, pcbnew.PCB_VIA):
+            p = trk.GetPosition()
+            vx, vy = pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)
+            r = pcbnew.ToMM(trk.GetWidth(pcbnew.F_Cu)) * 0.5 + 0.05
+            anchors.append(({pcbnew.F_Cu, pcbnew.B_Cu}, vx - r, vy - r, vx + r, vy + r))
+        else:
+            st, en = trk.GetStart(), trk.GetEnd()
+            gnd_tracks.append(
+                (
+                    trk,
+                    trk.GetLayer(),
+                    round(pcbnew.ToMM(st.x), 3),
+                    round(pcbnew.ToMM(st.y), 3),
+                    round(pcbnew.ToMM(en.x), 3),
+                    round(pcbnew.ToMM(en.y), 3),
+                )
+            )
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetCode() != gnd_code:
+                continue
+            bb = pad.GetBoundingBox()
+            lyrs = (
+                {pcbnew.F_Cu, pcbnew.B_Cu}
+                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
+                else {pad.GetLayer()}
+            )
+            anchors.append(
+                (
+                    lyrs,
+                    pcbnew.ToMM(bb.GetLeft()) - 0.05,
+                    pcbnew.ToMM(bb.GetTop()) - 0.05,
+                    pcbnew.ToMM(bb.GetRight()) + 0.05,
+                    pcbnew.ToMM(bb.GetBottom()) + 0.05,
+                )
+            )
+
+    def _pt_seg_d2(
+        px: float, py: float, ax: float, ay: float, bx: float, by: float
+    ) -> float:
+        vx, vy = bx - ax, by - ay
+        l2 = vx * vx + vy * vy
+        if l2 < 1e-12:
+            return (px - ax) ** 2 + (py - ay) ** 2
+        t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / l2))
+        dx, dy = px - (ax + t * vx), py - (ay + t * vy)
+        return dx * dx + dy * dy
+
+    def _is_anchored(lyr: int, x: float, y: float, skip_idx: int) -> bool:
+        for lyrs, x0, y0, x1, y1 in anchors:
+            if lyr in lyrs and x0 <= x <= x1 and y0 <= y <= y1:
+                return True
+        for oi in active:
+            if oi == skip_idx:
+                continue
+            _, olyr, ox0, oy0, ox1, oy1 = gnd_tracks[oi]
+            if olyr == lyr and _pt_seg_d2(x, y, ox0, oy0, ox1, oy1) < 0.05 * 0.05:
+                return True
+        return False
+
+    active = set(range(len(gnd_tracks)))
+    pruned = 0
+    while True:
+        to_drop = [
+            si
+            for si in list(active)
+            if not _is_anchored(
+                gnd_tracks[si][1], gnd_tracks[si][2], gnd_tracks[si][3], si
+            )
+            or not _is_anchored(
+                gnd_tracks[si][1], gnd_tracks[si][4], gnd_tracks[si][5], si
+            )
+        ]
+        if not to_drop:
+            break
+        for si in to_drop:
+            active.remove(si)
+            board.Remove(gnd_tracks[si][0])
+            pruned += 1
+    return pruned
+
+
 def _pour_gnd_zones(
     board: pcbnew.BOARD,
     gnd_net: pcbnew.NETINFO_ITEM,
@@ -1510,7 +1619,7 @@ def _pour_gnd_zones(
             dx = max(0.0, px0 - vx, vx - px1)
             dy = max(0.0, py0 - vy, vy - py1)
             d_box = math.hypot(dx, dy)
-            if not has_hole and d_box < vr + 0.16:
+            if not has_hole and d_box < vr + 0.12:
                 return False
             if pnc != target_ncode and d_box < vr + CLEARANCE + 0.03:
                 return False
@@ -1868,18 +1977,30 @@ def _route_all_nets(
     hx0, hy0, hx1, hy1 = U3_HEATSINK_RECT_MM
     router.mark_static_rect(1, hx0, hy0, hx1, hy1, margin=0.35, block_via=True)
 
-    for layer_id, cx, cy, radius in tpl.extract_keepout_circles(footprints):
+    keepout_circles = tpl.extract_keepout_circles(footprints)
+    for layer_id, cx, cy, radius in keepout_circles:
         router.mark_static_circle(layer_id, cx, cy, radius + 0.25, block_via=True)
+    fid_circles: list[tuple[float, float, float]] = []
+    for fref, ffp in footprints.items():
+        if fref.startswith("FID"):
+            fx = pcbnew.ToMM(ffp.GetPosition().x)
+            fy = pcbnew.ToMM(ffp.GetPosition().y)
+            fid_circles.append((fx, fy, 1.35))
+            router.mark_static_circle(0, fx, fy, 1.45, block_via=True)
 
     ux, uy = pcbnew.ToMM(u1.GetPosition().x), pcbnew.ToMM(u1.GetPosition().y)
     router.mark_static_rect(
         0, ux - 4.7, uy - 5.2, ux + 5.2, uy + 5.2, margin=0.0, block_via=True
     )
-    # Reserve B.Cu GND thermal heatsink pad directly under U1 QFN-64 & its 3x3 thermal via array
+    # Reserve B.Cu GND thermal heatsink pad directly under U1 QFN-64 & its 3x3 thermal via array,
+    # plus a vertical B.Cu barrier from U1 south to the board edge (between #RO at x=69.75 and
+    # MCU_UART_RX at x=71.25) so no B.Cu ring can seal U1 off from the main B.Cu GND plane.
     u1_bx0, u1_by0, u1_bx1, u1_by1 = ux - 4.2, uy - 4.2, ux + 4.2, uy + 4.2
+    u1_bs = (ux + 0.30, u1_by1, ux + 0.70, BOARD_MAIN_Y1 - 1.5)
     router.mark_static_rect(
         1, u1_bx0, u1_by0, u1_bx1, u1_by1, margin=0.25, block_via=False
     )
+    router.mark_static_rect(1, *u1_bs, margin=0.0, block_via=False)
     for sref in ("U2", "U5", "U7", "U9"):
         sx = pcbnew.ToMM(footprints[sref].GetPosition().x)
         sy = pcbnew.ToMM(footprints[sref].GetPosition().y)
@@ -2260,6 +2381,16 @@ def _route_all_nets(
     gnd_code = gnd_net.GetNetCode()
     pre_gnd_refs = {"C4", "C5", "C35"}
     pre_gnd_done: set[tuple[int, int, int]] = set()
+    # Dedicated GND via for Y1.4 (crystal GND pad at 60.85, 47.60) before PathFinder runs
+    y1_p4 = next(p for p in footprints["Y1"].Pads() if p.GetNumber() == "4")
+    y1_px, y1_py = _pad_center_mm(y1_p4)
+    y1_vx, y1_vy = 61.90, 47.70
+    tpl.add_track(board, pcbnew.F_Cu, y1_px, y1_py, y1_vx, y1_vy, TRACK_WIDTH, gnd_net)
+    tpl.add_via(board, y1_vx, y1_vy, gnd_net, diam=VIA_DIAM, drill=VIA_DRILL)
+    router.mark_segment(0, y1_px, y1_py, y1_vx, y1_vy, TRACK_WIDTH, gnd_code)
+    router.mark_via_obstacle(y1_vx, y1_vy, VIA_OBS_R, gnd_code)
+    router.mark_via_block_circle(y1_vx, y1_vy, VIA_HOLE_BLOCK_R)
+    pre_gnd_done.add((0, round(y1_px * 100), round(y1_py * 100)))
     for ref in sorted(pre_gnd_refs):
         fp = footprints.get(ref)
         if fp is None:
@@ -2643,6 +2774,20 @@ def _route_all_nets(
                 < hw + 0.25
             ):
                 return False
+            if _seg_aabb_dist(ax, ay, bx, by, *u1_bs) < hw + 0.05:
+                return False
+        if lyr == 0:
+            for fcx, fcy, frad in fid_circles:
+                freq = frad + hw
+                if _pt_seg_dist2(fcx, fcy, ax, ay, bx, by) < freq * freq:
+                    return False
+        for k_lyr, kcx, kcy, krad in keepout_circles:
+            if (k_lyr == pcbnew.F_Cu and lyr == 0) or (
+                k_lyr == pcbnew.B_Cu and lyr == 1
+            ):
+                kreq = krad + hw + 0.25
+                if _pt_seg_dist2(kcx, kcy, ax, ay, bx, by) < kreq * kreq:
+                    return False
         min_x, max_x = (ax, bx) if ax <= bx else (bx, ax)
         min_y, max_y = (ay, by) if ay <= by else (by, ay)
         pad_m = hw + CLEARANCE + 0.03
@@ -2736,6 +2881,91 @@ def _route_all_nets(
                     i += 1
         return hits
 
+    def _merge_stairsteps(
+        pts_in: list[tuple[float, float]],
+        s_lyr: int,
+        s_ncode: int,
+        s_hw: float,
+        s_c_idx: int,
+    ) -> int:
+        """Replace multi-segment ortho/45° stair-steps with a single clean ray intersection."""
+        hits = 0
+
+        def _dir8(
+            p0: tuple[float, float], p1: tuple[float, float]
+        ) -> tuple[float, float] | None:
+            dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+            if abs(dx) < 1e-6 and abs(dy) < 1e-6:
+                return None
+            if abs(dx) < 1e-6:
+                return (0.0, 1.0 if dy > 0 else -1.0)
+            if abs(dy) < 1e-6:
+                return (1.0 if dx > 0 else -1.0, 0.0)
+            if abs(abs(dx) - abs(dy)) < 1e-4:
+                return (1.0 if dx > 0 else -1.0, 1.0 if dy > 0 else -1.0)
+            return None
+
+        changed = True
+        while changed and len(pts_in) >= 4:
+            changed = False
+            i = 0
+            while i < len(pts_in) - 3:
+                ax, ay = pts_in[i]
+                d1 = _dir8(pts_in[i], pts_in[i + 1])
+                if d1 is None:
+                    i += 1
+                    continue
+                best: tuple[int, tuple[float, float]] | None = None
+                for j in range(min(len(pts_in) - 1, i + 6), i + 2, -1):
+                    d2 = _dir8(pts_in[j], pts_in[j - 1])
+                    if d2 is None:
+                        continue
+                    det = d1[0] * (-d2[1]) - d1[1] * (-d2[0])
+                    if abs(det) < 1e-6:
+                        continue
+                    dx_ad = pts_in[j][0] - ax
+                    dy_ad = pts_in[j][1] - ay
+                    t = (dx_ad * (-d2[1]) - dy_ad * (-d2[0])) / det
+                    u = (d1[0] * dy_ad - d1[1] * dx_ad) / det
+                    if t <= 1e-4 or u <= 1e-4:
+                        continue
+                    px = round(ax + t * d1[0], 3)
+                    py = round(ay + t * d1[1], 3)
+                    orig_len = sum(
+                        math.hypot(
+                            pts_in[k + 1][0] - pts_in[k][0],
+                            pts_in[k + 1][1] - pts_in[k][1],
+                        )
+                        for k in range(i, j)
+                    )
+                    new_len = math.hypot(px - ax, py - ay) + math.hypot(
+                        pts_in[j][0] - px, pts_in[j][1] - py
+                    )
+                    if new_len > orig_len + 1e-3:
+                        continue
+                    if _seg_clear(
+                        s_lyr, s_ncode, s_hw, ax, ay, px, py, s_c_idx
+                    ) and _seg_clear(
+                        s_lyr,
+                        s_ncode,
+                        s_hw,
+                        px,
+                        py,
+                        pts_in[j][0],
+                        pts_in[j][1],
+                        s_c_idx,
+                    ):
+                        best = (j, (px, py))
+                        break
+                if best is not None:
+                    j_hit, p_hit = best
+                    pts_in[i + 1 : j_hit] = [p_hit]
+                    hits += 1
+                    changed = True
+                else:
+                    i += 1
+        return hits
+
     smoothed_shortcuts = 0
     for _smooth_pass in range(3):
         pass_changes = 0
@@ -2747,6 +2977,7 @@ def _route_all_nets(
 
             # 1. Collapse multi-step staircases / jogs into single orthogonal or 45° segments
             c_hits = _collapse_shortcuts(cur_pts, lyr, ncode, hw, c_idx)
+            c_hits += _merge_stairsteps(cur_pts, lyr, ncode, hw, c_idx)
 
             # 2. Replace orthogonal 90° bends with the largest DRC-clear 45° diagonal (up to 8 mm)
             i = 1
@@ -2790,9 +3021,10 @@ def _route_all_nets(
                 else:
                     i += 1
 
-            # 3. Re-collapse any newly aligned 45° / collinear segments
+            # 3. Re-collapse any newly aligned 45° / collinear segments and stair-steps
             if c_hits:
                 c_hits += _collapse_shortcuts(cur_pts, lyr, ncode, hw, c_idx)
+                c_hits += _merge_stairsteps(cur_pts, lyr, ncode, hw, c_idx)
                 pts_c[:] = cur_pts
                 chain_segs[c_idx] = [
                     (
@@ -2964,6 +3196,10 @@ def _route_all_nets(
                 )
                 router.mark_via_block_circle(vx, vy, VIA_HOLE_BLOCK_R)
 
+    pruned_gnd = _prune_dangling_gnd_tracks(board, gnd_code)
+    if pruned_gnd:
+        print(f"  Pruned {pruned_gnd} dangling GND track tails", flush=True)
+
     _pour_gnd_zones(
         board,
         gnd_net,
@@ -2971,6 +3207,26 @@ def _route_all_nets(
         router,
         edge_clearance=EDGE_CLEARANCE,
         clearance=CLEARANCE,
+    )
+    # Verify U1's B.Cu heatsink/GND pad is directly continuous with the main B.Cu GND plane
+    u1_pt = pcbnew.VECTOR2I(pcbnew.FromMM(ux), pcbnew.FromMM(uy))
+    u1_b_area = 0.0
+    for z in board.Zones():
+        if z.GetNetCode() == gnd_code and z.GetLayer() == pcbnew.B_Cu:
+            ps = z.GetFilledPolysList(pcbnew.B_Cu)
+            for i in range(ps.OutlineCount()):
+                ol = ps.Outline(i)
+                sub = pcbnew.SHAPE_POLY_SET()
+                sub.AddOutline(ol)
+                if sub.Contains(u1_pt):
+                    u1_b_area = ol.Area() / 1e12
+                    break
+    assert u1_b_area > 5000.0, (
+        f"U1 B.Cu GND pad is isolated (area={u1_b_area:.1f} mm², expected main plane > 5000 mm²)"
+    )
+    print(
+        f"  U1 B.Cu GND continuity verified: main plane area={u1_b_area:.1f} mm²",
+        flush=True,
     )
     return router
 
@@ -3146,16 +3402,6 @@ def _annotate_silkscreen(
         grid, board, 1, qx0, qy0, qx1, qy1, filled=True, width=0.15, reserve_margin=0.4
     )
     assert ok_qr, f"Failed to place B.SilkS QR box at {QR_RECT_MM}"
-    sa.place_board_label(
-        grid,
-        board,
-        1,
-        "JLC QR",
-        target=((qx0 + qx1) * 0.5, qy1 + 1.2),
-        height=0.80,
-        thickness=0.15,
-        max_distance=4.0,
-    )
     sa.place_board_label(
         grid,
         board,
