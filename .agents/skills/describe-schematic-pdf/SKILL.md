@@ -12,7 +12,22 @@ description: >-
 
 Extract a complete, rebuild-ready Markdown circuit specification from a vector schematic PDF using [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) for high-resolution visual inspection and [verify_circuit_md.baml](./scripts/verify_circuit_md/baml_src/verify_circuit_md.baml) for BOM/netlist verification. Follow the exact output schema in [references/markdown-spec-format.md](./references/markdown-spec-format.md).
 
-**Platform & Prerequisites:** `render_schematic_tiles.py` requires macOS with Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`); `verify_circuit_md` is a cross-platform BAML CLI helper (requires `baml`, tested with `baml-cli 0.27.0`; run with `BypassSandbox: true` if `~/.baml/state.toml` is sandbox-restricted).
+## Prerequisites
+
+- **Tile & crop renderer (`render_schematic_tiles.py`)**: Requires macOS with Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`).
+- **BOM/netlist validator (`scripts/verify_circuit_md`)**: Cross-platform BAML CLI helper (tested with `baml-cli 0.27.0`). Confirm `baml` is installed before running Step 6:
+  ```bash
+  baml --version
+  ```
+  If `baml --version` fails with a sandbox or `~/.baml` permission error (or `command not found` due to a sandboxed `$HOME` path), retry with `BypassSandbox: true` before concluding `baml` is missing.
+
+  If `baml` is missing, guide the user to install it per the [BAML Quickstart](https://boundaryml.com/quickstart) using the command for their OS, then re-run `baml --version`:
+  - **macOS / Linux (Homebrew)**: `brew install baml`
+  - **macOS / Linux (install script)**: `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s`
+  - **Arch Linux**: `yay -S baml-bin`
+  - **Windows (PowerShell)**: `irm https://pkg.boundaryml.com/install.ps1 | iex`
+
+  **Sandbox & first-run note**: The first `baml` invocation downloads the toolchain into `~/.baml/` (requiring network access), and every run reads `~/.baml/state.toml`. Run with `BypassSandbox: true` if `~/.baml` is sandbox-restricted.
 
 ## Steps
 

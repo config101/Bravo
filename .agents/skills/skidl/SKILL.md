@@ -40,10 +40,12 @@ SKiDL is a Python library for describing electronic circuits as code and outputt
       )
   ```
   * **macOS Sandbox Symbol Read Caveat**: In macOS sandboxes, `os.path.isdir("/Applications/KiCad/...")` returns `True` (since `stat()` is permitted), but reading `.kicad_sym` files under `/Applications/KiCad/...` raises `PermissionError`. When that happens, SKiDL logs `ERROR: Can't open file: <Lib>` and emits `(libsource (lib "NO_LIB") ...)` in the generated `.net` file. Always execute the SKiDL script outside the sandbox (`BypassSandbox: true`) when generating `.net` and `.xml` outputs against `/Applications/KiCad/...` symbol libraries so `<Lib>` names and `.log` files stay clean.
-* **BAML CLI (for Live JLCPCB Catalog Search & Schematic Verification)**: The catalog helper (`scripts/jlcpcb_search`) and schematic verification helper (`scripts/verify_schematic`) are written in BAML (tested with `baml-cli 0.27.0`). Check with `baml --version`; if missing, install via:
-  * **macOS / Linux (Homebrew)**: `brew install baml`
-  * **macOS / Linux (curl)**: `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s`
-  * **Windows (PowerShell)**: `irm https://pkg.boundaryml.com/install.ps1 | iex`
+* **BAML CLI (for Live JLCPCB Catalog Search & Schematic Verification)**: The catalog helper (`scripts/jlcpcb_search`) and schematic verification helper (`scripts/verify_schematic`) are written in BAML (tested with `baml-cli 0.27.0`). Confirm `baml` is installed with `baml --version`; if it fails due to sandbox/`~/.baml` restrictions (or `command not found` from a sandboxed `$HOME` path), retry with `BypassSandbox: true` before concluding `baml` is missing.
+  * **Install** (per the [BAML Quickstart](https://boundaryml.com/quickstart), then re-run `baml --version`):
+    * **macOS / Linux (Homebrew)**: `brew install baml`
+    * **macOS / Linux (install script)**: `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s`
+    * **Arch Linux**: `yay -S baml-bin`
+    * **Windows (PowerShell)**: `irm https://pkg.boundaryml.com/install.ps1 | iex`
   * **Sandbox & First-Run Notes**: The first `baml` invocation downloads the toolchain into `~/.baml/` and requires network access. Because `baml` reads `~/.baml/state.toml` on startup (even with `BAML_TELEMETRY=off`), sandboxed agent terminals that block `~/.baml`—in addition to HTTPS access to `jlcpcb.com`—must run it outside the sandbox (`BypassSandbox: true`).
 * **Default Tool**: `KICAD` aliases `KICAD10`. Switch versions at the top of a script if targeting an older KiCad installation:
   ```python
