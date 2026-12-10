@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import pathlib
 import re
+import subprocess
 import sys
+import tempfile
 
 KICAD_PYTHON = pathlib.Path(
     "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
@@ -309,7 +312,108 @@ def load_silk_layout(path: pathlib.Path) -> dict:
 
 
 def _fmt_pos(item: dict) -> str:
-    return f"({item['x']}, {item['y']}, {item['deg']}°)"
+    return f"({item['x']}, {item['y']}, {item.get('deg', 0.0)}°)"
+
+
+def _diff_text_items(
+    old_items: list[dict], new_items: list[dict], *, prefix: str
+) -> list[str]:
+    """Emit item-level content and position diffs for silkscreen text lists."""
+    # Remove exact matches first (preserving duplicates via one-to-one matching).
+    unmatched_new = list(new_items)
+    rem_old: list[dict] = []
+    for item in old_items:
+        try:
+            idx = unmatched_new.index(item)
+        except ValueError:
+            rem_old.append(item)
+        else:
+            unmatched_new.pop(idx)
+    rem_new = unmatched_new
+
+    out: list[str] = []
+
+    # 1. Match renamed items on the same layer at nearly the same position (<= 0.15 mm).
+    used_old: set[int] = set()
+    used_new: set[int] = set()
+    rename_pairs: list[tuple[float, int, int]] = []
+    for oi, old in enumerate(rem_old):
+        for ni, new in enumerate(rem_new):
+            if old.get("layer") != new.get("layer") or old.get("text") == new.get(
+                "text"
+            ):
+                continue
+            dist = math.hypot(
+                float(new["x"]) - float(old["x"]),
+                float(new["y"]) - float(old["y"]),
+            )
+            if dist <= 0.15:
+                rename_pairs.append((dist, oi, ni))
+    rename_pairs.sort()
+    for _, oi, ni in rename_pairs:
+        if oi in used_old or ni in used_new:
+            continue
+        used_old.add(oi)
+        used_new.add(ni)
+        old, new = rem_old[oi], rem_new[ni]
+        layer = new["layer"]
+        if _fmt_pos(old) == _fmt_pos(new):
+            out.append(
+                f"{prefix}[{layer}] renamed {old['text']!r} -> {new['text']!r} at {_fmt_pos(new)}"
+            )
+        else:
+            out.append(
+                f"{prefix}[{layer}] renamed {old['text']!r} -> {new['text']!r} {_fmt_pos(old)} -> {_fmt_pos(new)}"
+            )
+
+    # 2. Match moved/rotated/resized items with identical (layer, text) by nearest distance.
+    move_pairs: list[tuple[float, int, int]] = []
+    for oi, old in enumerate(rem_old):
+        if oi in used_old:
+            continue
+        for ni, new in enumerate(rem_new):
+            if ni in used_new:
+                continue
+            if old.get("layer") == new.get("layer") and old.get("text") == new.get(
+                "text"
+            ):
+                dist = math.hypot(
+                    float(new["x"]) - float(old["x"]),
+                    float(new["y"]) - float(old["y"]),
+                )
+                move_pairs.append((dist, oi, ni))
+    move_pairs.sort()
+    for _, oi, ni in move_pairs:
+        if oi in used_old or ni in used_new:
+            continue
+        used_old.add(oi)
+        used_new.add(ni)
+        old, new = rem_old[oi], rem_new[ni]
+        layer, text = new["layer"], new["text"]
+        size_note = ""
+        if old.get("height") != new.get("height") or old.get("thickness") != new.get(
+            "thickness"
+        ):
+            size_note = (
+                f" (h {old.get('height')}->{new.get('height')}, "
+                f"t {old.get('thickness')}->{new.get('thickness')})"
+            )
+        out.append(
+            f"{prefix}[{layer}] {text!r} {_fmt_pos(old)} -> {_fmt_pos(new)}{size_note}"
+        )
+
+    # 3. Report remaining removed and added items.
+    for oi, old in enumerate(rem_old):
+        if oi not in used_old:
+            out.append(
+                f"{prefix}[{old['layer']}] removed {old['text']!r} from {_fmt_pos(old)}"
+            )
+    for ni, new in enumerate(rem_new):
+        if ni not in used_new:
+            out.append(
+                f"{prefix}[{new['layer']}] added {new['text']!r} at {_fmt_pos(new)}"
+            )
+    return out
 
 
 def summarize_silk_diff(old_layout: dict | None, new_layout: dict) -> list[str]:
@@ -325,13 +429,18 @@ def summarize_silk_diff(old_layout: dict | None, new_layout: dict) -> list[str]:
         return [summary]
 
     changes: list[str] = []
-    for key in ("qr_rects", "dots", "segments", "board_texts"):
+    for key in ("qr_rects", "dots", "segments"):
         old_items = old_layout.get(key, [])
         new_items = new_layout.get(key, [])
         if old_items != new_items:
             changes.append(
                 f"{key}: updated ({len(old_items)} -> {len(new_items)} items)"
             )
+
+    old_bt = old_layout.get("board_texts", [])
+    new_bt = new_layout.get("board_texts", [])
+    if old_bt != new_bt:
+        changes.extend(_diff_text_items(old_bt, new_bt, prefix="board_text "))
 
     old_fps = old_layout.get("footprints", {})
     new_fps = new_layout.get("footprints", {})
@@ -353,18 +462,15 @@ def summarize_silk_diff(old_layout: dict | None, new_layout: dict) -> list[str]:
             or_d, nr_d = old_e.get("ref"), new_e.get("ref")
             if isinstance(or_d, dict) and isinstance(nr_d, dict):
                 parts.append(f"REF {_fmt_pos(or_d)} -> {_fmt_pos(nr_d)}")
+            elif isinstance(or_d, dict) and nr_d is None:
+                parts.append(f"REF {_fmt_pos(or_d)} -> hidden")
+            elif or_d is None and isinstance(nr_d, dict):
+                parts.append(f"REF hidden -> {_fmt_pos(nr_d)}")
             else:
                 parts.append(f"REF {or_d} -> {nr_d}")
         if old_e.get("texts") != new_e.get("texts"):
             ot_list, nt_list = old_e.get("texts", []), new_e.get("texts", [])
-            if len(ot_list) == len(nt_list) == 1:
-                ot, nt = ot_list[0], nt_list[0]
-                if ot.get("text") == nt.get("text"):
-                    parts.append(f"'{nt['text']}' {_fmt_pos(ot)} -> {_fmt_pos(nt)}")
-                else:
-                    parts.append(f"text '{ot.get('text')}' -> '{nt.get('text')}'")
-            else:
-                parts.append(f"texts ({len(ot_list)} -> {len(nt_list)} items)")
+            parts.extend(_diff_text_items(ot_list, nt_list, prefix=""))
         changes.append(f"{ref}: {', '.join(parts) if parts else 'updated'}")
     return changes
 
@@ -622,6 +728,68 @@ def apply_silk_layout(
     return len(pinned_refs), auto_count
 
 
+def apply_silk_layout_file(
+    board: pcbnew.BOARD,
+    layout_path: pathlib.Path,
+    *,
+    add_fab_notes: bool = False,
+) -> tuple[int, int]:
+    """Load `layout_path` and apply its silkscreen layout to `board` in place."""
+    layout = load_silk_layout(layout_path)
+    return apply_silk_layout(board, layout, add_fab_notes=add_fab_notes)
+
+
+def _check_kicad_lock_warning(pcb_path: pathlib.Path) -> str | None:
+    lock_path = pcb_path.parent / f"~{pcb_path.name}.lck"
+    if lock_path.exists():
+        return (
+            f"NOTICE: KiCad lock file {lock_path.name} detected. "
+            f"Reload {pcb_path.name} in KiCad PCB Editor (File -> Revert) "
+            "so GUI saves do not overwrite disk updates."
+        )
+    return None
+
+
+def _load_git_baseline_layout(pcb_path: pathlib.Path, rev: str = "HEAD") -> dict | None:
+    if not rev or rev.startswith("-"):
+        return None
+    pcb_abs = pcb_path.resolve()
+    try:
+        top_res = subprocess.run(
+            ["git", "-C", str(pcb_abs.parent), "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    if top_res.returncode != 0:
+        return None
+    toplevel = pathlib.Path(top_res.stdout.strip()).resolve()
+    try:
+        rel_path = pcb_abs.relative_to(toplevel).as_posix()
+    except ValueError:
+        return None
+    try:
+        show_res = subprocess.run(
+            ["git", "-C", str(toplevel), "show", f"{rev}:{rel_path}"],
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    if show_res.returncode != 0 or not show_res.stdout:
+        return None
+    with tempfile.NamedTemporaryFile(suffix=".kicad_pcb", delete=False) as tf:
+        tf.write(show_res.stdout)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        baseline_board = pcbnew.LoadBoard(str(tmp_path))
+        return extract_silk_layout(baseline_board)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def _collect_all_silk_boxes(
     board: pcbnew.BOARD,
 ) -> list[tuple[str, int, tuple[float, float, float, float]]]:
@@ -815,6 +983,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Run strict silkscreen collision/keepout/tether inspection.",
     )
+    mode.add_argument(
+        "--diff-git",
+        nargs="?",
+        const="HEAD",
+        default=None,
+        metavar="REV",
+        help="Show silkscreen content/position diff between PCB and git REV (default: HEAD).",
+    )
     parser.add_argument(
         "--layout",
         type=pathlib.Path,
@@ -844,6 +1020,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if inspect_board_silk(args.pcb) else 1
 
     board = pcbnew.LoadBoard(str(args.pcb))
+    if args.diff_git is not None:
+        new_layout = extract_silk_layout(board)
+        base_layout = _load_git_baseline_layout(args.pcb, args.diff_git)
+        if base_layout is None:
+            print(
+                f"ERROR: Could not load {args.pcb} from git revision {args.diff_git!r}."
+            )
+            return 1
+        changes = summarize_silk_diff(base_layout, new_layout)
+        print(f"Silkscreen diff for {args.pcb.name} vs git {args.diff_git}:")
+        if changes:
+            for line in changes:
+                print(f"  - {line}")
+        else:
+            print("  - No silkscreen changes.")
+        inspect_board_silk(args.pcb)
+        return 0
+
     if args.extract:
         new_layout = extract_silk_layout(board)
         old_layout = load_silk_layout(args.layout) if args.layout.exists() else None
@@ -856,6 +1050,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  - {line}")
         else:
             print("  - No changes.")
+        if old_layout is None:
+            git_base = _load_git_baseline_layout(args.pcb, "HEAD")
+            if git_base is not None:
+                git_changes = summarize_silk_diff(git_base, new_layout)
+                print("Changes vs git HEAD:")
+                if git_changes:
+                    for line in git_changes:
+                        print(f"  - {line}")
+                else:
+                    print("  - No silkscreen changes.")
         inspect_board_silk(args.pcb)
         return 0
 
@@ -874,6 +1078,9 @@ def main(argv: list[str] | None = None) -> int:
             f"Updated silkscreen in {args.pcb.name}: {pinned} pinned, {auto} auto-placed."
         )
         ok = inspect_board_silk(args.pcb)
+        lock_msg = _check_kicad_lock_warning(args.pcb)
+        if lock_msg:
+            print(lock_msg)
         return 0 if ok else 1
 
     if args.show is not None:

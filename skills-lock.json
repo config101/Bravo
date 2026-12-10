@@ -36,7 +36,7 @@
       "sourceType": "github"
     },
     "describe-schematic-pdf": {
-      "commit": "4b5ee3ac36e5c4e904535c25f70c3532da725731",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
       "computedHash": "f17dab0297c6e8f547f0c5d472e4c4d7302ed921b0aa4ff7ede0dff3fe5b3ed1",
       "skillPath": "packs/hardware/describe-schematic-pdf/SKILL.md",
       "source": "domesticmouse/skills",
@@ -57,21 +57,21 @@
       "sourceType": "github"
     },
     "eurorack-brutalist-panel": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
       "computedHash": "5753e6375b6cbb1107ef9204a8598969dc1b847d312265a7571df347bfd360cc",
       "skillPath": "packs/hardware/eurorack-brutalist-panel/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "eurorack-panel": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
       "computedHash": "c9782f2356f90efdd3c3ee5afbf27b145443e6f2cd526a28fed8481ab0770eb7",
       "skillPath": "packs/hardware/eurorack-panel/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "extract-pdf-schematic": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
       "computedHash": "0914e8dcff781dece180c74ba519ba8b12efef9d23b330981de24230be904b0f",
       "skillPath": "packs/hardware/extract-pdf-schematic/SKILL.md",
       "source": "domesticmouse/skills",
@@ -134,22 +134,22 @@
       "sourceType": "github"
     },
     "kicad-pcbnew-layout": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
-      "computedHash": "e7016ff5abff6d1ebd46fadaf5e11d99da8081677ff86b1d33706d1cf3dd5a99",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
+      "computedHash": "ced3be45ad8b6d5be9396776f32fa88625d5ad69ce3da6545851b205832e5a30",
       "skillPath": "packs/hardware/kicad-pcbnew-layout/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "kicad-schematic-layout": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
-      "computedHash": "d3d1dfb7c7678523f71edbad912159229187fca3dd56d63cc977d6b2ba829574",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
+      "computedHash": "b4495ffcd7fb7f63c41142a1f3b2b1c96d3b3d4249c099a075d9ba3d213025d4",
       "skillPath": "packs/hardware/kicad-schematic-layout/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
     },
     "kicad-silkscreen-markup": {
-      "commit": "3fe95a041b860d9235c9aaf5b13d768b07ae4d47",
-      "computedHash": "9179deb5968d2456b4be1a1ca1998b0835432149a3b0fc109933b2fe2056c1f7",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
+      "computedHash": "a8cb48d99bed9869acfc9d8af6a536aab77f152812fe68d7049963a74fc2b684",
       "skillPath": "packs/hardware/kicad-silkscreen-markup/SKILL.md",
       "source": "domesticmouse/skills",
       "sourceType": "github"
@@ -239,7 +239,7 @@
       "sourceType": "github"
     },
     "skidl": {
-      "commit": "4b5ee3ac36e5c4e904535c25f70c3532da725731",
+      "commit": "8c96adc24d2a5f191369c90714d85e2d23cfb7ac",
       "computedHash": "6f8ea70377319347acb5118d9b0afef7f45bf4eb26588ff903e70ca48c0a75ab",
       "skillPath": "packs/hardware/skidl/SKILL.md",
       "source": "domesticmouse/skills",

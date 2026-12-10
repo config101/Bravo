@@ -63,13 +63,55 @@ Use [silk_layout.py](../scripts/silk_layout.py) and [render_silk_preview.py](../
 
 ---
 
-## 3. Workflow B — Sync Manual KiCad GUI Edits
+## 3. Workflow B — Sync Manual KiCad GUI Edits (Content + Positioning)
 
-> **CRITICAL:** If labels were moved manually in KiCad PCB Editor, always run `--extract` **before** running `--apply` or your board generator script, or unsynced GUI edits will be overwritten.
+> **CRITICAL:** If silkscreen text content or positions were edited in KiCad PCB Editor, always run `--diff-git` / `--extract` **before** running `--apply` or your board generator script (`*_pcb.py`), or unsynced GUI edits will be overwritten.
+
+### Step 1: Diff & Extract First
 
 ```bash
+# Read-only item-level diff of renamed, added, removed, and moved texts vs. git HEAD
+python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_layout.py \
+  --pcb Board.kicad_pcb --diff-git
+
+# Extract current GUI silkscreen state into silk_layout.json
 python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_layout.py \
   --pcb Board.kicad_pcb --extract --layout silk_layout.json
 ```
 
-Review the printed per-ref diff and `inspect_board_silk` status, then render full-side verification previews (`--side top --full` and `--side bottom --full`) alongside `kicad-cli pcb drc --refill-zones --severity-all`.
+### Step 2: Clean Up Hand-Dragged Alignment & Content Edits in `silk_layout.json`
+
+1. **Snap pin-row labels:** Align vertical header pin labels to exact pad `Y` coordinates (or horizontal header labels to exact pad `X` coordinates). Keep crisp visual edge alignment:
+   - On `F.SilkS`, visual left-alignment means matching `bbox.left` (`x_center = target_left + width / 2`).
+   - On `B.SilkS`, visual left-alignment (looking at the back of the board) means matching `bbox.right` (`x_center = target_right - width / 2`).
+2. **Center connector & board callouts:** Snap connector warnings/titles onto the connector centerline or open bay center (`deg: 0.0` or `90.0`).
+3. **Resolve hidden carrier/board footprints (`UNLABELED`):** If the user hid a multi-header/carrier footprint's reference and deleted its secondary label (e.g., an Arduino shield carrier `A1`), `silk_annotator.py --inspect` reports `UNLABELED`. Rather than re-adding unwanted `B.SilkS` clutter, move an existing board title (such as `"PY32 Uno R3"` on `F.SilkS`) from top-level `board_texts` into that footprint's `"texts"` list (`"A1": {"ref": null, "texts": [...]}`), keeping identical visual output, `0` tether drift, and `100%` coverage.
+4. **Propagate renamed component text upstream:** When a component's label text itself changed (not just coordinates), update `silk_layout.json`, any label override map in `*_pcb.py`, and upstream SKiDL `part.fields["Silkscreen"]` (if applicable) so schematic/netlist/PCB metadata stay aligned.
+
+### Step 3: Keep PCB Generators (`*_pcb.py`) in Sync
+
+- **Declarative hook (recommended):** In `*_pcb.py`, apply `silk_layout.json` automatically when present (with an explicit opt-out such as `--regenerate-silk` when deliberately regenerating from scratch):
+  ```python
+  import silk_layout as sl
+
+  if SILK_LAYOUT_PATH.exists() and not args.regenerate_silk:
+      sl.apply_silk_layout_file(board, SILK_LAYOUT_PATH)
+  else:
+      apply_procedural_silkscreen(board, footprints, components)
+  ```
+- **Procedural sync:** If `*_pcb.py` does not load `silk_layout.json`, update the corresponding `place_board_label()`, `add_silk_text()`, or `place_ref_val_pair()` calls in `*_pcb.py` so `make pcb` / `make rebuild` reproduces the synced layout.
+
+### Step 4: Restamp, Verify, Rebuild Gerbers, and Avoid GUI Pitfalls
+
+```bash
+# Restamp cleaned layout onto PCB in place and verify RESULT: PASS
+python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_layout.py \
+  --pcb Board.kicad_pcb --apply --layout silk_layout.json
+
+# Verify zero DRC errors/warnings and rebuild production Gerbers
+kicad-cli pcb drc --severity-all --refill-zones --schematic-parity --format json --output /tmp/drc.json Board.kicad_pcb
+make production  # or your project's Gerber/production export command
+```
+
+- **Pitfall — `*.kicad_prl` + `--preset follow_pcb_editor`:** Turning off top or bottom layer visibility in KiCad PCB Editor persists that layer mask into `*.kicad_prl`, causing `kicad-cli pcb render --preset follow_pcb_editor` to render blank silkscreen/copper on hidden layers. Always verify using KiCad's default render preset (omit `--preset follow_pcb_editor`) or `render_silk_preview.py` (`--side top --full` and `--side bottom --full`).
+- **Pitfall — `~Board.kicad_pcb.lck`:** When KiCad PCB Editor still has the board open, `--apply` updates disk only. Instruct the user to run **File → Revert** in KiCad PCB Editor before saving again from the GUI.

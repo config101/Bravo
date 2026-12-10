@@ -554,7 +554,12 @@ def load_netlist_parts_metadata(net_path: Path) -> dict[str, PartMetadata]:
                     and f_n[2] != ""
                 ):
                     fname = str(name_n[1])
-                    if fname.lower() not in _RESERVED_PROP_NAMES:
+                    key_l = fname.lower()
+                    if key_l == "datasheet" and not datasheet:
+                        datasheet = str(f_n[2])
+                    elif key_l == "description" and not description:
+                        description = str(f_n[2])
+                    elif key_l not in _RESERVED_PROP_NAMES:
                         fields[fname] = str(f_n[2])
 
         prop_nodes = list(_find_children(comp, "property"))
@@ -782,14 +787,16 @@ class SchematicBuilder:
             )
 
         sym_uuid = _det_uuid(f"sym:{ref}:{unit}")
-        lib_datasheet = "~"
+        lib_datasheet = ""
         lib_description = ""
         for pr in _find_children(lib_sym, "property"):
             if str(pr[1]) == "Datasheet":
                 lib_datasheet = str(pr[2])
             elif str(pr[1]) == "Description":
                 lib_description = str(pr[2])
-        datasheet = meta.datasheet or lib_datasheet or "~"
+        meta_ds = "" if meta.datasheet == "~" else meta.datasheet
+        lib_ds = "" if lib_datasheet == "~" else lib_datasheet
+        datasheet = meta_ds or lib_ds
         description = meta.description or lib_description
 
         rx, ry = round(sx + ref_offset[0], 4), round(sy + ref_offset[1], 4)
