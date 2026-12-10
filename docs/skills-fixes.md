@@ -19,10 +19,13 @@ Target files:
   3. Rank candidate stitching via coordinates on a `0.50 mm` grid (`0.15 mm` fallback) by 4-neighbor interior margin (`±0.45 mm` inside both polygons) and proximity to the pocket centroid rather than scanning from the top-left bounding-box corner (which hugs boundary traces).
   4. Document verifying a single connected GND polygon component and `0` `[unconnected_items]` in DRC.
 
-### 1.2 Reserve Dedicated `B.Cu` Thermal Heatsink Keepouts Before Routing
-- **Problem**: Adding a dual-sided thermal heatsink pour (e.g., SOT-223 LDO tab `LDO_5V` pour) without registering a `B.Cu` + via keepout in `GridRouter` lets unrelated signal/power taps bisect the `B.Cu` heatsink pour in half, starving thermal stitching vias.
+### 1.2 Size & Protect Dual-Sided Thermal Heatsink Pours on Both `F.Cu` and `B.Cu`
+- **Problem**:
+  1. Adding a dual-sided thermal heatsink pour (e.g., SOT-223 LDO tab `/LDO_5V` pour) without registering a `B.Cu` + via keepout in `GridRouter` lets unrelated signal/power taps (`VBUS`) bisect the `B.Cu` heatsink pour in half, starving thermal stitching vias.
+  2. Oversizing the heatsink rectangle into adjacent `F.Cu` trunk/bus channels (`/+5V_STACK`, `/VBUS_FUSED`, `/#HI`) leaves the `F.Cu` cutout bisected by traces—while blindly blocking an oversized `F.Cu` rectangle can stall PathFinder in neighboring bus channels.
 - **Required Fix**:
-  - Document and support reserving dedicated `B.Cu` thermal pour areas via `router.mark_static_rect(1, hx0, hy0, hx1, hy1, margin=0.35, block_via=True)` alongside `QR_RECT_MM` before routing, so non-net tracks and vias route cleanly around the thermal pad.
+  - Size the heatsink rectangle to the actual unobstructed `F.Cu` pocket around the regulator tab (e.g., `(27.20, 20.20, 36.20, 28.20)`), reserve `B.Cu` + vias via `router.mark_static_rect(1, hx0, hy0, hx1, hy1, margin=0.35, block_via=True)` alongside `QR_RECT_MM` before routing, and use a `1.40 mm` thermal via grid inside the overlap.
+  - Add a post-pour verification check asserting that **both** `F.Cu` and `B.Cu` thermal pours are single unbroken polygons (`>= 95%` fill ratio of the rect) with zero bisecting non-net traces.
 
 ### 1.3 Pre-Place Local GND Vias for Dense-Channel SMD Pads on Primary Side
 - **Problem**: `SKILL.md` Step 5 currently specifies pre-placing immediate `GND` vias for `B.Cu` SMD `GND` pads (Eurorack sandwich assumption). On `F.Cu`-populated boards, deferring `F.Cu` SMD `GND` fanout until after PathFinder lets dense signal channels box in crystal load caps (`C4`, `C5`) and decoupling caps (`C35`), producing `unconnected_items` DRC errors.
@@ -80,10 +83,10 @@ Target files:
 | # | Skill | Change | Verification |
 |---|-------|--------|--------------|
 | 1 | `kicad-pcbnew-layout` | BFS connected-component `stitch_gnd_voids()` + `BuildConnectivity()` before `Fill()` | 1 GND component, `0` `unconnected_items`, full `B.Cu` coverage |
-| 2 | `kicad-pcbnew-layout` | `B.Cu` + via keepout for thermal heatsink pours | `0` non-net `B.Cu` tracks inside heatsink rect |
+| 2 | `kicad-pcbnew-layout` | Size thermal heatsink rect to unobstructed `F.Cu` pocket + reserve `B.Cu`/via keepout + `1.40 mm` thermal via grid | Single unbroken `F.Cu` & `B.Cu` thermal polygons (`>= 95%` fill), `0` bisecting traces |
 | 3 | `kicad-pcbnew-layout` | Pre-place primary-side dense-channel SMD `GND` vias before PathFinder | `0` boxed-in cap `GND` pads |
 | 4 | `kicad-pcbnew-layout` | Emit off-grid THT anchor snap stubs on both `F.Cu` & `B.Cu`; include PTH `TP*` in `tht_points` | `power_trunk_check` passes |
 | 5 | `kicad-pcbnew-layout` | Document `trunk_width + clearance` vs. grid pitch & `anchor_r` tuning | `0` trunk clearance violations |
-| 6 | `kicad-pcbnew-layout` | Post-convergence zero-history polish + exact-geometry 45° staircase smoother | `0` hairpins/staircases, `0` DRC errors |
+| 6 | `kicad-pcbnew-layout` | Post-convergence zero-history polish + 3-pass cascading maximal-45° diagonal smoother | `0` hairpins/staircases, parallel 45° bus diagonals, `0` DRC errors |
 | 7 | `kicad-silkscreen-markup` | Skip footprint ref/val when a custom board header label exists | No double-labeled headers |
 | 8 | `kicad-silkscreen-markup` | Add `place_header_pin_labels()` helper enforcing `>= 0.80 / 0.15 mm` | `0` `[text_height]`, `0` `silk_overlap` DRC warnings |
