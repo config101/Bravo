@@ -1,8 +1,10 @@
 # Bravo M7 Rebuild — TODO
 
+> **Authoritative Execution Runbook:** See [`docs/plans/bravo-m7-execution-plan.md`](../docs/plans/bravo-m7-execution-plan.md) for the decision-complete 5-session plan covering Steps 4–7 (synthesized from closed Wayfinder tickets [#2](https://github.com/domesticmouse/Bravo/issues/2)–[#8](https://github.com/domesticmouse/Bravo/issues/8)). This file remains only as a brief status pointer until Step 7 retires it via `git rm`.
+
 ## Current Status
 
-**Goal:** Adapt `M7-Rebuild/` into a flush `139.70 × 91.44 mm` Bravo M7 replacement board powered by a 5 V-native `PY32F071R1BU6TR` (`C7434411`, QFN-64+EP) + `2× MCP23S17T-E/SS` (`C128577`, SSOP-28 on `SPI2`) + `SL2.1A` (`C192893`) USB 2.0 hub + `CH340N` (`C2977777`) USB-UART bridge + dual `TPS2116DRLR` (`C3235557`) ideal-diode power muxes, leaving `Bravo-V1.0/` untouched.
+**Goal:** Adapt `M7-Rebuild/` into a `139.70 × 104.14 mm` (`139.70 × 91.44 mm` Bravo stack envelope + centered `64.00 × 12.70 mm` bottom protruding switch tab) Bravo M7 replacement board powered by a 5 V-native `PY32F071R1BU6TR` (`C7434411`, QFN-64+EP) + `2× MCP23S17T-E/SS` (`C128577`, SSOP-28 on `SPI2`) + `SL2.1A` (`C192893`) USB 2.0 hub + `CH340N` (`C2977777`) USB-UART bridge + dual `TPS2116DRLR` (`C3235557`) ideal-diode power muxes, leaving `Bravo-V1.0/` untouched.
 
 **Stop Point:** Steps 1–3 are complete and verified. Work is paused in Step 4 (`M7-Rebuild/bravo_m7_pcb.py`) right before replacing the sequential promotion router with a PathFinder negotiated-congestion 4-connected A\* router.
 
@@ -59,7 +61,7 @@ _Remaining tasks:_
 
 - [ ] Update `M7-Rebuild/export_jlcpcb_cpl.py`:
   - Add Bravo M7 `LCSC_CORRECTIONS`:
-    - `C7434411`: `(0.0, 0.0, 0.0)` (`PY32F071R1BU6TR`)
+    - `C7434411`: `(270.0, 0.0, 0.0)` (`PY32F071R1BU6TR`)
     - `C128577`: `(270.0, 0.0, 0.0)` (`MCP23S17T-E/SS`)
     - `C192893`: `(270.0, 0.0, 0.0)` (`SL2.1A`)
     - `C2977777`: `(270.0, 0.0, 0.0)` (`CH340N`)
