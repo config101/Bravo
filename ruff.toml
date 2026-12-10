@@ -1,0 +1,12 @@
+extend-exclude = [
+    "Bravo-V1.0",
+    ".agents/skills",
+    "**/*_sklib.py",
+]
+
+[per-file-target-version]
+"M7-Rebuild/bravo_m7_pcb.py" = "py39"
+"M7-Rebuild/power_trunk_check.py" = "py39"
+
+[lint.per-file-ignores]
+"M7-Rebuild/software/platform/builder/framework.py" = ["F821"]

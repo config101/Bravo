@@ -14,25 +14,49 @@ import sys
 # EasyEDA / JLCPCB 0-degree footprint origins in KiCad's unrotated local frame
 # (+X right, +Y down).
 LCSC_CORRECTIONS: dict[str, tuple[float, float, float]] = {
-    "C7434410": (0.0, 0.0, 0.0),    # U1 PY32F071C1BU6TR: VQFN-48 -TL matches KiCad
-    "C22466350": (270.0, 0.0, 0.0), # D5 BAT54C: SOT-23-3 -BL -> +270 deg CCW to TL
-    "C20615829": (270.0, 0.0, 0.0), # U5 SRV05-4A: SOT-23-6 -BL -> +270 deg CCW to TL
+    "C7434410": (0.0, 0.0, 0.0),  # U1 PY32F071C1BU6TR: VQFN-48 -TL matches KiCad
+    "C22466350": (270.0, 0.0, 0.0),  # D5 BAT54C: SOT-23-3 -BL -> +270 deg CCW to TL
+    "C20615829": (270.0, 0.0, 0.0),  # U5 SRV05-4A: SOT-23-6 -BL -> +270 deg CCW to TL
     "C3021093": (180.0, 0.0, 0.0),  # U2 TPMIC5504-3.3YM5: SOT-23-5 -BR -> +180 deg
-    "C970558": (180.0, 0.0, 0.0),   # U3 ST LDL1117S50R: SOT-223-3 -BR -> +180 deg
-    "C3113": (180.0, 0.0, 0.0),     # U6 CJ431: SOT-23-3 -BR -> +180 deg
+    "C970558": (180.0, 0.0, 0.0),  # U3 ST LDL1117S50R: SOT-223-3 -BR -> +180 deg
+    "C3113": (180.0, 0.0, 0.0),  # U6 CJ431: SOT-23-3 -BR -> +180 deg
     "C3235557": (270.0, 0.0, 0.0),  # U7 TI TPS2116DRLR: SOT-583-8 -BL -> +270 deg
-    "C15127": (180.0, 0.0, 0.0),    # historical (removed in R3): AO3401A SOT-23-3 -BR -> +180 deg
-    "C2894897": (0.0, 0.0, -1.335), # J2 HC-TYPE-C-16P-01A: pad-box center shift
-    "C2297": (0.0, 0.0, 0.0),       # D2 KT-0805G: LED0805-R-RD (K on left == KiCad)
-    "C84256": (0.0, 0.0, 0.0),      # D3, D4 NCD0805R1: LED0805-RD (K on left == KiCad)
-    "C70590": (0.0, 0.0, 0.0),      # Y1 X322524MOB4SI: CRYSTAL-SMD_4P -BL == KiCad
-    "C318884": (0.0, 0.0, 0.0),     # SW1, SW2, SW3 TS-1187A-B-A-B: SW-SMD_4P -TL == KiCad
-    "C95872": (0.0, 0.0, 0.0),      # D1 M7 (1N4007): SMA_L4.3-W2.6-LS5.2-RD (K=1 left == KiCad)
-    "C13585": (0.0, 0.0, 0.0),      # C13 CL31A106KBHNNNE: symmetric 2-pin 1206 MLCC
-    "C347223": (180.0, 0.0, 0.0),   # historical (removed in R3): UMW AMS1117-5.0 SOT-223 -BR -> +180 deg
-    "C6187": (180.0, 0.0, 0.0),     # historical (removed in R3): Basic alt AMS1117-5.0 SOT-223 -BR -> +180 deg
-    "C8020": (0.0, 0.0, 0.0),       # historical (removed in R3): TAJB226K016RNJ CASE-B_3528 == KiCad
-    "C129568": (0.0, 0.0, 0.0),     # historical (removed in R3): CA45-B-16V-22uF-K CASE-B_3528 == KiCad
+    "C15127": (
+        180.0,
+        0.0,
+        0.0,
+    ),  # historical (removed in R3): AO3401A SOT-23-3 -BR -> +180 deg
+    "C2894897": (0.0, 0.0, -1.335),  # J2 HC-TYPE-C-16P-01A: pad-box center shift
+    "C2297": (0.0, 0.0, 0.0),  # D2 KT-0805G: LED0805-R-RD (K on left == KiCad)
+    "C84256": (0.0, 0.0, 0.0),  # D3, D4 NCD0805R1: LED0805-RD (K on left == KiCad)
+    "C70590": (0.0, 0.0, 0.0),  # Y1 X322524MOB4SI: CRYSTAL-SMD_4P -BL == KiCad
+    "C318884": (0.0, 0.0, 0.0),  # SW1, SW2, SW3 TS-1187A-B-A-B: SW-SMD_4P -TL == KiCad
+    "C95872": (
+        0.0,
+        0.0,
+        0.0,
+    ),  # D1 M7 (1N4007): SMA_L4.3-W2.6-LS5.2-RD (K=1 left == KiCad)
+    "C13585": (0.0, 0.0, 0.0),  # C13 CL31A106KBHNNNE: symmetric 2-pin 1206 MLCC
+    "C347223": (
+        180.0,
+        0.0,
+        0.0,
+    ),  # historical (removed in R3): UMW AMS1117-5.0 SOT-223 -BR -> +180 deg
+    "C6187": (
+        180.0,
+        0.0,
+        0.0,
+    ),  # historical (removed in R3): Basic alt AMS1117-5.0 SOT-223 -BR -> +180 deg
+    "C8020": (
+        0.0,
+        0.0,
+        0.0,
+    ),  # historical (removed in R3): TAJB226K016RNJ CASE-B_3528 == KiCad
+    "C129568": (
+        0.0,
+        0.0,
+        0.0,
+    ),  # historical (removed in R3): CA45-B-16V-22uF-K CASE-B_3528 == KiCad
 }
 
 # Package-prefix fallback when an LCSC code is not listed in LCSC_CORRECTIONS.

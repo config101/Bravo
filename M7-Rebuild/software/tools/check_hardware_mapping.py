@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check Rev R1/R3 board tables, variants, mirrored examples, vectors, and CAD netlist."""
-from pathlib import Path
+
 import argparse
 import re
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def _parse_pins(text: str) -> list[str]:
@@ -38,11 +39,13 @@ def _check_wiring_tables(core: Path, expected_r1: list[str]) -> None:
         re.DOTALL,
     )
     assert pm, "Missing #ifdef ARDUINO_MICROPETAL_UNO_R3 block in pwmPins[]"
-    base_pwm = [int(x) for x in re.findall(r"\{(\d+)\s*,\s*TIM\d+", pm.group(1) + pm.group(3))]
+    base_pwm = [
+        int(x) for x in re.findall(r"\{(\d+)\s*,\s*TIM\d+", pm.group(1) + pm.group(3))
+    ]
     assert base_pwm == [3, 4, 5, 6, 7, 9, 11], base_pwm
-    assert re.search(
-        r"\{8\s*,\s*TIM16\s*,\s*TIM_CHANNEL_1\s*,\s*2\}", pm.group(2)
-    ), f"Expected D8 TIM16_CH1 entry in R3 pwmPins[]: {pm.group(2)!r}"
+    assert re.search(r"\{8\s*,\s*TIM16\s*,\s*TIM_CHANNEL_1\s*,\s*2\}", pm.group(2)), (
+        f"Expected D8 TIM16_CH1 entry in R3 pwmPins[]: {pm.group(2)!r}"
+    )
 
 
 def _check_variants(root: Path) -> None:
@@ -60,7 +63,9 @@ def _check_variants(root: Path) -> None:
         assert re.search(
             rf"^#define\s+BUTTON_BUILTIN\s+{btn_pin}\b", pins_h, re.MULTILINE
         ), f"{name}: expected BUTTON_BUILTIN {btn_pin}"
-        pwm_line = re.search(r"^#define\s+digitalPinHasPWM\(p\)\s+(.+)$", pins_h, re.MULTILINE)
+        pwm_line = re.search(
+            r"^#define\s+digitalPinHasPWM\(p\)\s+(.+)$", pins_h, re.MULTILINE
+        )
         assert pwm_line, f"{name}: missing digitalPinHasPWM"
         pwm8_present = bool(re.search(r"\(p\)\s*==\s*8\b", pwm_line.group(1)))
         assert pwm8_present == has_pwm8, (name, pwm8_present, has_pwm8)
@@ -117,11 +122,19 @@ def _check_netlist(cad: Path, expected_r1: list[str], rev: str) -> None:
             "32": "SCL",
         }
     )
-    names = ["D" + str(i) for i in range(14)] + ["A" + str(i) for i in range(8)] + ["SDA", "SCL"]
+    names = (
+        ["D" + str(i) for i in range(14)]
+        + ["A" + str(i) for i in range(8)]
+        + ["SDA", "SCL"]
+    )
     observed: dict[str, str] = {}
     d12_refs: set[str] = set()
     for net in nets:
-        labels = [header[n.get("pin")] for n in net if n.get("ref") == "A1" and n.get("pin") in header]
+        labels = [
+            header[n.get("pin")]
+            for n in net
+            if n.get("ref") == "A1" and n.get("pin") in header
+        ]
         mcus = [n.get("pinfunction").split("_")[0] for n in net if n.get("ref") == "U1"]
         for label in labels:
             assert len(mcus) == 1, (label, mcus)
@@ -137,21 +150,31 @@ def _check_netlist(cad: Path, expected_r1: list[str], rev: str) -> None:
     all_node_refs = {n.get("ref") for net in nets for n in net}
 
     if rev == "r3":
-        assert "U4" not in comps and "U4" not in all_node_refs, "Rev R3 netlist must not contain U4 CAN"
+        assert "U4" not in comps and "U4" not in all_node_refs, (
+            "Rev R3 netlist must not contain U4 CAN"
+        )
 
         assert "SW1" in comps, "Rev R3 netlist missing SW1"
         sw1_nets = [net for net in nets if any(n.get("ref") == "SW1" for n in net)]
         assert len(sw1_nets) == 2, f"Expected 2 nets on SW1, got {len(sw1_nets)}"
         sw1_gnd = [net for net in sw1_nets if net.get("name") == "GND"]
         sw1_sig = [net for net in sw1_nets if net.get("name") != "GND"]
-        assert len(sw1_gnd) == 1 and len(sw1_sig) == 1, [net.get("name") for net in sw1_nets]
-        sig_mcus = [n.get("pinfunction").split("_")[0] for n in sw1_sig[0] if n.get("ref") == "U1"]
+        assert len(sw1_gnd) == 1 and len(sw1_sig) == 1, [
+            net.get("name") for net in sw1_nets
+        ]
+        sig_mcus = [
+            n.get("pinfunction").split("_")[0]
+            for n in sw1_sig[0]
+            if n.get("ref") == "U1"
+        ]
         sig_a1 = [n.get("pin") for n in sw1_sig[0] if n.get("ref") == "A1"]
         assert sig_mcus == ["PA8"], sig_mcus
         assert not sig_a1, f"SW1 signal net must not connect to A1 header: {sig_a1}"
         assert "SW1" not in d12_refs, "Rev R3 SW1 must not share D12 (PB14)"
 
-        assert "Y1" in comps and "24MHz" in comps["Y1"], f"Expected 24MHz Y1, got {comps.get('Y1')!r}"
+        assert "Y1" in comps and "24MHz" in comps["Y1"], (
+            f"Expected 24MHz Y1, got {comps.get('Y1')!r}"
+        )
         y1_non_gnd = [
             net
             for net in nets
@@ -182,14 +205,36 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     core = root / "hardware/micropetal/py32/cores/micropetal"
     expected_r1 = (
-        ["PB0", "PB1", "PB2", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8", "PB9", "PB12", "PB15", "PB14", "PB13"]
+        [
+            "PB0",
+            "PB1",
+            "PB2",
+            "PB3",
+            "PB4",
+            "PB5",
+            "PB6",
+            "PB7",
+            "PB8",
+            "PB9",
+            "PB12",
+            "PB15",
+            "PB14",
+            "PB13",
+        ]
         + ["PA" + str(i) for i in range(8)]
         + ["PB11", "PB10"]
     )
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--netlist", type=Path, help="KiCad XML netlist to check against the core")
-    parser.add_argument("--rev", choices=["r3", "r1"], default="r3", help="Hardware revision for netlist checks (default: r3)")
+    parser.add_argument(
+        "--netlist", type=Path, help="KiCad XML netlist to check against the core"
+    )
+    parser.add_argument(
+        "--rev",
+        choices=["r3", "r1"],
+        default="r3",
+        help="Hardware revision for netlist checks (default: r3)",
+    )
     args = parser.parse_args()
 
     _check_wiring_tables(core, expected_r1)

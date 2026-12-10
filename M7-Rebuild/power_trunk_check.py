@@ -1,12 +1,11 @@
-#!/usr/bin/env python3
 """Pure-Python high-current power-trunk width, via, and stub verifier."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import heapq
 import math
-from typing import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -226,7 +225,9 @@ def verify_trunk_specs(
     for lc in low_current_specs:
         segs = tracks_by_net.get(lc.net, ())
         if not segs:
-            errors.append(f"{lc.net}: no tracks found (expected >= {lc.min_width:.2f} mm)")
+            errors.append(
+                f"{lc.net}: no tracks found (expected >= {lc.min_width:.2f} mm)"
+            )
             continue
         min_seen = min(seg.width for seg in segs)
         if min_seen < lc.min_width - 1e-4:

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile both frontends and all examples for Rev R3 and Rev R1. Does not access a board."""
+
 import argparse
 import json
 import os
@@ -27,7 +28,11 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--arduino-cli", default=default_arduino_cli())
 p.add_argument("--config-file", required=True)
 p.add_argument("--pio", default="pio")
-p.add_argument("--netlist", type=Path, help="Optional KiCad XML netlist for check_hardware_mapping.py")
+p.add_argument(
+    "--netlist",
+    type=Path,
+    help="Optional KiCad XML netlist for check_hardware_mapping.py",
+)
 args = p.parse_args()
 
 
@@ -49,8 +54,12 @@ results = []
 def run(name: str, cmd: list[str]) -> None:
     log = logs / f"{name}.log"
     with log.open("w") as f:
-        status = subprocess.run(cmd, cwd=root, stdout=f, stderr=subprocess.STDOUT).returncode
-    results.append({"name": name, "passed": status == 0, "log": str(log.relative_to(root))})
+        status = subprocess.run(
+            cmd, check=False, cwd=root, stdout=f, stderr=subprocess.STDOUT
+        ).returncode
+    results.append(
+        {"name": name, "passed": status == 0, "log": str(log.relative_to(root))}
+    )
     print(("PASS " if status == 0 else "FAIL ") + name, flush=True)
     if status:
         print(log.read_text()[-5000:])
@@ -76,6 +85,7 @@ if netlist_path is None:
                 str(top_sch),
             ],
             cwd=root.parent,
+            check=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -83,7 +93,10 @@ if netlist_path is None:
         if res.returncode == 0 and exported_xml.is_file():
             netlist_path = exported_xml
         else:
-            print("WARN: kicad-cli netlist export failed; running mapping check without XML", flush=True)
+            print(
+                "WARN: kicad-cli netlist export failed; running mapping check without XML",
+                flush=True,
+            )
             if res.stdout:
                 print(res.stdout[-2000:])
 if netlist_path is not None:
@@ -92,9 +105,14 @@ if netlist_path is not None:
 run("pin-vector-map", map_cmd)
 
 cfg = str(Path(args.config_file).resolve())
-sketches = sorted((root / "examples").glob("*/*.ino")) + [root / "tests/CompileSmoke/CompileSmoke.ino"]
+sketches = sorted((root / "examples").glob("*/*.ino")) + [
+    root / "tests/CompileSmoke/CompileSmoke.ino"
+]
 
-for board_tag, fqbn in [("r3", "micropetal:py32:micropetal_uno_r3"), ("r1", "micropetal:py32:micropetal_uno")]:
+for board_tag, fqbn in [
+    ("r3", "micropetal:py32:micropetal_uno_r3"),
+    ("r1", "micropetal:py32:micropetal_uno"),
+]:
     for sketch in sketches:
         name = f"arduino-{board_tag}-{sketch.stem}"
         run(

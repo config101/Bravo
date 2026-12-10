@@ -1,0 +1,16 @@
+{
+  "ruff-on-change": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/ruff-on-change.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
