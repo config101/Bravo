@@ -1,0 +1,25 @@
+{
+  "name": "MicroPetal Uno R3",
+  "vendor": "MicroPetal",
+  "url": "https://github.com/domesticmouse/MicroPetal",
+  "frameworks": [
+    "arduino"
+  ],
+  "build": {
+    "core": "micropetal",
+    "variant": "micropetal_uno_r3",
+    "board": "MICROPETAL_UNO_R3",
+    "cpu": "cortex-m0plus",
+    "mcu": "py32f071c1bu6",
+    "f_cpu": "48000000L",
+    "hse_value": 24000000
+  },
+  "upload": {
+    "maximum_size": 131072,
+    "maximum_ram_size": 16384,
+    "protocol": "custom",
+    "protocols": [
+      "custom"
+    ]
+  }
+}

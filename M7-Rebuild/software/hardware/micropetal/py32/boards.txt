@@ -1,0 +1,33 @@
+menu.clock=Clock Source
+
+micropetal_uno.name=MicroPetal Uno R1 (PY32F071, experimental)
+micropetal_uno.build.mcu=cortex-m0plus
+micropetal_uno.build.f_cpu=8000000L
+micropetal_uno.build.hse_value=8000000
+micropetal_uno.build.board=MICROPETAL_UNO_R1
+micropetal_uno.build.core=micropetal
+micropetal_uno.build.variant=micropetal_uno
+micropetal_uno.upload.maximum_size=131072
+micropetal_uno.upload.maximum_data_size=16384
+micropetal_uno.upload.tool=puyaisp
+micropetal_uno.upload.protocol=usb
+
+micropetal_uno_r3.name=MicroPetal Uno R3 (PY32F071, experimental)
+micropetal_uno_r3.build.mcu=cortex-m0plus
+micropetal_uno_r3.build.f_cpu=48000000L
+micropetal_uno_r3.build.hse_value=24000000
+micropetal_uno_r3.build.board=MICROPETAL_UNO_R3
+micropetal_uno_r3.build.core=micropetal
+micropetal_uno_r3.build.variant=micropetal_uno_r3
+micropetal_uno_r3.upload.maximum_size=131072
+micropetal_uno_r3.upload.maximum_data_size=16384
+micropetal_uno_r3.upload.tool=puyaisp
+micropetal_uno_r3.upload.protocol=usb
+micropetal_uno_r3.menu.clock.48mhz=48 MHz (24 MHz HSE x PLL x2, USB-ready)
+micropetal_uno_r3.menu.clock.48mhz.build.f_cpu=48000000L
+micropetal_uno_r3.menu.clock.72mhz=72 MHz (24 MHz HSE x PLL x3, no USB)
+micropetal_uno_r3.menu.clock.72mhz.build.f_cpu=72000000L
+micropetal_uno_r3.menu.clock.24mhz=24 MHz (24 MHz HSE direct)
+micropetal_uno_r3.menu.clock.24mhz.build.f_cpu=24000000L
+micropetal_uno_r3.menu.clock.8mhz=8 MHz (Internal HSI)
+micropetal_uno_r3.menu.clock.8mhz.build.f_cpu=8000000L

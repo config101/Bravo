@@ -1,0 +1,5619 @@
+(export 
+  (version "D")
+  (design
+    (source "bravo_m7.py")
+    (date "12/10/2026 03:32 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/tp/")
+      (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 2)
+      (name "/mcu/")
+      (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 3)
+      (name "/bus/")
+      (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 4)
+      (name "/usb/")
+      (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 5)
+      (name "/exp/")
+      (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/io/")
+      (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
+      (name "/uart/")
+      (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 8)
+      (name "/pwr/")
+      (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 9)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "C1")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c1_vcc")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:983"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "82aa171f-0914-5dc4-8bfe-89d1124cb3ca"))
+    (comp
+      (ref "C11")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c11_5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:818"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "1cfffea3-5edd-5e86-bdaa-794853790011"))
+    (comp
+      (ref "C12")
+      (value "1uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "CL21B105KBFNNNE")
+        (field
+          (name "LCSC") "C28323")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c12_3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:863"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "e9874cf6-5a80-5bcf-9600-3f5912ef3640"))
+    (comp
+      (ref "C13")
+      (value "10uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_1206_3216Metric")
+      (fields
+        (field
+          (name "MPN") "CL31A106KBHNNNE")
+        (field
+          (name "LCSC") "C13585")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c13_vin")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:768"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "9c9991fe-b4f0-51ab-b024-327efd0c0ab4"))
+    (comp
+      (ref "C14")
+      (value "4.7uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "CL10A475KO8NNNC")
+        (field
+          (name "LCSC") "C19666")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "4.7uF 0603 ceramic output cap on LDO_5V")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c14_u3_out")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:799"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "8357654c-44b8-5c56-be74-fa892e146b59"))
+    (comp
+      (ref "C16")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c16_nrst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1048"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "d858dc15-23ba-58a5-87ac-d3bb2a2ba246"))
+    (comp
+      (ref "C17")
+      (value "1uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "CL21B105KBFNNNE")
+        (field
+          (name "LCSC") "C28323")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c17_vcc_bulk")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:985"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "29683a62-00b1-51c8-a6fc-4aba1e80f98f"))
+    (comp
+      (ref "C19")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "Local VBUS decoupling ahead of F1 and adjacent to U5.5 (VP)")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c19_vbus")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:389"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "958f8b15-628b-5713-aeaa-ddd3267d8463"))
+    (comp
+      (ref "C2")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c2_vcc")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:984"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "9c68594d-c918-54e4-98f3-889dd08a99b9"))
+    (comp
+      (ref "C20")
+      (value "1uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "CL21B105KBFNNNE")
+        (field
+          (name "LCSC") "C28323")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "1uF 0805 VBUS_FUSED cap adjacent to U7.6 (VIN2)")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c20_vbus_fused")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:669"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "4a5cfc2d-8121-565e-9709-9d08472c8f00"))
+    (comp
+      (ref "C22")
+      (value "1uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "CL21B105KBFNNNE")
+        (field
+          (name "LCSC") "C28323")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "1uF 0805 LDO_5V cap beside U7.3 (VIN1)")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c22_ldo_5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:673"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "bb3be5a2-bbd6-54ab-8e43-f8d4db8aa567"))
+    (comp
+      (ref "C24")
+      (value "4.7uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "CL10A475KO8NNNC")
+        (field
+          (name "LCSC") "C19666")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c24_hub_vcc5")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:443"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "768968f3-bcd2-5426-a7f0-166dd87460da"))
+    (comp
+      (ref "C25")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c25_hub_vcc5")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:444"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "6f2d1f59-0320-57c9-a6f9-5f2d41477aaa"))
+    (comp
+      (ref "C26")
+      (value "4.7uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "CL10A475KO8NNNC")
+        (field
+          (name "LCSC") "C19666")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c26_hub_3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:448"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "48b686f8-fa5d-5435-852c-5a93a44ccca3"))
+    (comp
+      (ref "C27")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c27_hub_3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:449"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "8ac0d9ba-2987-55b3-a4f9-74116655e5e4"))
+    (comp
+      (ref "C28")
+      (value "4.7uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "CL10A475KO8NNNC")
+        (field
+          (name "LCSC") "C19666")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c28_hub_1v8")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:453"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "286e637a-d081-5bed-a85e-1c7489c02289"))
+    (comp
+      (ref "C29")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c29_hub_1v8")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:454"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "c86f94a0-0a7e-5236-9f22-b8782174ef65"))
+    (comp
+      (ref "C3")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c3_vcca")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:996"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "88274def-4d9e-57cf-b301-420ff91f7596"))
+    (comp
+      (ref "C30")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c30_ch340_vcc")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:548"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/uart/")
+        (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/"))
+      (component_classes)
+      (tstamps "90eacdb6-e63d-5cc5-9932-d67cb9337809"))
+    (comp
+      (ref "C31")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c31_ch340_v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:554"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/uart/")
+        (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/"))
+      (component_classes)
+      (tstamps "3652e9c4-7cf9-5227-a029-026a9a4ab246"))
+    (comp
+      (ref "C32")
+      (value "1uF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "CL21B105KBFNNNE")
+        (field
+          (name "LCSC") "C28323")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c32_5v_local")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:710"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "47537f33-fb47-5369-9a5e-4c41e9a265fb"))
+    (comp
+      (ref "C33")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c33_5v_stack")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:713"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "a5518020-9aa3-5644-a028-f43f6f823f6a"))
+    (comp
+      (ref "C34")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c34_u10_vdd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1224"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "785116ad-ba91-55b0-a2ae-71ec56bef42d"))
+    (comp
+      (ref "C35")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c35_u11_vdd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1257"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "361deb66-942a-55e2-8465-95ea9807e15e"))
+    (comp
+      (ref "C36")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c36_mclk_deb")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1470"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "0f3d54ec-54da-5a89-a435-921d228b2530"))
+    (comp
+      (ref "C4")
+      (value "18pF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402CG180J500NT")
+        (field
+          (name "LCSC") "C1549")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c4_hse")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1032"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "61552be7-488f-5746-be8b-f767f309a0f1"))
+    (comp
+      (ref "C5")
+      (value "18pF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402CG180J500NT")
+        (field
+          (name "LCSC") "C1549")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c5_hse")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1033"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "698fb486-4763-5242-b3f7-ddde91307c05"))
+    (comp
+      (ref "C9")
+      (value "100nF")
+      (description "Unpolarized capacitor, small symbol")
+      (footprint "Capacitor_SMD:C_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "CL05B104KB54PNC")
+        (field
+          (name "LCSC") "C307331")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor, small symbol")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "c9_5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:817"))
+      (libsource
+        (lib "Device")
+        (part "C_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "24862710-7dba-5875-8430-f61864a9b580"))
+    (comp
+      (ref "D1")
+      (value "1N4007")
+      (description "1000V 1A General Purpose Rectifier Diode, DO-41")
+      (footprint "Diode_SMD:D_SMA")
+      (fields
+        (field
+          (name "MPN") "M7")
+        (field
+          (name "LCSC") "C95872")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "1000V 1A General Purpose Rectifier Diode, DO-41")
+        (field
+          (name "Footprint") "Diode_SMD:D_SMA")
+        (field
+          (name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+        (field
+          (name "SKiDL Tag") "d1_vin_prot")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:757"))
+      (libsource
+        (lib "Diode")
+        (part "1N4007"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "a1813fa3-f337-54c6-83f0-cb1e6b5c8423"))
+    (comp
+      (ref "D2")
+      (value "GREEN LED")
+      (description "Light emitting diode")
+      (footprint "LED_SMD:LED_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "KT-0805G")
+        (field
+          (name "LCSC") "C2297")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "STAT")
+        (field
+          (name "Description") "Light emitting diode")
+        (field
+          (name "Footprint") "LED_SMD:LED_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "d2_user_led")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1555"))
+      (libsource
+        (lib "Device")
+        (part "LED"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "8cd4e724-e1b4-5700-903e-e4233ae4f279"))
+    (comp
+      (ref "D3")
+      (value "RED LED")
+      (description "Light emitting diode")
+      (footprint "LED_SMD:LED_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "NCD0805R1")
+        (field
+          (name "LCSC") "C84256")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "5V")
+        (field
+          (name "Description") "Light emitting diode")
+        (field
+          (name "Footprint") "LED_SMD:LED_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "d3_led5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:831"))
+      (libsource
+        (lib "Device")
+        (part "LED"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "1e82d140-71e9-5363-88cf-a5c3e1b74cb7"))
+    (comp
+      (ref "D4")
+      (value "RED LED")
+      (description "Light emitting diode")
+      (footprint "LED_SMD:LED_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "NCD0805R1")
+        (field
+          (name "LCSC") "C84256")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "3V3")
+        (field
+          (name "Description") "Light emitting diode")
+        (field
+          (name "Footprint") "LED_SMD:LED_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "d4_led3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:876"))
+      (libsource
+        (lib "Device")
+        (part "LED"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "2da0544f-9f16-5abf-8a53-b1d2daa7b200"))
+    (comp
+      (ref "D5")
+      (value "BAT54C")
+      (description "dual schottky barrier diode, common cathode")
+      (footprint "Package_TO_SOT_SMD:SOT-23")
+      (fields
+        (field
+          (name "MPN") "BAT54C")
+        (field
+          (name "LCSC") "C22466350")
+        (field
+          (name "JLCPCB_Class") "Preferred Extended")
+        (field
+          (name "Description") "dual schottky barrier diode, common cathode")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+        (field
+          (name "Datasheet") "http://www.diodes.com/_files/datasheets/ds11005.pdf")
+        (field
+          (name "SKiDL Tag") "d5_clamp")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:483"))
+      (libsource
+        (lib "Diode")
+        (part "BAT54C"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "3e9d2336-9840-53d1-8ea0-1a67d27fffa7"))
+    (comp
+      (ref "F1")
+      (value "500mA Hold")
+      (description "Resettable fuse, polymeric positive temperature coefficient")
+      (footprint "Fuse:Fuse_1206_3216Metric")
+      (fields
+        (field
+          (name "MPN") "JK-NSMD050")
+        (field
+          (name "LCSC") "C561575")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Description") "Resettable fuse, polymeric positive temperature coefficient")
+        (field
+          (name "Footprint") "Fuse:Fuse_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "f1_polyfuse")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:408"))
+      (libsource
+        (lib "Device")
+        (part "Polyfuse"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "d567ab0a-06f6-5fdb-81be-e8178b84ba91"))
+    (comp
+      (ref "FB1")
+      (value "600R@100MHz")
+      (description "Ferrite bead, small symbol")
+      (footprint "Inductor_SMD:L_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "GZ1608D601TF")
+        (field
+          (name "LCSC") "C1002")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Ferrite bead, small symbol")
+        (field
+          (name "Footprint") "Inductor_SMD:L_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "fb1_vcca")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:943"))
+      (libsource
+        (lib "Device")
+        (part "FerriteBead_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "91c32978-cf06-5a4c-a02e-c64dce9a0e0d"))
+    (comp
+      (ref "FID1")
+      (value "Fiducial")
+      (description "Fiducial Marker")
+      (footprint "Fiducial:Fiducial_1mm_Mask2mm")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Fiducial")
+        (field
+          (name "Description") "Fiducial Marker")
+        (field
+          (name "Footprint") "Fiducial:Fiducial_1mm_Mask2mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "fid1")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1409"))
+      (libsource
+        (lib "Mechanical")
+        (part "Fiducial"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "3acc7cd3-2dca-5bfc-a01d-89b390bf5ca0")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "FID2")
+      (value "Fiducial")
+      (description "Fiducial Marker")
+      (footprint "Fiducial:Fiducial_1mm_Mask2mm")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Fiducial")
+        (field
+          (name "Description") "Fiducial Marker")
+        (field
+          (name "Footprint") "Fiducial:Fiducial_1mm_Mask2mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "fid2")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1409"))
+      (libsource
+        (lib "Mechanical")
+        (part "Fiducial"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "493b5d6b-eaf3-5ab8-9bcb-941b0423b168")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "FID3")
+      (value "Fiducial")
+      (description "Fiducial Marker")
+      (footprint "Fiducial:Fiducial_1mm_Mask2mm")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Fiducial")
+        (field
+          (name "Description") "Fiducial Marker")
+        (field
+          (name "Footprint") "Fiducial:Fiducial_1mm_Mask2mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "fid3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1409"))
+      (libsource
+        (lib "Mechanical")
+        (part "Fiducial"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "564e7951-f15e-5069-b385-a1d4a8d09853")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "FID4")
+      (value "Fiducial")
+      (description "Fiducial Marker")
+      (footprint "Fiducial:Fiducial_1mm_Mask2mm")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Fiducial")
+        (field
+          (name "Description") "Fiducial Marker")
+        (field
+          (name "Footprint") "Fiducial:Fiducial_1mm_Mask2mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "fid4")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1409"))
+      (libsource
+        (lib "Mechanical")
+        (part "Fiducial"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "e0d646e2-055a-54e8-8560-b4d16cb0a8ed")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "H701")
+      (value "LH")
+      (description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LH")
+        (field
+          (name "Notes") "Bravo Left Header 2x20 stackable (Pin 1 at 6.35, 21.59 mm)")
+        (field
+          (name "Description") "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "h701_lh")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1276"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_02x20_Odd_Even"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "7c30f4d6-4aec-510d-a726-ae50b116c4ff"))
+    (comp
+      (ref "H702")
+      (value "RH")
+      (description "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "RH")
+        (field
+          (name "Notes") "Bravo Right Header 2x20 stackable (Pin 1 at 130.81, 21.59 mm)")
+        (field
+          (name "Description") "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "h702_rh")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1291"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_02x20_Odd_Even"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "65bd2580-1af8-5440-a742-9bab93892782"))
+    (comp
+      (ref "J1")
+      (value "SWD")
+      (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Horizontal")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SWD 5V! 1:GND 2:CLK 3:DIO 4:5V")
+        (field
+          (name "Notes") "Recessed 5V SWD right-angle header; requires 5V-tolerant SWD probe")
+        (field
+          (name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "j1_swd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1429"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x04"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "5f978145-ad66-52ab-b720-8fb926f9d405"))
+    (comp
+      (ref "J2")
+      (value "USB2.0_16P")
+      (description "USB 2.0-only 16P Type-C Receptacle connector")
+      (footprint "Connector_USB:USB_C_Receptacle_HCTL_HC-TYPE-C-16P-01A")
+      (fields
+        (field
+          (name "MPN") "HC-TYPE-C-16P-01A")
+        (field
+          (name "LCSC") "C2894897")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Silkscreen") "USB-C")
+        (field
+          (name "Description") "USB 2.0-only 16P Type-C Receptacle connector")
+        (field
+          (name "Footprint") "Connector_USB:USB_C_Receptacle_HCTL_HC-TYPE-C-16P-01A")
+        (field
+          (name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+        (field
+          (name "SKiDL Tag") "j2_usbc")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:331"))
+      (libsource
+        (lib "Connector")
+        (part "USB_C_Receptacle_USB2.0_16P"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "1a082183-6bd4-5491-8393-cc15e9a050d2"))
+    (comp
+      (ref "J3")
+      (value "STACK PWR")
+      (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "STACK PWR")
+        (field
+          (name "Notes") "Fit shunt to power Bravo stack from M7 USB-C/VIN; remove shunt to isolate M7 when M4 FTDI USB is also plugged in")
+        (field
+          (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "j3_stack_pwr")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:717"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x02"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "efa838b9-d1c2-59e0-8ead-bb32af4bff74"))
+    (comp
+      (ref "J4")
+      (value "Barrel 7-12V")
+      (description "DC Barrel Jack with an internal switch")
+      (footprint "Connector_BarrelJack:BarrelJack_Horizontal")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "7-12V VIN")
+        (field
+          (name "Notes") "7-12V DC barrel jack (center positive); auto-priority via U7")
+        (field
+          (name "Description") "DC Barrel Jack with an internal switch")
+        (field
+          (name "Footprint") "Connector_BarrelJack:BarrelJack_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "j4_barrel")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:740"))
+      (libsource
+        (lib "Connector")
+        (part "Barrel_Jack_Switch"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "860ee69d-6449-5615-b614-627a60ae53d7"))
+    (comp
+      (ref "MH1")
+      (value "M3")
+      (description "Mounting Hole without connection")
+      (footprint "MountingHole:MountingHole_3.2mm_M3")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Mechanical")
+        (field
+          (name "Description") "Mounting Hole without connection")
+        (field
+          (name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "mh1")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1397"))
+      (libsource
+        (lib "Mechanical")
+        (part "MountingHole"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "2db800dc-7b37-52e1-8afb-87fd76daff2b")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "MH2")
+      (value "M3")
+      (description "Mounting Hole without connection")
+      (footprint "MountingHole:MountingHole_3.2mm_M3")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Mechanical")
+        (field
+          (name "Description") "Mounting Hole without connection")
+        (field
+          (name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "mh2")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1397"))
+      (libsource
+        (lib "Mechanical")
+        (part "MountingHole"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "950aaa30-f407-55e6-aa5a-2137a7c875aa")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "MH3")
+      (value "M3")
+      (description "Mounting Hole without connection")
+      (footprint "MountingHole:MountingHole_3.2mm_M3")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Mechanical")
+        (field
+          (name "Description") "Mounting Hole without connection")
+        (field
+          (name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "mh3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1397"))
+      (libsource
+        (lib "Mechanical")
+        (part "MountingHole"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "e125180f-9c17-5029-80cc-3b0fcdf0a9be")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "MH4")
+      (value "M3")
+      (description "Mounting Hole without connection")
+      (footprint "MountingHole:MountingHole_3.2mm_M3")
+      (fields
+        (field
+          (name "JLCPCB_Class") "Mechanical")
+        (field
+          (name "Description") "Mounting Hole without connection")
+        (field
+          (name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "mh4")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1397"))
+      (libsource
+        (lib "Mechanical")
+        (part "MountingHole"))
+      (sheetpath
+        (names "/bus/")
+        (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/"))
+      (component_classes)
+      (tstamps "ed4fe0f4-849b-501b-8c91-09923bef15eb")
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "R1")
+      (value "1k5")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1501TCE")
+        (field
+          (name "LCSC") "C25867")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "Optional external USB FS D+ pull-up (PY32F071 has internal pull-up)")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r1_dp_pu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:510"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "5cc54615-6856-5505-ad5a-2a4025f9c662")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "R12")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r12_led5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:821"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "b7b50915-f43e-5c07-95b6-166f959ecce3"))
+    (comp
+      (ref "R13")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r13_nrst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1039"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "cab9df0c-ca02-560f-87de-df24693b0698"))
+    (comp
+      (ref "R14")
+      (value "2k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF2001TCE")
+        (field
+          (name "LCSC") "C4109")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r14_led3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:866"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "93ebcf89-1f7c-518d-be85-42e57cfc9c1c"))
+    (comp
+      (ref "R15")
+      (value "100k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1003TCE")
+        (field
+          (name "LCSC") "C25741")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r15_boot0_pd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1065"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "209bcf9d-3c5c-531c-b649-4e5fedc515b0"))
+    (comp
+      (ref "R16")
+      (value "47R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF470JTCE")
+        (field
+          (name "LCSC") "C25118")
+        (field
+          (name "JLCPCB_Class") "Preferred Extended")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r16_dm")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:504"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "4b25e624-f858-50b0-8805-a38c32b99e75"))
+    (comp
+      (ref "R17")
+      (value "47R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF470JTCE")
+        (field
+          (name "LCSC") "C25118")
+        (field
+          (name "JLCPCB_Class") "Preferred Extended")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r17_dp")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:505"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "6b8d87cb-a1a6-5c52-a0c2-26889e2b8f42"))
+    (comp
+      (ref "R18")
+      (value "2k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF2001TCE")
+        (field
+          (name "LCSC") "C4109")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r18_clamp_top")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:921"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "7cb5fadd-f063-5970-85a8-539c3c879d72"))
+    (comp
+      (ref "R19")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r19_clamp_bot")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:931"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "f69143c2-d35a-5c1f-bbac-2670ab957fd9"))
+    (comp
+      (ref "R2")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r2_cc1")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:365"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "53dbd4c2-695c-599b-8c6b-17bc0803dbb4"))
+    (comp
+      (ref "R20")
+      (value "4.7R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "0603WAF470KT5E")
+        (field
+          (name "LCSC") "C23164")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r20_clamp_damp")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:910"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "ba1329c3-0344-5b94-a5f3-1be3717be414"))
+    (comp
+      (ref "R21")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r21_mux1_top")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:663"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "9e25056d-367b-5ddc-8f2c-290d2b3ba89e"))
+    (comp
+      (ref "R22")
+      (value "3k3")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF3301TCE")
+        (field
+          (name "LCSC") "C25890")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r22_mux1_bot")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:664"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "c7c33967-ba0c-59a4-b810-bf7dab242822"))
+    (comp
+      (ref "R23")
+      (value "100k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1003TCE")
+        (field
+          (name "LCSC") "C25741")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r23_mux1_hyst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:665"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "fcb32a04-5ef6-5265-93a5-9055caaada08"))
+    (comp
+      (ref "R24")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r24_mux2_top")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:704"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "8824f1ca-8095-5cba-9c83-0441b13d5c78"))
+    (comp
+      (ref "R25")
+      (value "3k3")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF3301TCE")
+        (field
+          (name "LCSC") "C25890")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r25_mux2_bot")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:705"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "625d3fca-4297-5863-8ff4-a855b986b68f"))
+    (comp
+      (ref "R26")
+      (value "100k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1003TCE")
+        (field
+          (name "LCSC") "C25741")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r26_mux2_hyst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:706"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "103ea057-e562-5991-aa17-2c008ba052bd"))
+    (comp
+      (ref "R27")
+      (value "1k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1001TCE")
+        (field
+          (name "LCSC") "C11702")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "1k current-limiting resistor CH340N TXD -> PY32 PB0 (USART3_RX)")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r27_uart_rx")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:570"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/uart/")
+        (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/"))
+      (component_classes)
+      (tstamps "062bbdaa-4ce7-5eb5-8ccf-dbad9f815c38"))
+    (comp
+      (ref "R28")
+      (value "1k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1001TCE")
+        (field
+          (name "LCSC") "C11702")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "1k current-limiting resistor PY32 PB2 (USART3_TX) -> CH340N RXD")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r28_uart_tx")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:571"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/uart/")
+        (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/"))
+      (component_classes)
+      (tstamps "805b6fb7-6971-569a-9eae-47efa7b9ce6d"))
+    (comp
+      (ref "R29")
+      (value "4.7R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "0603WAF470KT5E")
+        (field
+          (name "LCSC") "C23164")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r29_hub_vcc5")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:432"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "3a41cb5a-d924-5f19-8393-0f0199a8d9a9"))
+    (comp
+      (ref "R3")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r3_cc2")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:366"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "da328a41-0cf8-5af0-a3db-6f9d0b4f3497"))
+    (comp
+      (ref "R30")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r30_cs_ab_pu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1186"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "12ec8738-2f14-5e96-9d5d-ee6bc6fe89f5"))
+    (comp
+      (ref "R31")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r31_cs_add_pu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1187"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "18bf7eee-745d-57d4-ac41-817b54f60030"))
+    (comp
+      (ref "R32")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r32_mcp_rst_pu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1188"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "d597de95-0514-52a3-b8ff-ea0689c4f6ed"))
+    (comp
+      (ref "R33")
+      (value "330R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF3300TCE")
+        (field
+          (name "LCSC") "C25104")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "330R series guard limits current if M1 J101 clock jumper is left fitted")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r33_clk_guard")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1515"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "d95cbd42-888d-53d1-b355-f19468cd1b86"))
+    (comp
+      (ref "R34")
+      (value "220R")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF2200TCE")
+        (field
+          (name "LCSC") "C25091")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "220R guard between PY32 PC12 and #RST bus (prevents push-pull short on SW703)")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r34_sysrst_guard")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1497"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "bbc7a77f-f915-5c30-9446-40b916533ba0"))
+    (comp
+      (ref "R4")
+      (value "5k1")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF5101TCE")
+        (field
+          (name "LCSC") "C25905")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r4_boot0")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1055"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "05ab0dd9-0122-5c37-b67f-395411c65b79"))
+    (comp
+      (ref "R701")
+      (value "10k")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF1002TCE")
+        (field
+          (name "LCSC") "C25744")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r701_mclk_pd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1461"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "d538b8b8-e5e7-5ceb-8837-67a86731613b"))
+    (comp
+      (ref "R702")
+      (value "4k7")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0402_1005Metric")
+      (fields
+        (field
+          (name "MPN") "0402WGF4701TCE")
+        (field
+          (name "LCSC") "C25900")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r702_sys_rst_pu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1486"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "7081009c-d7e4-514d-b6d1-00c5b52aa14a"))
+    (comp
+      (ref "R9")
+      (value "2k2")
+      (description "Resistor, small symbol")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "MPN") "0805W8F2201T5E")
+        (field
+          (name "LCSC") "C17520")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor, small symbol")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r9_d2_led")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1546"))
+      (libsource
+        (lib "Device")
+        (part "R_Small"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "293f0ee9-8a25-5ff2-be74-2e1276b22d5a"))
+    (comp
+      (ref "SW2")
+      (value "MCU RST")
+      (description "Push button switch, generic, two pins")
+      (footprint "Button_Switch_SMD:SW_SPST_TL3342")
+      (fields
+        (field
+          (name "MPN") "TS-1187A-B-A-B")
+        (field
+          (name "LCSC") "C318884")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "MCU RST")
+        (field
+          (name "Description") "Push button switch, generic, two pins")
+        (field
+          (name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "sw2_rst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1533"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "8ef93ff4-2fb9-5807-b077-38ca832c3337"))
+    (comp
+      (ref "SW3")
+      (value "BOOT")
+      (description "Push button switch, generic, two pins")
+      (footprint "Button_Switch_SMD:SW_SPST_TL3342")
+      (fields
+        (field
+          (name "MPN") "TS-1187A-B-A-B")
+        (field
+          (name "LCSC") "C318884")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "BOOT")
+        (field
+          (name "Notes") "Hold BOOT + tap MCU RST (or plug USB-C) for Puya ROM USB-HID ISP")
+        (field
+          (name "Description") "Push button switch, generic, two pins")
+        (field
+          (name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "sw3_boot")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1537"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "769ae149-3f91-5e5d-88a0-12305aa9c690"))
+    (comp
+      (ref "SW701")
+      (value "MANUAL CLK")
+      (description "Push button switch, generic, two pins")
+      (footprint "Button_Switch_SMD:SW_SPST_TL3342")
+      (fields
+        (field
+          (name "MPN") "TS-1187A-B-A-B")
+        (field
+          (name "LCSC") "C318884")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "M-CLK")
+        (field
+          (name "Description") "Push button switch, generic, two pins")
+        (field
+          (name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "sw701_mclk")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1457"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "07e85fdf-cdfc-58ec-a585-cc857155c540"))
+    (comp
+      (ref "SW703")
+      (value "SYS RST")
+      (description "Push button switch, generic, two pins")
+      (footprint "Button_Switch_SMD:SW_SPST_TL3342")
+      (fields
+        (field
+          (name "MPN") "TS-1187A-B-A-B")
+        (field
+          (name "LCSC") "C318884")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "SYS RST")
+        (field
+          (name "Description") "Push button switch, generic, two pins")
+        (field
+          (name "Footprint") "Button_Switch_SMD:SW_SPST_TL3342")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "sw703_sys_rst")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1482"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push"))
+      (sheetpath
+        (names "/io/")
+        (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/"))
+      (component_classes)
+      (tstamps "9e338bcb-74cf-591e-aa99-f6188216c09b"))
+    (comp
+      (ref "TP1")
+      (value "VBUS")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "VBUS")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp1_vbus")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "bfad2227-003f-5255-bbc1-0b06c4e48fec")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP2")
+      (value "LDO_5V")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "LDO_5V")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp2_ldo_5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "8a8fd6a2-456e-5b31-b6e6-0f3079c013f8")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP3")
+      (value "GND")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "GND")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp3_gnd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "d38a1c5b-36df-5050-a352-a41204235f3c")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP4")
+      (value "VCCA")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "VCCA")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp4_vcca")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "e5ba00d3-b36d-5e9c-86d2-6d0aef6d597e")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP5")
+      (value "+5V_STK")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "+5V_STK")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp5_5v_stack")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "3beb8adf-e90a-538c-8abf-e923b38d543f")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP6")
+      (value "+5V")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+      (fields
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Notes") "DNP 1.0mm PTH bench validation test point")
+        (field
+          (name "Silkscreen") "+5V")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tp6_5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1592"))
+      (libsource
+        (lib "Connector")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/tp/")
+        (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/"))
+      (component_classes)
+      (tstamps "eb362617-5821-58ce-9d47-925520c3e8b0")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "U1")
+      (value "PY32F071R1xU6")
+      (description "Puya PY32F071R1BU6TR ARM Cortex-M0+ 72MHz USB MCU, QFN-64+EP")
+      (footprint "Package_DFN_QFN:QFN-64-1EP_8x8mm_P0.4mm_EP6.5x6.5mm")
+      (fields
+        (field
+          (name "MPN") "PY32F071R1BU6TR")
+        (field
+          (name "LCSC") "C7434411")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "QFN-64+EP; place 9 tented 0.3mm GND thermal vias inside pad 65 during PCB layout")
+        (field
+          (name "Description") "Puya PY32F071R1BU6TR ARM Cortex-M0+ 72MHz USB MCU, QFN-64+EP")
+        (field
+          (name "Footprint") "Package_DFN_QFN:QFN-64-1EP_8x8mm_P0.4mm_EP6.5x6.5mm")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/ed6d07bd8f9148f322d6955735a450a3.pdf?productCode=C7434411")
+        (field
+          (name "SKiDL Tag") "u1_mcu")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:194"))
+      (libsource
+        (lib "MCU_Puya_PY32")
+        (part "PY32F071R1xU6"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "5840f398-8f58-5fb1-ad10-bfe003efc792"))
+    (comp
+      (ref "U10")
+      (value "MCP23S17T-E/SS")
+      (description "16-bit I/O expander, SPI, interrupts, w pull-ups, SSOP-28")
+      (footprint "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm")
+      (fields
+        (field
+          (name "MPN") "MCP23S17T-E/SS")
+        (field
+          (name "LCSC") "C128577")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "SPI Expander #1 (addr 0b000): GPA=A0-7, GPB=B0-7")
+        (field
+          (name "Description") "16-bit I/O expander, SPI, interrupts, w pull-ups, SSOP-28")
+        (field
+          (name "Footprint") "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/4d3b1e9ec84b4ae2a51dedd9e4a0ee55.pdf?productCode=C128577")
+        (field
+          (name "SKiDL Tag") "u10_exp_ab")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1193"))
+      (libsource
+        (lib "Interface_Expansion")
+        (part "MCP23S17x-x-SS"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "cfe8e413-58f4-513e-9b03-9bb5d3de365a"))
+    (comp
+      (ref "U11")
+      (value "MCP23S17T-E/SS")
+      (description "16-bit I/O expander, SPI, interrupts, w pull-ups, SSOP-28")
+      (footprint "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm")
+      (fields
+        (field
+          (name "MPN") "MCP23S17T-E/SS")
+        (field
+          (name "LCSC") "C128577")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "SPI Expander #2 (addr 0b001): GPA=ADD0-7, GPB=ADD8-15")
+        (field
+          (name "Description") "16-bit I/O expander, SPI, interrupts, w pull-ups, SSOP-28")
+        (field
+          (name "Footprint") "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/4d3b1e9ec84b4ae2a51dedd9e4a0ee55.pdf?productCode=C128577")
+        (field
+          (name "SKiDL Tag") "u11_exp_add")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1227"))
+      (libsource
+        (lib "Interface_Expansion")
+        (part "MCP23S17x-x-SS"))
+      (sheetpath
+        (names "/exp/")
+        (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/"))
+      (component_classes)
+      (tstamps "497c56ea-9a81-5374-8afa-ef8acf15f7e0"))
+    (comp
+      (ref "U2")
+      (value "MIC5504-3.3YM5")
+      (description "300mA Low-dropout Voltage Regulator, Vout 3.3V, Vin up to 5.5V, SOT-23")
+      (footprint "Package_TO_SOT_SMD:SOT-23-5")
+      (fields
+        (field
+          (name "MPN") "TPMIC5504-3.3YM5")
+        (field
+          (name "LCSC") "C3021093")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Description") "300mA Low-dropout Voltage Regulator, Vout 3.3V, Vin up to 5.5V, SOT-23")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/8107a61d4df8eddded04ee10f90958e9.pdf?productCode=C3021093")
+        (field
+          (name "SKiDL Tag") "u2_ldo3v3")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:843"))
+      (libsource
+        (lib "Regulator_Linear")
+        (part "MIC5504-3.3YM5"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "4c10b996-f3d7-55a9-a081-9cadc2023ede"))
+    (comp
+      (ref "U3")
+      (value "LDL1117S50R")
+      (description "1A Low Dropout regulator, positive, 5.0V fixed output, SOT-223")
+      (footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2")
+      (fields
+        (field
+          (name "MPN") "LDL1117S50R")
+        (field
+          (name "LCSC") "C970558")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "5V 1.2A ceramic-stable LDO driving LDO_5V; 7-12V max VIN")
+        (field
+          (name "Description") "1A Low Dropout regulator, positive, 5.0V fixed output, SOT-223")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-223-3_TabPin2")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/a589b115309d7d996b31faa71e6a252c.pdf?productCode=C970558")
+        (field
+          (name "SKiDL Tag") "u3_ldo5v")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:779"))
+      (libsource
+        (lib "Regulator_Linear")
+        (part "AMS1117-5.0"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "1e7cc152-ac85-5993-9162-c3323e188230"))
+    (comp
+      (ref "U4")
+      (value "SL2.1A")
+      (description "CoreChips SL2.1A USB 2.0 4-port STT Hub Controller, SOP-16")
+      (footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
+      (fields
+        (field
+          (name "MPN") "SL2.1A")
+        (field
+          (name "LCSC") "C192893")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "USB 2.0 hub; 12MHz 20pF crystal requires NO external load caps; 4.7uF+100nF close to VDD33(13) and VDD18(14)")
+        (field
+          (name "Description") "CoreChips SL2.1A USB 2.0 4-port STT Hub Controller, SOP-16")
+        (field
+          (name "Footprint") "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/df332af74440545569134d5952707942.pdf?productCode=C192893")
+        (field
+          (name "SKiDL Tag") "u4_usb_hub")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:245"))
+      (libsource
+        (lib "Interface_USB_Custom")
+        (part "SL2.1A"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "80da2921-ad44-569e-b058-942dd8aeeb7c"))
+    (comp
+      (ref "U5")
+      (value "SRV05-4")
+      (description "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6")
+      (footprint "Package_TO_SOT_SMD:SOT-23-6")
+      (fields
+        (field
+          (name "MPN") "SRV05-4A")
+        (field
+          (name "LCSC") "C20615829")
+        (field
+          (name "JLCPCB_Class") "Preferred Extended")
+        (field
+          (name "Description") "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+        (field
+          (name "Datasheet") "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF")
+        (field
+          (name "SKiDL Tag") "u5_esd")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:394"))
+      (libsource
+        (lib "Power_Protection")
+        (part "SRV05-4"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "ad53c843-f104-518b-bb97-d4e867c979df"))
+    (comp
+      (ref "U6")
+      (value "CJ431")
+      (description "Shunt Regulator, SOT-23")
+      (footprint "Package_TO_SOT_SMD:SOT-23")
+      (fields
+        (field
+          (name "MPN") "CJ431")
+        (field
+          (name "LCSC") "C3113")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "Active +3V3 shunt clamp @ 3.48V nom sinks 5V USB TX clamp current via D5")
+        (field
+          (name "Description") "Shunt Regulator, SOT-23")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/dca1b312f3e4467c9202db2f691d7926.pdf?productCode=C3113")
+        (field
+          (name "SKiDL Tag") "u6_clamp431")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:890"))
+      (libsource
+        (lib "Reference_Voltage")
+        (part "TL432DBZ"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "58cff514-dbfb-5c5f-ae6c-75701df0844b"))
+    (comp
+      (ref "U7")
+      (value "TPS2116DRLR")
+      (description "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8")
+      (footprint "Package_TO_SOT_SMD:SOT-583-8")
+      (fields
+        (field
+          (name "MPN") "TPS2116DRLR")
+        (field
+          (name "LCSC") "C3235557")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "VIN-priority mux (LDO_5V vs VBUS_FUSED -> +5V_LOCAL); true reverse-current blocking")
+        (field
+          (name "Description") "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-583-8")
+        (field
+          (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps2116.pdf")
+        (field
+          (name "SKiDL Tag") "u7_pwr_mux1")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:640"))
+      (libsource
+        (lib "Power_Management")
+        (part "TPS2116DRL"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "bb2fa7bd-5ca9-5027-b373-c3ee7692dbbd"))
+    (comp
+      (ref "U8")
+      (value "CH340N")
+      (description "WCH CH340N crystal-less USB to UART bridge, SOP-8")
+      (footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+      (fields
+        (field
+          (name "MPN") "CH340N")
+        (field
+          (name "LCSC") "C2977777")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "5V supply on VCC(5) + 100nF decoupling on V3(8) to GND; direct D+/D- to hub")
+        (field
+          (name "Description") "WCH CH340N crystal-less USB to UART bridge, SOP-8")
+        (field
+          (name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+        (field
+          (name "Datasheet") "https://datasheet.lcsc.com/datasheet/pdf/a3b2ca2c7638da2635df3f5b1d90bcc0.pdf?productCode=C2977777")
+        (field
+          (name "SKiDL Tag") "u8_ch340n")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:288"))
+      (libsource
+        (lib "Interface_USB_Custom")
+        (part "CH340N"))
+      (sheetpath
+        (names "/uart/")
+        (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/"))
+      (component_classes)
+      (tstamps "867a33ad-f3ca-5a8f-a441-5dfbfd25510b"))
+    (comp
+      (ref "U9")
+      (value "TPS2116DRLR")
+      (description "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8")
+      (footprint "Package_TO_SOT_SMD:SOT-583-8")
+      (fields
+        (field
+          (name "MPN") "TPS2116DRLR")
+        (field
+          (name "LCSC") "C3235557")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Local-priority mux (+5V_LOCAL vs +5V_STACK -> +5V); prevents M4/M7 backfeed")
+        (field
+          (name "Description") "2 Channnels Power Mux with Manual and Priority Switchover, 1.6-5.5V Input Voltage, 2.5A Output Current, Ron 40 mOhm, SOT-583-8")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-583-8")
+        (field
+          (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps2116.pdf")
+        (field
+          (name "SKiDL Tag") "u9_pwr_mux2")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:681"))
+      (libsource
+        (lib "Power_Management")
+        (part "TPS2116DRL"))
+      (sheetpath
+        (names "/pwr/")
+        (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/"))
+      (component_classes)
+      (tstamps "28508f32-8702-5a46-8397-d02f53bb3684"))
+    (comp
+      (ref "Y1")
+      (value "24MHz")
+      (description "Four pin crystal, GND on pins 2 and 4, small symbol")
+      (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+      (fields
+        (field
+          (name "MPN") "X322524MOB4SI")
+        (field
+          (name "LCSC") "C70590")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "24MHz 12pF 50R max ESR +-10ppm; PLL x2=48MHz USB, x3=72MHz SYSCLK")
+        (field
+          (name "Description") "Four pin crystal, GND on pins 2 and 4, small symbol")
+        (field
+          (name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "y1_hse")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:1005"))
+      (libsource
+        (lib "Device")
+        (part "Crystal_GND24_Small"))
+      (sheetpath
+        (names "/mcu/")
+        (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/"))
+      (component_classes)
+      (tstamps "44fb8105-1034-55c0-80c5-736c3e33b510"))
+    (comp
+      (ref "Y2")
+      (value "12MHz")
+      (description "Four pin crystal, GND on pins 2 and 4, small symbol")
+      (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+      (fields
+        (field
+          (name "MPN") "K3A120002010")
+        (field
+          (name "LCSC") "C368730")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "12MHz 20pF +-20ppm for SL2.1A (SL2.1A has internal load caps; do NOT fit C_load)")
+        (field
+          (name "Description") "Four pin crystal, GND on pins 2 and 4, small symbol")
+        (field
+          (name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "y2_hub_xtal")
+        (field
+          (name "SKiDL Line") "bravo_m7.py:463"))
+      (libsource
+        (lib "Device")
+        (part "Crystal_GND24_Small"))
+      (sheetpath
+        (names "/usb/")
+        (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/"))
+      (component_classes)
+      (tstamps "9c3672a2-62df-5c01-a40f-ce6418cabaed")))
+  (nets
+    (net
+      (code 1)
+      (name "#AI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "33")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "25")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 2)
+      (name "#AO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "35")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "27")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 3)
+      (name "#BI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "37")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "55")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 4)
+      (name "#BO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "39")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "56")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 5)
+      (name "#EO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "23")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "20")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 6)
+      (name "#HI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "4")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 7)
+      (name "#IC")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "17")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "17")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 8)
+      (name "#RO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "31")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "24")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 9)
+      (name "#RST")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "39")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R34")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R702")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW703")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 10)
+      (name "+3V3")
+      (class "Power,Default")
+      (node
+        (ref "C12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D5")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R14")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R20")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "5")
+        (pintype "POWER-OUT")))
+    (net
+      (code 11)
+      (name "+5V")
+      (class "Power,Default")
+      (node
+        (ref "C1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C11")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C17")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C34")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C35")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C9")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "FB1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J1")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R13")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R30")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R31")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R32")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R702")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R9")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW701")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP6")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "32")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U1")
+        (pin "64")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U10")
+        (pin "9")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U11")
+        (pin "15")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "9")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "3")
+        (pintype "INPUT"))
+      (node
+        (ref "U9")
+        (pin "2")
+        (pintype "POWER-OUT"))
+      (node
+        (ref "U9")
+        (pin "7")
+        (pintype "PASSIVE")))
+    (net
+      (code 12)
+      (name "+5V_LOCAL")
+      (class "Power,Default")
+      (node
+        (ref "C32")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R24")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U7")
+        (pin "2")
+        (pintype "POWER-OUT"))
+      (node
+        (ref "U7")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U9")
+        (pin "3")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U9")
+        (pin "5")
+        (pintype "INPUT")))
+    (net
+      (code 13)
+      (name "+5V_STACK")
+      (class "Power,Default")
+      (node
+        (ref "C33")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "H701")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U9")
+        (pin "6")
+        (pintype "POWER-IN")))
+    (net
+      (code 14)
+      (name "A0")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "21")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 15)
+      (name "A1")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "22")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 16)
+      (name "A2")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "23")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 17)
+      (name "A3")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "24")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 18)
+      (name "A4")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "10")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "25")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 19)
+      (name "A5")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "26")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 20)
+      (name "A6")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "14")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "27")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 21)
+      (name "A7")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "16")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "28")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 22)
+      (name "ADD0")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "10")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "21")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 23)
+      (name "ADD1")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "22")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 24)
+      (name "ADD10")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "30")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "3")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 25)
+      (name "ADD11")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "32")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "4")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 26)
+      (name "ADD12")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "34")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "5")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 27)
+      (name "ADD13")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "36")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "6")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 28)
+      (name "ADD14")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "38")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "7")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 29)
+      (name "ADD15")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "40")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "8")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 30)
+      (name "ADD2")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "14")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "23")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 31)
+      (name "ADD3")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "16")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "24")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 32)
+      (name "ADD4")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "18")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "25")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 33)
+      (name "ADD5")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "20")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "26")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 34)
+      (name "ADD6")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "22")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "27")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 35)
+      (name "ADD7")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "24")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "28")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 36)
+      (name "ADD8")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "26")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "1")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 37)
+      (name "ADD9")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "28")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U11")
+        (pin "2")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 38)
+      (name "B0")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "26")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "1")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 39)
+      (name "B1")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "28")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "2")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 40)
+      (name "B2")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "30")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "3")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 41)
+      (name "B3")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "32")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "4")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 42)
+      (name "B4")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "34")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "5")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 43)
+      (name "B5")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "36")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "6")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 44)
+      (name "B6")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "38")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "7")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 45)
+      (name "B7")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "40")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U10")
+        (pin "8")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 46)
+      (name "BOOT0")
+      (class "Default")
+      (node
+        (ref "R15")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW3")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 47)
+      (name "BUS0")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "47")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 48)
+      (name "BUS1")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "43")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 49)
+      (name "BUS2")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "42")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 50)
+      (name "BUS3")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "41")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 51)
+      (name "BUS4")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "40")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 52)
+      (name "BUS5")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "11")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "39")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 53)
+      (name "BUS6")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "13")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "38")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 54)
+      (name "BUS7")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "15")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "37")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 55)
+      (name "CEME")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "13")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "15")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 56)
+      (name "CH340_RXD")
+      (class "Default")
+      (node
+        (ref "R28")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U8")
+        (pin "7")
+        (pintype "INPUT")))
+    (net
+      (code 57)
+      (name "CH340_TXD")
+      (class "Default")
+      (node
+        (ref "R27")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U8")
+        (pin "6")
+        (pintype "OUTPUT")))
+    (net
+      (code 58)
+      (name "CH340_V3")
+      (class "Default")
+      (node
+        (ref "C31")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U8")
+        (pin "8")
+        (pintype "POWER-OUT")))
+    (net
+      (code 59)
+      (name "CH_DM")
+      (class "USB_Diff,Default")
+      (node
+        (ref "U4")
+        (pin "5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U8")
+        (pin "2")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 60)
+      (name "CH_DP")
+      (class "USB_Diff,Default")
+      (node
+        (ref "U4")
+        (pin "6")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U8")
+        (pin "1")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 61)
+      (name "CI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "11")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 62)
+      (name "CLAMP_K")
+      (class "Default")
+      (node
+        (ref "R18")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R20")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U6")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 63)
+      (name "CLAMP_REF")
+      (class "Default")
+      (node
+        (ref "R18")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R19")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U6")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 64)
+      (name "CLK")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "33")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R33")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "50")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 65)
+      (name "CLK_OUT")
+      (class "Default")
+      (node
+        (ref "R33")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "48")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 66)
+      (name "CO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "11")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "14")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 67)
+      (name "EC")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "19")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "18")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 68)
+      (name "ES")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "21")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "19")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 69)
+      (name "FLC")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "10")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 70)
+      (name "FLN")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "9")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 71)
+      (name "FLZ")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "8")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 72)
+      (name "GND")
+      (class "Power,Default")
+      (node
+        (ref "C1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C11")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C12")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C13")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C14")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C16")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C17")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C19")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C20")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C22")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C24")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C25")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C26")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C27")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C28")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C29")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C30")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C31")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C32")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C33")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C34")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C35")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C36")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C5")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C9")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "H701")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "A1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "A12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "B1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "B12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "SH")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J4")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R15")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R19")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R22")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R25")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R701")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW703")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "12")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U1")
+        (pin "31")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U1")
+        (pin "63")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U1")
+        (pin "65")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U10")
+        (pin "10")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U10")
+        (pin "15")
+        (pintype "INPUT"))
+      (node
+        (ref "U10")
+        (pin "16")
+        (pintype "INPUT"))
+      (node
+        (ref "U10")
+        (pin "17")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "10")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U11")
+        (pin "16")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "17")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "2")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U3")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U4")
+        (pin "12")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U5")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U6")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U7")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U8")
+        (pin "3")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U9")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "Y1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Y1")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Y2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Y2")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 73)
+      (name "HI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "25")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "21")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 74)
+      (name "HSE_IN")
+      (class "Default")
+      (node
+        (ref "C4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "Y1")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 75)
+      (name "HSE_OUT")
+      (class "Default")
+      (node
+        (ref "C5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "6")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "Y1")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 76)
+      (name "HUB_1V8")
+      (class "Power,Default")
+      (node
+        (ref "C28")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C29")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U4")
+        (pin "14")
+        (pintype "POWER-OUT")))
+    (net
+      (code 77)
+      (name "HUB_3V3")
+      (class "Power,Default")
+      (node
+        (ref "C26")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C27")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U4")
+        (pin "13")
+        (pintype "POWER-OUT")))
+    (net
+      (code 78)
+      (name "HUB_VCC5")
+      (class "Power,Default")
+      (node
+        (ref "C24")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C25")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R29")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U4")
+        (pin "11")
+        (pintype "POWER-IN")))
+    (net
+      (code 79)
+      (name "HUB_XIN")
+      (class "Default")
+      (node
+        (ref "U4")
+        (pin "16")
+        (pintype "INPUT"))
+      (node
+        (ref "Y2")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 80)
+      (name "HUB_XOUT")
+      (class "Default")
+      (node
+        (ref "U4")
+        (pin "15")
+        (pintype "OUTPUT"))
+      (node
+        (ref "Y2")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 81)
+      (name "LDO_5V")
+      (class "Power,Default")
+      (node
+        (ref "C14")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C22")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R21")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "2")
+        (pintype "POWER-OUT"))
+      (node
+        (ref "U7")
+        (pin "3")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U7")
+        (pin "5")
+        (pintype "INPUT")))
+    (net
+      (code 82)
+      (name "LED_STATUS")
+      (class "Default")
+      (node
+        (ref "D2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "1")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 83)
+      (name "MANUAL_CLK")
+      (class "Default")
+      (node
+        (ref "C36")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R701")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW701")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "54")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 84)
+      (name "MCP_NRST")
+      (class "Default")
+      (node
+        (ref "R32")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "30")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U10")
+        (pin "18")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "18")
+        (pintype "INPUT")))
+    (net
+      (code 85)
+      (name "MCU_DM_HUB")
+      (class "USB_Diff,Default")
+      (node
+        (ref "D5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R16")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U4")
+        (pin "7")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 86)
+      (name "MCU_DP_HUB")
+      (class "USB_Diff,Default")
+      (node
+        (ref "D5")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R17")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U4")
+        (pin "8")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 87)
+      (name "MCU_RST")
+      (class "Default")
+      (node
+        (ref "C16")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R13")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "7")
+        (pintype "INPUT")))
+    (net
+      (code 88)
+      (name "MCU_SYSRST")
+      (class "Default")
+      (node
+        (ref "R34")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "53")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 89)
+      (name "MCU_UART_RX")
+      (class "Default")
+      (node
+        (ref "R27")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "26")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 90)
+      (name "MCU_UART_TX")
+      (class "Default")
+      (node
+        (ref "R28")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "28")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 91)
+      (name "MI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "27")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "22")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 92)
+      (name "MUX1_PR1")
+      (class "Default")
+      (node
+        (ref "R21")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R22")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R23")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U7")
+        (pin "4")
+        (pintype "INPUT")))
+    (net
+      (code 93)
+      (name "MUX1_ST")
+      (class "Default")
+      (node
+        (ref "R23")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U7")
+        (pin "8")
+        (pintype "OPEN-COLLECTOR")))
+    (net
+      (code 94)
+      (name "MUX2_PR1")
+      (class "Default")
+      (node
+        (ref "R24")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R25")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R26")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U9")
+        (pin "4")
+        (pintype "INPUT")))
+    (net
+      (code 95)
+      (name "MUX2_ST")
+      (class "Default")
+      (node
+        (ref "R26")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U9")
+        (pin "8")
+        (pintype "OPEN-COLLECTOR")))
+    (net
+      (code 96)
+      (name "N$10")
+      (class "Default")
+      (node
+        (ref "D4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R14")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 97)
+      (name "N$15")
+      (class "Default")
+      (node
+        (ref "D2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R9")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 98)
+      (name "N$9")
+      (class "Default")
+      (node
+        (ref "D3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R12")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 99)
+      (name "PA11")
+      (class "Default")
+      (node
+        (ref "R16")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "44")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 100)
+      (name "PA12")
+      (class "Default")
+      (node
+        (ref "R17")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "45")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 101)
+      (name "PF8_BOOT0")
+      (class "Default")
+      (node
+        (ref "R4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "60")
+        (pintype "INPUT")))
+    (net
+      (code 102)
+      (name "RI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "29")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "23")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 103)
+      (name "RX")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "35")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "51")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 104)
+      (name "SPI2_MISO")
+      (class "Default")
+      (node
+        (ref "U1")
+        (pin "35")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U10")
+        (pin "14")
+        (pintype "TRISTATE"))
+      (node
+        (ref "U11")
+        (pin "14")
+        (pintype "TRISTATE")))
+    (net
+      (code 105)
+      (name "SPI2_MOSI")
+      (class "Default")
+      (node
+        (ref "U1")
+        (pin "36")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U10")
+        (pin "13")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "13")
+        (pintype "INPUT")))
+    (net
+      (code 106)
+      (name "SPI2_SCK")
+      (class "Default")
+      (node
+        (ref "U1")
+        (pin "34")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U10")
+        (pin "12")
+        (pintype "INPUT"))
+      (node
+        (ref "U11")
+        (pin "12")
+        (pintype "INPUT")))
+    (net
+      (code 107)
+      (name "SPI_CS_AB")
+      (class "Default")
+      (node
+        (ref "R30")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "33")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U10")
+        (pin "11")
+        (pintype "INPUT")))
+    (net
+      (code 108)
+      (name "SPI_CS_ADD")
+      (class "Default")
+      (node
+        (ref "R31")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "29")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U11")
+        (pin "11")
+        (pintype "INPUT")))
+    (net
+      (code 109)
+      (name "SWCLK")
+      (class "Default")
+      (node
+        (ref "J1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "49")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 110)
+      (name "SWDIO")
+      (class "Default")
+      (node
+        (ref "J1")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "46")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 111)
+      (name "TI")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "3")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 112)
+      (name "TO")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "2")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 113)
+      (name "TR")
+      (class "Default")
+      (node
+        (ref "H701")
+        (pin "15")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "16")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 114)
+      (name "TX")
+      (class "Default")
+      (node
+        (ref "H702")
+        (pin "37")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "52")
+        (pintype "BIDIRECTIONAL")))
+    (net
+      (code 115)
+      (name "USB_CC1")
+      (class "Default")
+      (node
+        (ref "J2")
+        (pin "A5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R2")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 116)
+      (name "USB_CC2")
+      (class "Default")
+      (node
+        (ref "J2")
+        (pin "B5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R3")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 117)
+      (name "USB_DM")
+      (class "USB_Diff,Default")
+      (node
+        (ref "J2")
+        (pin "A7")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "J2")
+        (pin "B7")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U4")
+        (pin "9")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U5")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U5")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 118)
+      (name "USB_DP")
+      (class "USB_Diff,Default")
+      (node
+        (ref "J2")
+        (pin "A6")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "J2")
+        (pin "B6")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U4")
+        (pin "10")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "U5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U5")
+        (pin "6")
+        (pintype "PASSIVE")))
+    (net
+      (code 119)
+      (name "VBUS")
+      (class "Power,Default")
+      (node
+        (ref "C19")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "F1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "A4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "A9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "B4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J2")
+        (pin "B9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U5")
+        (pin "5")
+        (pintype "PASSIVE")))
+    (net
+      (code 120)
+      (name "VBUS_FUSED")
+      (class "Power,Default")
+      (node
+        (ref "C20")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C30")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "F1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R29")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U7")
+        (pin "6")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U8")
+        (pin "5")
+        (pintype "POWER-IN")))
+    (net
+      (code 121)
+      (name "VCCA")
+      (class "Power,Default")
+      (node
+        (ref "C3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "FB1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "13")
+        (pintype "POWER-IN")))
+    (net
+      (code 122)
+      (name "VIN")
+      (class "Power,Default")
+      (node
+        (ref "C13")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "3")
+        (pintype "POWER-IN")))
+    (net
+      (code 123)
+      (name "VIN_RAW")
+      (class "Default")
+      (node
+        (ref "D1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J4")
+        (pin "1")
+        (pintype "PASSIVE")))))
