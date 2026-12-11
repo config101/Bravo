@@ -19,6 +19,8 @@ const BoardPin boardPins[NUM_NATIVE_PINS] = {
     // 39..44 (GPIOF): EC, ES, BUS0, CLK_OUT, MANUAL_CLK, LED_STATUS
     {GPIOF, 1 << 3},  {GPIOF, 1 << 4},  {GPIOF, 1 << 5},  {GPIOF, 1 << 6},  {GPIOF, 1 << 7},
     {GPIOF, 1 << 9},
+    // 45 (GPIOB): LED_NOE (TIM16_CH1 AF2 hardware PWM -> R35 -> RH.21)
+    {GPIOB, 1 << 8},
 };
 #else
 const BoardPin boardPins[NUM_NATIVE_PINS] = {
@@ -462,10 +464,45 @@ int analogRead(pin_size_t p) {
   (void)p;
   return 0;
 }
-static void detachOutput(uint8_t p) { (void)p; }
+static bool tim16Active = false;
+static void detachOutput(uint8_t p) {
+  if (p == BRAVO_PIN_LED_NOE && tim16Active) {
+    TIM16->CCER &= ~(TIM_CCER_CC1E << TIM_CHANNEL_1);
+    TIM16->CR1 &= ~TIM_CR1_CEN;
+    tim16Active = false;
+    GPIO_InitTypeDef g = {};
+    g.Pin = boardPins[p].mask;
+    g.Mode = GPIO_MODE_OUTPUT_PP;
+    g.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(boardPins[p].port, &g);
+  }
+}
 void analogWrite(pin_size_t p, int value) {
   uint32_t top = (1UL << writeBits) - 1;
   value = constrain(value, 0, (int)top);
+  if (p == BRAVO_PIN_LED_NOE) {
+    __HAL_RCC_TIM16_CLK_ENABLE();
+    boardAlternate(p, GPIO_AF2_TIM16);
+    TIM_HandleTypeDef h = {};
+    h.Instance = TIM16;
+    h.Init.Prescaler = SystemCoreClock / 1000000 - 1;
+    h.Init.CounterMode = TIM_COUNTERMODE_UP;
+    h.Init.Period = 999;
+    h.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+    if (!(TIM16->CR1 & TIM_CR1_CEN))
+      HAL_TIM_PWM_Init(&h);
+    else
+      h.State = HAL_TIM_STATE_READY;
+    TIM_OC_InitTypeDef c = {};
+    c.OCMode = TIM_OCMODE_PWM1;
+    c.Pulse = (uint32_t)value * 1000 / top;
+    c.OCPolarity = TIM_OCPOLARITY_HIGH;
+    c.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+    HAL_TIM_PWM_ConfigChannel(&h, &c, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Start(&h, TIM_CHANNEL_1);
+    tim16Active = true;
+    return;
+  }
   pinMode(p, OUTPUT);
   digitalWrite(p, value > (int)(top / 2) ? HIGH : LOW);
 }

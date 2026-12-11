@@ -131,7 +131,7 @@ PF_VV_OFFSETS: tuple[tuple[int, int], ...] = tuple(
 
 
 def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
-    """Return {ref: (x_mm, y_mm, rot_deg, is_back)} for all 102 parts.
+    """Return {ref: (x_mm, y_mm, rot_deg, is_back)} for all 103 parts.
 
     All populated SMT parts are on F.Cu (is_back=False) per single-sided PCBA rule.
     """
@@ -229,6 +229,8 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "U10": (108.00, 48.00, 0.0, False),
         "R30": (101.00, 62.00, 90.0, False),
         "C34": (104.50, 35.50, 90.0, False),
+        # R35: 220R series guard for PB8 (TIM16_CH1) -> H702.21 (RH.21 LED_NOE)
+        "R35": (114.50, 35.50, 0.0, False),
         # Bottom Protruding Tab (X=37.85..101.85, Y=91.44..104.14): 4x Tactile Switches
         "SW3": (47.35, 97.50, 0.0, False),
         "SW2": (62.35, 97.50, 0.0, False),

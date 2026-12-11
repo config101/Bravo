@@ -11,12 +11,14 @@ static_assert(NUM_DIGITAL_PINS == 25, "Rev R3 expects 25 digital pins");
 static_assert(BUTTON_BUILTIN == 24, "Rev R3 expects BUTTON_BUILTIN on pin 24 (PA8)");
 static_assert(digitalPinHasPWM(8), "Rev R3 expects PWM on freed D8 (TIM16_CH1)");
 #elif defined(ARDUINO_BRAVO_M7)
-static_assert(NUM_NATIVE_PINS == 45, "Bravo M7 expects 45 native MCU pins");
-static_assert(NUM_DIGITAL_PINS == 77, "Bravo M7 expects 77 total digital pins (45 native + 32 MCP23S17)");
+static_assert(NUM_NATIVE_PINS == 46, "Bravo M7 expects 46 native MCU pins");
+static_assert(NUM_DIGITAL_PINS == 78, "Bravo M7 expects 78 total digital pins (46 native + 32 MCP23S17)");
 static_assert(LED_BUILTIN == 44, "Bravo M7 expects LED_BUILTIN on pin 44 (PF9)");
 static_assert(BUTTON_BUILTIN == 43, "Bravo M7 expects BUTTON_BUILTIN on pin 43 (PF7)");
 static_assert(BUTTON_ACTIVE_HIGH == 1, "Bravo M7 expects active-HIGH SW701");
-static_assert(!digitalPinHasPWM(0), "Bravo M7 disables hardware PWM");
+static_assert(BRAVO_PIN_LED_NOE == 45, "Bravo M7 expects BRAVO_PIN_LED_NOE on pin 45 (PB8)");
+static_assert(digitalPinHasPWM(BRAVO_PIN_LED_NOE), "Bravo M7 enables TIM16_CH1 hardware PWM on PB8");
+static_assert(!digitalPinHasPWM(0), "Bravo M7 enables hardware PWM only on BRAVO_PIN_LED_NOE");
 #else
 static_assert(NUM_DIGITAL_PINS == 24, "Rev R1 expects 24 digital pins");
 static_assert(BUTTON_BUILTIN == 12, "Rev R1 expects BUTTON_BUILTIN on pin 12 (D12/PB14)");
@@ -47,6 +49,10 @@ void setup() {
   (void)bravoMcpReadPort16(1);
   tone(BRAVO_CLK_OUT, 38400, 5);
   noTone(BRAVO_CLK_OUT);
+  BravoM7::setLedBrightness(50);
+  BravoM7::setLedBrightness(100);
+  BravoM7::setLedBrightness(0);
+  BravoM7::releaseLedDimmer();
   attachInterrupt(digitalPinToInterrupt(BRAVO_CLK_IN), edge, RISING);
   detachInterrupt(BRAVO_CLK_IN);
 #else

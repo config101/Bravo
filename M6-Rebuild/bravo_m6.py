@@ -12,9 +12,10 @@ stock Bravo V1.0 M6 LED Board (`Bravo V1.0 - M6 V1.1`):
   - 53 Active-HIGH (Source): Y -> R -> LED(A->K) -> GND
   - 10 Active-LOW / UART Activity (Sink): +5V -> R -> LED(A->K) -> Y
   - 1 Direct Always-ON (+5V White LED D64): +5V -> R54 -> D64(A->K) -> GND
-- Buffer output enables: /OE1 (pin 1) and /OE2 (pin 19) tied directly to GND
-  on U1-U8 (all 63 signal LEDs always enabled).
-- 146 populated F.Cu SMD placements (10 unique LCSC parts, 8 Basic / 2 Extended).
+- Buffer output enables: /OE1 (pin 1) on U1-U8 driven by shared LED_NOE net
+  routed to H602.21 (RH.21) with R65 (10 kOhm 0603 pull-down to GND, default
+  100% ON); /OE2 (pin 19) tied directly to GND.
+- 147 populated F.Cu SMD placements (10 unique LCSC parts, 8 Basic / 2 Extended).
 """
 
 import builtins
@@ -115,7 +116,7 @@ RH_PIN_MAP: dict[int, str | None] = {
     18: None,
     19: None,
     20: None,
-    21: None,
+    21: "LED_NOE",
     22: None,
     23: None,
     24: None,
@@ -435,6 +436,7 @@ def build_circuit(*, export_schematic: bool = True):
         footprint="Capacitor_SMD:C_1206_3216Metric",
     )
 
+    led_noe = bus_nets["LED_NOE"]
     buf_out_nets: dict[str, Net] = {}
     buffers: dict[str, Part] = {}
     for ic_idx in range(1, 9):
@@ -448,7 +450,7 @@ def build_circuit(*, export_schematic: bool = True):
             silkscreen=ref,
             notes="TI Octal Buffer/Line Driver, 74AHCT TTL-compatible",
         )
-        gnd += ic[1]  # /OE1 (G1) tied directly to GND
+        led_noe += ic[1]  # /OE1 (G1) driven by LED_NOE (RH.21)
         gnd += ic[19]  # /OE2 (G2) tied directly to GND
         gnd += ic[10]  # GND
         p5v += ic[20]  # VCC
@@ -560,6 +562,19 @@ def build_circuit(*, export_schematic: bool = True):
         else:
             raise ValueError(f"Unknown LED mode {mode!r} for {led_ref}")
 
+    # Global /OE1 pull-down resistor R65 (10k 0603 Basic) -> default 100% ON when RH.21 is Hi-Z.
+    r65 = res_t(ref="R65", value="10k", tag="r65")
+    set_meta(
+        r65,
+        mpn="0603WAF1002T5E",
+        lcsc="C25804",
+        jlc_class="Basic",
+        silkscreen="10k",
+        notes="Pull-down on LED_NOE (/OE1) to GND for default 100% ON",
+    )
+    led_noe += r65[1]
+    gnd += r65[2]
+
     parts = builtins.default_circuit.parts
     smt_parts = [
         p
@@ -581,7 +596,7 @@ def build_circuit(*, export_schematic: bool = True):
     ]
 
     # Hardware-spec invariant assertions checked during ERC().
-    erc_assert("len(smt_parts) == 146", "Expected exactly 146 populated SMT parts!")
+    erc_assert("len(smt_parts) == 147", "Expected exactly 147 populated SMT parts!")
     erc_assert("len(tht_parts) == 2", "Expected 2 Manual THT stacking headers!")
     erc_assert("len(dnp_parts) == 0", "Expected 0 DNP parts!")
     erc_assert("len(mech_parts) == 8", "Expected 4 MH + 4 FID mechanical parts!")
@@ -601,10 +616,23 @@ def build_circuit(*, export_schematic: bool = True):
         "buffers['U8'][5].net == bus_nets['CLK']",
         "CLK must enter U8.A4 (pin 5)!",
     )
-    oe_all_gnd = all(ic[1].net == gnd and ic[19].net == gnd for ic in buffers.values())
     erc_assert(
-        "oe_all_gnd",
-        "All U1-U8 /OE1 (pin 1) and /OE2 (pin 19) pins must be tied to GND!",
+        "len(led_noe) == 10",
+        "LED_NOE must connect 8x U1-U8 /OE1 + R65.1 + H602.21 (10 pins)!",
+    )
+    erc_assert(
+        "h602[21].net == led_noe",
+        "H602.21 (RH.21) must connect to LED_NOE!",
+    )
+    oe1_all_led_noe = all(ic[1].net == led_noe for ic in buffers.values())
+    oe2_all_gnd = all(ic[19].net == gnd for ic in buffers.values())
+    erc_assert(
+        "oe1_all_led_noe",
+        "All U1-U8 /OE1 (pin 1) pins must connect to LED_NOE!",
+    )
+    erc_assert(
+        "oe2_all_gnd",
+        "All U1-U8 /OE2 (pin 19) pins must be tied to GND!",
     )
 
     ERC()
@@ -629,7 +657,19 @@ def build_circuit(*, export_schematic: bool = True):
         f"{len(mech_parts)} mechanical/fiducials, {len(dnp_parts)} DNP), "
         f"{len(builtins.default_circuit.nets)} nets, {bom_rows} JLCPCB BOM rows."
     )
-    _ = (buffers, h601, h602, oe_all_gnd, smt_parts, tht_parts, dnp_parts, mech_parts)
+    _ = (
+        buffers,
+        h601,
+        h602,
+        led_noe,
+        oe1_all_led_noe,
+        oe2_all_gnd,
+        r65,
+        smt_parts,
+        tht_parts,
+        dnp_parts,
+        mech_parts,
+    )
 
 
 if __name__ == "__main__":

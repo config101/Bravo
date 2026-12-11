@@ -8,7 +8,7 @@
 #endif
 
 // =============================================================================
-// Canonical Bravo M7 Pin Map (0..44 native PY32F071R1BU6TR, 45..76 MCP23S17)
+// Canonical Bravo M7 Pin Map (0..45 native PY32F071R1BU6TR, 46..77 MCP23S17)
 // =============================================================================
 
 // Active-LOW control signals (N-prefix matching schematic # / MCP_NRST)
@@ -46,6 +46,7 @@ constexpr uint8_t BRAVO_CLK_IN = 22;      // PA15 (CLK bus input)
 constexpr uint8_t BRAVO_NRST = 35;        // PC12 (MCU_SYSRST -> R34 -> #RST)
 constexpr uint8_t BRAVO_CLK_OUT = 42;     // PF6  (CLK_OUT -> R33 -> CLK)
 constexpr uint8_t BRAVO_MANUAL_CLK = 43;  // PF7  (SW701, active-HIGH)
+constexpr uint8_t BRAVO_LED_NOE = 45;     // PB8  (TIM16_CH1 AF2 -> R35 -> RH.21 LED_NOE)
 
 // 8-bit Main Data Bus (BUS0..BUS7, LSB first)
 constexpr uint8_t BRAVO_BUS0 = 41;  // PF5
@@ -61,51 +62,51 @@ constexpr uint8_t BRAVO_BUS[8] = {
     BRAVO_BUS4, BRAVO_BUS5, BRAVO_BUS6, BRAVO_BUS7,
 };
 
-// Virtual MCP23S17 U10 GPA0..7: Register A (45..52)
-constexpr uint8_t BRAVO_A0 = 45;
-constexpr uint8_t BRAVO_A1 = 46;
-constexpr uint8_t BRAVO_A2 = 47;
-constexpr uint8_t BRAVO_A3 = 48;
-constexpr uint8_t BRAVO_A4 = 49;
-constexpr uint8_t BRAVO_A5 = 50;
-constexpr uint8_t BRAVO_A6 = 51;
-constexpr uint8_t BRAVO_A7 = 52;
+// Virtual MCP23S17 U10 GPA0..7: Register A (46..53)
+constexpr uint8_t BRAVO_A0 = 46;
+constexpr uint8_t BRAVO_A1 = 47;
+constexpr uint8_t BRAVO_A2 = 48;
+constexpr uint8_t BRAVO_A3 = 49;
+constexpr uint8_t BRAVO_A4 = 50;
+constexpr uint8_t BRAVO_A5 = 51;
+constexpr uint8_t BRAVO_A6 = 52;
+constexpr uint8_t BRAVO_A7 = 53;
 constexpr uint8_t BRAVO_A[8] = {
     BRAVO_A0, BRAVO_A1, BRAVO_A2, BRAVO_A3,
     BRAVO_A4, BRAVO_A5, BRAVO_A6, BRAVO_A7,
 };
 
-// Virtual MCP23S17 U10 GPB0..7: Register B (53..60)
-constexpr uint8_t BRAVO_B0 = 53;
-constexpr uint8_t BRAVO_B1 = 54;
-constexpr uint8_t BRAVO_B2 = 55;
-constexpr uint8_t BRAVO_B3 = 56;
-constexpr uint8_t BRAVO_B4 = 57;
-constexpr uint8_t BRAVO_B5 = 58;
-constexpr uint8_t BRAVO_B6 = 59;
-constexpr uint8_t BRAVO_B7 = 60;
+// Virtual MCP23S17 U10 GPB0..7: Register B (54..61)
+constexpr uint8_t BRAVO_B0 = 54;
+constexpr uint8_t BRAVO_B1 = 55;
+constexpr uint8_t BRAVO_B2 = 56;
+constexpr uint8_t BRAVO_B3 = 57;
+constexpr uint8_t BRAVO_B4 = 58;
+constexpr uint8_t BRAVO_B5 = 59;
+constexpr uint8_t BRAVO_B6 = 60;
+constexpr uint8_t BRAVO_B7 = 61;
 constexpr uint8_t BRAVO_B[8] = {
     BRAVO_B0, BRAVO_B1, BRAVO_B2, BRAVO_B3,
     BRAVO_B4, BRAVO_B5, BRAVO_B6, BRAVO_B7,
 };
 
-// Virtual MCP23S17 U11 GPA0..7 / GPB0..7: 16-bit Address Bus (61..76)
-constexpr uint8_t BRAVO_ADD0 = 61;
-constexpr uint8_t BRAVO_ADD1 = 62;
-constexpr uint8_t BRAVO_ADD2 = 63;
-constexpr uint8_t BRAVO_ADD3 = 64;
-constexpr uint8_t BRAVO_ADD4 = 65;
-constexpr uint8_t BRAVO_ADD5 = 66;
-constexpr uint8_t BRAVO_ADD6 = 67;
-constexpr uint8_t BRAVO_ADD7 = 68;
-constexpr uint8_t BRAVO_ADD8 = 69;
-constexpr uint8_t BRAVO_ADD9 = 70;
-constexpr uint8_t BRAVO_ADD10 = 71;
-constexpr uint8_t BRAVO_ADD11 = 72;
-constexpr uint8_t BRAVO_ADD12 = 73;
-constexpr uint8_t BRAVO_ADD13 = 74;
-constexpr uint8_t BRAVO_ADD14 = 75;
-constexpr uint8_t BRAVO_ADD15 = 76;
+// Virtual MCP23S17 U11 GPA0..7 / GPB0..7: 16-bit Address Bus (62..77)
+constexpr uint8_t BRAVO_ADD0 = 62;
+constexpr uint8_t BRAVO_ADD1 = 63;
+constexpr uint8_t BRAVO_ADD2 = 64;
+constexpr uint8_t BRAVO_ADD3 = 65;
+constexpr uint8_t BRAVO_ADD4 = 66;
+constexpr uint8_t BRAVO_ADD5 = 67;
+constexpr uint8_t BRAVO_ADD6 = 68;
+constexpr uint8_t BRAVO_ADD7 = 69;
+constexpr uint8_t BRAVO_ADD8 = 70;
+constexpr uint8_t BRAVO_ADD9 = 71;
+constexpr uint8_t BRAVO_ADD10 = 72;
+constexpr uint8_t BRAVO_ADD11 = 73;
+constexpr uint8_t BRAVO_ADD12 = 74;
+constexpr uint8_t BRAVO_ADD13 = 75;
+constexpr uint8_t BRAVO_ADD14 = 76;
+constexpr uint8_t BRAVO_ADD15 = 77;
 constexpr uint8_t BRAVO_ADD[16] = {
     BRAVO_ADD0,  BRAVO_ADD1,  BRAVO_ADD2,  BRAVO_ADD3,
     BRAVO_ADD4,  BRAVO_ADD5,  BRAVO_ADD6,  BRAVO_ADD7,
@@ -190,6 +191,33 @@ inline void bravoWriteAdd(uint16_t value) { bravoMcpWritePort16(1, value); }
 inline uint16_t bravoReadAdd() { return bravoMcpReadPort16(1); }
 
 // =============================================================================
+// M6 Hardware PWM LED Dimmer (PB8 TIM16_CH1 AF2 -> R35 220R -> RH.21 LED_NOE)
+// =============================================================================
+
+inline void bravoReleaseLedDimmer() { pinMode(BRAVO_LED_NOE, INPUT); }
+
+inline void bravoSetLedBrightness(uint8_t percent) {
+  if (percent >= 100U) {
+    digitalWrite(BRAVO_LED_NOE, LOW);
+    pinMode(BRAVO_LED_NOE, OUTPUT);
+    return;
+  }
+  if (percent == 0U) {
+    digitalWrite(BRAVO_LED_NOE, HIGH);
+    pinMode(BRAVO_LED_NOE, OUTPUT);
+    return;
+  }
+  // LED_NOE is active-LOW: 1.000 kHz TIM16_CH1 PWM with HIGH duty = (100 - percent)%.
+  uint32_t dutyHigh = ((uint32_t)(100U - percent) * 255U + 50U) / 100U;
+  analogWrite(BRAVO_LED_NOE, (int)dutyHigh);
+}
+
+namespace BravoM7 {
+inline void setLedBrightness(uint8_t percent) { bravoSetLedBrightness(percent); }
+inline void releaseLedDimmer() { bravoReleaseLedDimmer(); }
+}  // namespace BravoM7
+
+// =============================================================================
 // Safe Idle Initialization for All Bravo Stack Signals
 // =============================================================================
 
@@ -208,8 +236,9 @@ inline void bravoResetPins() {
   pinMode(BRAVO_UART_RX, INPUT);
   pinMode(BRAVO_UART_TX, INPUT);
 
-  // Release #RST open-drain (external R702 pulls HIGH).
+  // Release #RST open-drain (external R702 pulls HIGH) and keep LED_NOE Hi-Z (M6 100% ON).
   bravoReleaseReset();
+  bravoReleaseLedDimmer();
 
   // Pre-drive idle levels BEFORE switching to OUTPUT to prevent power-up glitches.
   constexpr uint8_t activeHighControls[] = {

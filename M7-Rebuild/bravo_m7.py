@@ -1105,6 +1105,7 @@ def mcu_core(
         2: 28,
         3: 55,
         4: 56,
+        8: 61,
         10: 29,
         11: 30,
         12: 33,
@@ -1147,8 +1148,8 @@ def mcu_core(
     for idx, pnum in pf_pin_map.items():
         pf_nets[idx] += u1[pnum]
 
-    # Intentionally unused pins: PB5(57), PB6(58), PB7(59), PB8(61), PB9(62).
-    for unused_pin in (57, 58, 59, 61, 62):
+    # Intentionally unused pins: PB5(57), PB6(58), PB7(59), PB9(62).
+    for unused_pin in (57, 58, 59, 62):
         u1[unused_pin] += builtins.NC
 
     return u1
@@ -1275,6 +1276,7 @@ def bravo_bus_headers(
     rx_net,
     tx_net,
     sys_rst_net,
+    led_noe_net,
 ):
     """Bravo 80-pin stacking headers (H701 LH, H702 RH), M3 mounting holes, fiducials."""
     h701 = Part(
@@ -1370,6 +1372,7 @@ def bravo_bus_headers(
         14: a_nets[6],
         15: bus_nets[7],
         16: a_nets[7],
+        21: led_noe_net,
         26: b_nets[0],
         28: b_nets[1],
         30: b_nets[2],
@@ -1428,6 +1431,8 @@ def user_io_and_debug(
     clk_net,
     clk_out_net,
     mcu_sysrst_net,
+    mcu_led_noe_net,
+    led_noe_net,
     manual_clk_net,
     led_status_net,
     swdio,
@@ -1536,6 +1541,24 @@ def user_io_and_debug(
         notes="330R series guard limits current if M1 J101 clock jumper is left fitted",
     )
     clk_out_net & r33 & clk_net
+
+    # R35: 220R series guard between PY32 PB8 (TIM16_CH1) and Bravo RH.21 (LED_NOE).
+    r35 = Part(
+        "Device",
+        "R_Small",
+        ref="R35",
+        value="220R",
+        footprint="Resistor_SMD:R_0402_1005Metric",
+        tag="r35_led_noe_guard",
+    )
+    set_meta(
+        r35,
+        mpn="0402WGF2200TCE",
+        lcsc="C25091",
+        jlc_class="Basic",
+        notes="220R series guard between PY32 PB8 (TIM16_CH1) and RH.21 LED_NOE",
+    )
+    mcu_led_noe_net & r35 & led_noe_net
 
     # SW2: MCU Reset (PY32 NRST) & SW3: PY32 BOOT0.
     sw2 = sw_t(ref="SW2", value="MCU RST", tag="sw2_rst")
@@ -1732,6 +1755,8 @@ def build_circuit():
     sys_rst_net = Net("#RST")
     sys_rst_net.drive = POWER
     mcu_sysrst_net = Net("MCU_SYSRST")
+    mcu_led_noe_net = Net("MCU_LED_NOE")
+    led_noe_net = Net("LED_NOE")
     manual_clk_net = Net("MANUAL_CLK")
     led_status_net = Net("LED_STATUS")
 
@@ -1789,6 +1814,7 @@ def build_circuit():
         2: mcu_uart_tx,
         3: ctrl_nets["#BI"],
         4: ctrl_nets["#BO"],
+        8: mcu_led_noe_net,
         10: spi_cs_add,
         11: mcp_nrst,
         12: spi_cs_ab,
@@ -1887,6 +1913,7 @@ def build_circuit():
         rx_net,
         tx_net,
         sys_rst_net,
+        led_noe_net,
         tag="bus",
     )
     user_io_and_debug(
@@ -1898,6 +1925,8 @@ def build_circuit():
         clk_net,
         clk_out_net,
         mcu_sysrst_net,
+        mcu_led_noe_net,
+        led_noe_net,
         manual_clk_net,
         led_status_net,
         swdio,
@@ -1919,6 +1948,7 @@ def build_circuit():
     j3 = next(p for p in parts if p.ref == "J3")
     r18 = next(p for p in parts if p.ref == "R18")
     r20 = next(p for p in parts if p.ref == "R20")
+    r35 = next(p for p in parts if p.ref == "R35")
 
     # Sanity assertions verified during ERC().
     erc_assert("len(u1.pins) == 65", "U1 must have all 65 datasheet pins!")
@@ -1928,8 +1958,12 @@ def build_circuit():
     )
     erc_assert(
         "u1[57].net == builtins.NC and u1[58].net == builtins.NC and u1[59].net == builtins.NC "
-        "and u1[61].net == builtins.NC and u1[62].net == builtins.NC",
-        "U1 unused PB5-PB9 pins must be NC!",
+        "and u1[62].net == builtins.NC",
+        "U1 unused PB5, PB6, PB7, PB9 pins must be NC!",
+    )
+    erc_assert(
+        "u1[61].net == mcu_led_noe_net and r35.value == '220R'",
+        "U1.61 (PB8) must drive MCU_LED_NOE through 220R R35!",
     )
     erc_assert(
         "len(h701.pins) == 40 and len(h702.pins) == 40",
@@ -1941,13 +1975,14 @@ def build_circuit():
     )
     erc_assert(
         "h702[1].net == bus_nets[0] and h702[2].net == a_nets[0] "
-        "and h702[33].net == clk_net and h702[39].net == sys_rst_net and h702[40].net == b_nets[7]",
+        "and h702[21].net == led_noe_net and h702[33].net == clk_net "
+        "and h702[39].net == sys_rst_net and h702[40].net == b_nets[7]",
         "H702 RH critical bus pins mismatch!",
     )
     erc_assert(
         "h702[17].net == builtins.NC and h702[18].net == builtins.NC "
         "and h702[19].net == builtins.NC and h702[20].net == builtins.NC "
-        "and h702[21].net == builtins.NC and h702[22].net == builtins.NC "
+        "and h702[22].net == builtins.NC "
         "and h702[23].net == builtins.NC and h702[24].net == builtins.NC "
         "and h702[25].net == builtins.NC and h702[27].net == builtins.NC "
         "and h702[29].net == builtins.NC and h702[31].net == builtins.NC",
@@ -2032,7 +2067,7 @@ def build_circuit():
         f"{len(builtins.default_circuit.nets)} nets, {bom_rows} JLCPCB BOM rows, "
         f"USB-side C={usb_cap:.2f} uF."
     )
-    _ = (u1, u4, u6, u7, u8, u9, u10, u11, h701, h702, j3, r18, r20)
+    _ = (u1, u4, u6, u7, u8, u9, u10, u11, h701, h702, j3, r18, r20, r35)
 
 
 if __name__ == "__main__":

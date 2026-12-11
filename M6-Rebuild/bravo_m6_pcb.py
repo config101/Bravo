@@ -7,9 +7,9 @@ Produces `bravo_m6.kicad_pcb` implementing the Option D-Side-Buffers layout:
   4x M3 mounting holes (MH1-MH4, Ø 6.0 mm keepouts), 4x optical fiducials
   (FID1-FID4), and 80-pin stacking headers H601 (LH) / H602 (RH) with 1.00 mm
   drills.
-- 146 populated F.Cu SMD placements (8x SN74AHCT541PWR TSSOP-20 in flanking
+- 147 populated F.Cu SMD placements (8x SN74AHCT541PWR TSSOP-20 in flanking
   side columns, 64x 0805 LEDs + 64x 0603 series resistors in the central Matte
-  Black display window, 8x 100nF + 2x 47uF caps).
+  Black display window, R65 10k LED_NOE pull-down, 8x 100nF + 2x 47uF caps).
 - 5x5 mm B.SilkS JLCPCB QR placeholder clear of B.Cu copper and vias.
 - Pre-routed 0.60 mm +5V perimeter trunk (0.30 mm LED branches), <= 12 mm F.Cu
   CLK stub with 3W (0.60 mm) clearance and unbroken B.Cu GND plane underneath,
@@ -207,6 +207,8 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "C6": (122.20, 56.45, 0.0, False),
         "U8": (122.20, 63.50, 180.0, False),
         "C8": (122.20, 68.45, 0.0, False),
+        # Global /OE1 pull-down resistor (10k 0603) adjacent to H602.21 (RH.21 = LED_NOE)
+        "R65": (127.50, 47.00, 270.0, False),
     }
 
     # 64 LEDs + 64 paired series resistors tucked directly above each LED
@@ -821,8 +823,128 @@ def _route_all_nets(
         )
         pre_routed_nets.add(nname)
 
+    # 7c. Deterministic pre-routing for LED_NOE (H602.21 -> R65.1 -> U2/U4/U6/U8.1 -> bottom edge -> U7/U5/U3/U1.1)
+    #     Keeps LED_NOE completely out of the central LED routing matrix and clear of CLK 3W halo.
+    led_noe_net = net_items["LED_NOE"]
+    h602_21 = _pad_center_mm(_pad_by_num(footprints["H602"], "21"))
+    r65_1 = _pad_center_mm(_pad_by_num(footprints["R65"], "1"))
+    u1_1 = _pad_center_mm(_pad_by_num(footprints["U1"], "1"))
+    u3_1 = _pad_center_mm(_pad_by_num(footprints["U3"], "1"))
+    u5_1 = _pad_center_mm(_pad_by_num(footprints["U5"], "1"))
+    u7_1 = _pad_center_mm(_pad_by_num(footprints["U7"], "1"))
+    u2_1 = _pad_center_mm(_pad_by_num(footprints["U2"], "1"))
+    u4_1 = _pad_center_mm(_pad_by_num(footprints["U4"], "1"))
+    u6_1 = _pad_center_mm(_pad_by_num(footprints["U6"], "1"))
+    u8_1 = _pad_center_mm(_pad_by_num(footprints["U8"], "1"))
+
+    # Right side F.Cu: H602.21 -> R65.1 -> U4.1, U2.1 -> center(C2,U4) -> U4.1, R65.1 -> U6.1 -> center(C6,U8) -> U8.1 -> bottom edge
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [h602_21, (129.10, h602_21[1]), (129.10, r65_1[1]), r65_1],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [r65_1, (126.25, r65_1[1]), (126.25, u4_1[1]), u4_1],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [
+            u2_1,
+            (u2_1[0], 31.30),
+            (122.20, 31.30),
+            (122.20, 43.30),
+            (u4_1[0], 43.30),
+            u4_1,
+        ],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [(126.25, r65_1[1]), (126.25, u6_1[1]), u6_1],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [
+            u6_1,
+            (u6_1[0], 55.30),
+            (122.20, 55.30),
+            (122.20, 67.30),
+            (u8_1[0], 67.30),
+            u8_1,
+        ],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    # Bottom edge F.Cu bridge (Y = 88.00, clear of FID3/FID4 and MH3/MH4) to Left spine (X = 13.35)
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [
+            (122.20, 67.30),
+            (122.20, 88.00),
+            (15.00, 88.00),
+            (15.00, 77.65),
+            (13.35, 76.00),
+            (13.35, u7_1[1]),
+            (13.35, u5_1[1]),
+            (13.35, u3_1[1]),
+        ],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    for u_p1 in (u7_1, u5_1, u3_1):
+        _add_poly_track(
+            board, router, 0, [(13.35, u_p1[1]), u_p1], TRACK_WIDTH, led_noe_net
+        )
+    # Left top hop from U3.1 spine up to U1.1 via B.Cu corridor at X = 18.45 (clear of U3 lanes & +5V spine)
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [(13.35, u3_1[1]), (13.35, 35.40), (18.45, 35.40)],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_router_via(board, router, 18.45, 35.40, led_noe_net)
+    _add_router_via(board, router, 18.45, 23.40, led_noe_net)
+    _add_poly_track(
+        board,
+        router,
+        1,
+        [(18.45, 35.40), (18.45, 23.40)],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    _add_poly_track(
+        board,
+        router,
+        0,
+        [(18.45, 23.40), (u1_1[0], 23.40), u1_1],
+        TRACK_WIDTH,
+        led_noe_net,
+    )
+    pre_routed_nets.add("LED_NOE")
+
     print(
-        f"  Pre-routed all 8 planar header buses ({len(pre_routed_nets)} nets total pre-routed)",
+        f"  Pre-routed all 8 planar header buses + LED_NOE ({len(pre_routed_nets)} nets total pre-routed)",
         flush=True,
     )
 
@@ -982,7 +1104,7 @@ def _route_all_nets(
             "BUF_HI",
             "BUF_MI",
         }
-        if nname in ("FLZ", "FLN", "FLC") or nname in u5_u7_prio0:
+        if nname in ("LED_NOE", "FLZ", "FLN", "FLC") or nname in u5_u7_prio0:
             prio = 0
         elif nname in u5_u7_bufs:
             prio = 1
@@ -1644,6 +1766,31 @@ def _annotate_silkscreen(
             height=0.80,
             thickness=0.15,
         )
+
+    # 4b. R65 (10k LED_NOE pull-down) & H602.21 (RH.21) LED_NOE pin label
+    r65_fp = footprints["R65"]
+    r65_pos = r65_fp.GetPosition()
+    _add_fp_user_text(
+        r65_fp,
+        "10k",
+        pcbnew.ToMM(r65_pos.x),
+        pcbnew.ToMM(r65_pos.y) + 2.35,
+        pcbnew.F_SilkS,
+        height=0.80,
+        thickness=0.15,
+    )
+    h602_21_x, h602_21_y = _pad_center_mm(_pad_by_num(footprints["H602"], "21"))
+    sa.place_board_label(
+        grid,
+        board,
+        1,
+        "LED_NOE",
+        target=(h602_21_x - 4.0, h602_21_y),
+        height=0.80,
+        thickness=0.15,
+        max_distance=3.0,
+        rotations=(0.0,),
+    )
 
     # 5. Stacking headers H601 (LH) & H602 (RH): REF visible above + board sub-label below
     for h_ref, sub_lbl in (("H601", "LH"), ("H602", "RH")):

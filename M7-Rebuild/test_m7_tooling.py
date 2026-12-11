@@ -382,7 +382,7 @@ class TestBomNetlistProductionParity(unittest.TestCase):
             overlap, [], f"BOM unexpectedly contains excluded parts: {overlap}"
         )
 
-    def test_production_bom_cpl_strict_82_top_parity(self) -> None:
+    def test_production_bom_cpl_strict_83_top_parity(self) -> None:
         self.assertTrue(
             PROD_BOM_PATH.is_file(),
             f"Missing {PROD_BOM_PATH} — run 'make -C M7-Rebuild production' first",
@@ -396,8 +396,8 @@ class TestBomNetlistProductionParity(unittest.TestCase):
         with PROD_CPL_PATH.open("r", encoding="utf-8", newline="") as handle:
             cpl_rows = list(csv.DictReader(handle))
 
-        self.assertEqual(len(bom_map), 82)
-        self.assertEqual(len(cpl_rows), 82)
+        self.assertEqual(len(bom_map), 83)
+        self.assertEqual(len(cpl_rows), 83)
         self.assertEqual({r["Designator"] for r in cpl_rows}, set(bom_map.keys()))
 
         layers = {r["Layer"] for r in cpl_rows}

@@ -1131,8 +1131,8 @@ def _place_mcu_zone(b: sb.SchematicBuilder) -> None:
         b.wire((px, py), (end_x, py))
         b.label(lname, end_x, py, justify="left bottom")
 
-    # Unused PB5..PB9 -> NC
-    for pnum in (57, 58, 59, 61, 62):
+    # Unused PB5, PB6, PB7, PB9 -> NC (PB8 drives MCU_LED_NOE)
+    for pnum in (57, 58, 59, 62):
         b.no_connect(b.pin("U1", pnum))
 
     # Right GPIO labels
@@ -1159,6 +1159,7 @@ def _place_mcu_zone(b: sb.SchematicBuilder) -> None:
         (52, "TX"),
         (53, "MCU_SYSRST"),
         (54, "MANUAL_CLK"),
+        (61, "MCU_LED_NOE"),
     )
     for pnum, lname in right_labels:
         px, py = b.pin("U1", pnum)
@@ -1349,6 +1350,7 @@ def _place_bravo_bus_zone(b: sb.SchematicBuilder) -> None:
 
     h702_odd = (
         *[(1 + 2 * i, f"BUS{i}") for i in range(8)],
+        (21, "LED_NOE"),
         (33, "CLK"),
         (35, "RX"),
         (37, "TX"),
@@ -1366,7 +1368,7 @@ def _place_bravo_bus_zone(b: sb.SchematicBuilder) -> None:
         px, py = b.pin("H702", pnum)
         b.wire((px, py), (px + 7.62, py))
         b.label(lname, px + 7.62, py, justify="right bottom")
-    for pnum in (17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 29, 31):
+    for pnum in (17, 18, 19, 20, 22, 23, 24, 25, 27, 29, 31):
         b.no_connect(b.pin("H702", pnum))
 
     # Mechanical mounting holes & optical fiducials along bottom of Zone 6
@@ -1566,6 +1568,22 @@ def _place_user_io_and_tp_zone(b: sb.SchematicBuilder) -> None:
     b.label("CLK_OUT", 242.57, 236.22, justify="left bottom")
     b.wire(b.pin("R33", 2), (273.05, 236.22))
     b.label("CLK", 273.05, 236.22, justify="right bottom")
+
+    # R35 (220R LED_NOE PWM guard: MCU_LED_NOE -> R35 -> LED_NOE on RH.21)
+    b.place(
+        "R35",
+        252.73,
+        250.19,
+        angle=90,
+        ref_offset=(0.0, -2.54),
+        val_offset=(0.0, 2.54),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("R35", 1), (238.76, 250.19))
+    b.label("MCU_LED_NOE", 238.76, 250.19, justify="left bottom")
+    b.wire(b.pin("R35", 2), (264.16, 250.19))
+    b.label("LED_NOE", 264.16, 250.19, justify="right bottom")
 
     # Status LED D2 + R9 (LED_STATUS)
     b.place("R9", 273.05, 248.92, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))

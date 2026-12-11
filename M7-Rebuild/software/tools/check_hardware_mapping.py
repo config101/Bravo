@@ -59,15 +59,18 @@ EXPECTED_BRAVO_M7_NATIVE_PINS: list[str] = [
     "PF6",
     "PF7",
     "PF9",
+    # 45 (GPIOB)
+    "PB8",
 ]
 
-# Expected U1 pin -> net name (with leading '/' stripped) for all 45 native pins.
+# Expected U1 pin -> net name (with leading '/' stripped) for all 46 native pins.
 EXPECTED_M7_U1_NETS: dict[str, str] = {
     "PB0": "MCU_UART_RX",
     "PB1": "#AO",
     "PB2": "MCU_UART_TX",
     "PB3": "#BI",
     "PB4": "#BO",
+    "PB8": "MCU_LED_NOE",
     "PB10": "SPI_CS_ADD",
     "PB11": "MCP_NRST",
     "PB12": "SPI_CS_AB",
@@ -147,9 +150,10 @@ EXPECTED_BRAVO_CONSTANTS: dict[str, int] = {
     "BRAVO_BUS0": 41,
     "BRAVO_CLK_OUT": 42,
     "BRAVO_MANUAL_CLK": 43,
-    **{f"BRAVO_A{i}": 45 + i for i in range(8)},
-    **{f"BRAVO_B{i}": 53 + i for i in range(8)},
-    **{f"BRAVO_ADD{i}": 61 + i for i in range(16)},
+    "BRAVO_LED_NOE": 45,
+    **{f"BRAVO_A{i}": 46 + i for i in range(8)},
+    **{f"BRAVO_B{i}": 54 + i for i in range(8)},
+    **{f"BRAVO_ADD{i}": 62 + i for i in range(16)},
 }
 
 
@@ -238,8 +242,8 @@ def _check_variants(root: Path) -> None:
     m7_dir = variants / "bravo_m7"
     m7_pins = (m7_dir / "pins_arduino.h").read_text()
     for macro, expected_val in [
-        ("NUM_NATIVE_PINS", "45"),
-        ("NUM_DIGITAL_PINS", "77"),
+        ("NUM_NATIVE_PINS", "46"),
+        ("NUM_DIGITAL_PINS", "78"),
         ("NUM_ANALOG_INPUTS", "0"),
         ("LED_BUILTIN", "44"),
         ("LED_ON", "LOW"),
@@ -248,6 +252,7 @@ def _check_variants(root: Path) -> None:
         ("BUTTON_ACTIVE_HIGH", "1"),
         ("PIN_SERIAL_RX", "0"),
         ("PIN_SERIAL_TX", "2"),
+        ("BRAVO_PIN_LED_NOE", "45"),
     ]:
         assert re.search(
             rf"^#define\s+{macro}\s+{expected_val}\b", m7_pins, re.MULTILINE
@@ -256,8 +261,8 @@ def _check_variants(root: Path) -> None:
     m7_pwm = re.search(
         r"^#define\s+digitalPinHasPWM\(p\)\s+(.+)$", m7_pins, re.MULTILINE
     )
-    assert m7_pwm and "false" in m7_pwm.group(1), (
-        "bravo_m7: digitalPinHasPWM must be false"
+    assert m7_pwm and "BRAVO_PIN_LED_NOE" in m7_pwm.group(1), (
+        "bravo_m7: digitalPinHasPWM must enable BRAVO_PIN_LED_NOE"
     )
 
     for forbidden in ("A0", "SDA", "SCL", "MOSI", "MISO", "SCK", "SS"):
@@ -398,15 +403,17 @@ def _check_netlist_bravo_m7(cad: Path) -> None:
             ref_nets.setdefault(ref, set()).add(nname)
             net_refs.setdefault(nname, set()).add(ref)
 
-    # 1. All 45 native U1 pins
+    # 1. All 46 native U1 pins
     u1_pins = pin_nets.get("U1", {})
     for mcu_pin, want_net in EXPECTED_M7_U1_NETS.items():
         got = u1_pins.get(mcu_pin)
         assert got == want_net, f"U1.{mcu_pin}: got net {got!r}, want {want_net!r}"
 
-    # Verify series resistors R33 (CLK_OUT -> CLK) and R34 (MCU_SYSRST -> #RST)
+    # Verify series resistors R33 (CLK_OUT -> CLK), R34 (MCU_SYSRST -> #RST), R35 (MCU_LED_NOE -> LED_NOE)
     assert ref_nets.get("R33") == {"CLK_OUT", "CLK"}, ref_nets.get("R33")
     assert ref_nets.get("R34") == {"MCU_SYSRST", "#RST"}, ref_nets.get("R34")
+    assert ref_nets.get("R35") == {"MCU_LED_NOE", "LED_NOE"}, ref_nets.get("R35")
+    assert "H702" in net_refs.get("LED_NOE", set()), net_refs.get("LED_NOE")
 
     # 2. U10 (MCP23S17, addr 000, CS=PB12) & U11 (MCP23S17, addr 001, CS=PB10)
     u10_pins = pin_nets.get("U10", {})
@@ -617,7 +624,7 @@ def main() -> None:
         cad_note = "no XML netlist provided"
 
     print(
-        "PASS: R1 (24-pin), R3 (25-pin + D8 PWM), and Bravo M7 (45 native + 32 MCP23S17) "
+        "PASS: R1 (24-pin), R3 (25-pin + D8 PWM), and Bravo M7 (46 native + 32 MCP23S17 + PB8 TIM16 PWM) "
         f"core/variants, manifests, mirrored examples, 32 F071 IRQ slots ({cad_note})"
     )
 

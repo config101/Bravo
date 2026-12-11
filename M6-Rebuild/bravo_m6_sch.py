@@ -81,9 +81,9 @@ def _place_headers_zone(b: sb.SchematicBuilder) -> None:
 
 
 def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
-    """Place +5V/GND PWR_FLAGs, bulk caps C9/C10, and direct +5V LED."""
+    """Place +5V/GND PWR_FLAGs, bulk caps C9/C10, direct +5V LED, and R65 LED_NOE PD."""
     b.section_box(
-        "2. POWER RAIL & DIRECT +5V LED",
+        "2. POWER RAIL, LED_NOE PD & +5V LED",
         15.24,
         170.18,
         88.90,
@@ -94,7 +94,7 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     y_5v = 182.88
     y_gnd = 223.52
     b.wire((25.40, y_5v), (68.58, y_5v))
-    b.wire((25.40, y_gnd), (68.58, y_gnd))
+    b.wire((25.40, y_gnd), (81.28, y_gnd))
     b.power("+5V", 25.40, y_5v, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
     b.power("GND", 25.40, y_gnd, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
 
@@ -135,6 +135,20 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     b.wire((r1x, r1y), (r1x, y_5v))
     b.wire((r2x, r2y), (da_x, da_y))
     b.wire((dk_x, dk_y), (dk_x, y_gnd))
+
+    # Global /OE1 pull-down R65 (10k) from LED_NOE to GND (default 100% ON)
+    b.place(
+        "R65",
+        81.28,
+        210.82,
+        ref_offset=(2.54, -1.27),
+        val_offset=(2.54, 1.27),
+    )
+    r65_1x, r65_1y = b.pin("R65", 1)
+    r65_2x, r65_2y = b.pin("R65", 2)
+    b.wire((r65_1x, r65_1y), (r65_1x, 200.66))
+    b.label("LED_NOE", r65_1x, 200.66, justify="right bottom")
+    b.wire((r65_2x, r65_2y), (r65_2x, y_gnd))
 
 
 def _place_mechanical_zone(b: sb.SchematicBuilder) -> None:
@@ -210,12 +224,13 @@ def _place_buffer_stage(
     b.power("+5V", c1x, c1y)
     b.power("GND", c2x, c2y)
 
-    # /OE1 (pin 1) and /OE2 (pin 19) tied directly to IC GND (pin 10)
+    # /OE1 (pin 1) driven by LED_NOE; /OE2 (pin 19) tied directly to IC GND (pin 10)
     g1x, g1y = b.pin(ic_ref, 1)
     g2x, g2y = b.pin(ic_ref, 19)
+    b.wire((g1x, g1y), (_snap(g1x - 10.16), g1y))
+    b.label("LED_NOE", _snap(g1x - 10.16), g1y, justify="left bottom")
     x_oe = _snap(g2x - 2.54)
-    b.wire((g1x, g1y), (x_oe, g1y), (x_oe, gnd_y), (gnd_x, gnd_y))
-    b.wire((g2x, g2y), (x_oe, g2y))
+    b.wire((g2x, g2y), (x_oe, g2y), (x_oe, gnd_y), (gnd_x, gnd_y))
 
     # 8 channels: A1..A8 (pins 2..9) -> Y1..Y8 (pins 18..11)
     channels = BUFFER_CHANNELS[ic_ref]
@@ -400,8 +415,8 @@ def generate_m6_schematic(
         rev="1.0",
         company="Bravo Project",
         comments={
-            1: "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (146 F.Cu SMD Placements)",
-            2: "Drop-In Bravo V1.0 M6 Replacement; All Buffer /OE Pins Tied to GND",
+            1: "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (147 F.Cu SMD Placements)",
+            2: "Drop-In Bravo V1.0 M6 Replacement; Global PWM Dimming via LED_NOE (RH.21, R65 10k PD)",
         },
     )
 

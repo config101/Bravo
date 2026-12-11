@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "bravo_m6.py")
-    (date "12/11/2026 02:43 PM")
+    (date "12/11/2026 04:08 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -67,7 +67,7 @@
         (field
           (name "SKiDL Tag") "c1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -101,7 +101,7 @@
         (field
           (name "SKiDL Tag") "c10")
         (field
-          (name "SKiDL Line") "bravo_m6.py:490"))
+          (name "SKiDL Line") "bravo_m6.py:492"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -135,7 +135,7 @@
         (field
           (name "SKiDL Tag") "c2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -169,7 +169,7 @@
         (field
           (name "SKiDL Tag") "c3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -203,7 +203,7 @@
         (field
           (name "SKiDL Tag") "c4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -237,7 +237,7 @@
         (field
           (name "SKiDL Tag") "c5")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -271,7 +271,7 @@
         (field
           (name "SKiDL Tag") "c6")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -305,7 +305,7 @@
         (field
           (name "SKiDL Tag") "c7")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -339,7 +339,7 @@
         (field
           (name "SKiDL Tag") "c8")
         (field
-          (name "SKiDL Line") "bravo_m6.py:473"))
+          (name "SKiDL Line") "bravo_m6.py:475"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -373,7 +373,7 @@
         (field
           (name "SKiDL Tag") "c9")
         (field
-          (name "SKiDL Line") "bravo_m6.py:490"))
+          (name "SKiDL Line") "bravo_m6.py:492"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -407,7 +407,7 @@
         (field
           (name "SKiDL Tag") "d1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -441,7 +441,7 @@
         (field
           (name "SKiDL Tag") "d10")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -475,7 +475,7 @@
         (field
           (name "SKiDL Tag") "d11")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -509,7 +509,7 @@
         (field
           (name "SKiDL Tag") "d12")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -543,7 +543,7 @@
         (field
           (name "SKiDL Tag") "d13")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -577,7 +577,7 @@
         (field
           (name "SKiDL Tag") "d14")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -611,7 +611,7 @@
         (field
           (name "SKiDL Tag") "d15")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -645,7 +645,7 @@
         (field
           (name "SKiDL Tag") "d16")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -679,7 +679,7 @@
         (field
           (name "SKiDL Tag") "d17")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -713,7 +713,7 @@
         (field
           (name "SKiDL Tag") "d18")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -747,7 +747,7 @@
         (field
           (name "SKiDL Tag") "d19")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -781,7 +781,7 @@
         (field
           (name "SKiDL Tag") "d2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -815,7 +815,7 @@
         (field
           (name "SKiDL Tag") "d20")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -849,7 +849,7 @@
         (field
           (name "SKiDL Tag") "d21")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -883,7 +883,7 @@
         (field
           (name "SKiDL Tag") "d22")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -917,7 +917,7 @@
         (field
           (name "SKiDL Tag") "d23")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -951,7 +951,7 @@
         (field
           (name "SKiDL Tag") "d24")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -985,7 +985,7 @@
         (field
           (name "SKiDL Tag") "d25")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1019,7 +1019,7 @@
         (field
           (name "SKiDL Tag") "d26")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1053,7 +1053,7 @@
         (field
           (name "SKiDL Tag") "d27")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1087,7 +1087,7 @@
         (field
           (name "SKiDL Tag") "d28")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1121,7 +1121,7 @@
         (field
           (name "SKiDL Tag") "d29")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1155,7 +1155,7 @@
         (field
           (name "SKiDL Tag") "d3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1189,7 +1189,7 @@
         (field
           (name "SKiDL Tag") "d30")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1223,7 +1223,7 @@
         (field
           (name "SKiDL Tag") "d31")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1257,7 +1257,7 @@
         (field
           (name "SKiDL Tag") "d32")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1291,7 +1291,7 @@
         (field
           (name "SKiDL Tag") "d33")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1325,7 +1325,7 @@
         (field
           (name "SKiDL Tag") "d34")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1359,7 +1359,7 @@
         (field
           (name "SKiDL Tag") "d35")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1393,7 +1393,7 @@
         (field
           (name "SKiDL Tag") "d36")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1427,7 +1427,7 @@
         (field
           (name "SKiDL Tag") "d37")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1461,7 +1461,7 @@
         (field
           (name "SKiDL Tag") "d38")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1495,7 +1495,7 @@
         (field
           (name "SKiDL Tag") "d39")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1529,7 +1529,7 @@
         (field
           (name "SKiDL Tag") "d4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1563,7 +1563,7 @@
         (field
           (name "SKiDL Tag") "d40")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1597,7 +1597,7 @@
         (field
           (name "SKiDL Tag") "d41")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1631,7 +1631,7 @@
         (field
           (name "SKiDL Tag") "d42")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1665,7 +1665,7 @@
         (field
           (name "SKiDL Tag") "d43")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1699,7 +1699,7 @@
         (field
           (name "SKiDL Tag") "d44")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1733,7 +1733,7 @@
         (field
           (name "SKiDL Tag") "d45")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1767,7 +1767,7 @@
         (field
           (name "SKiDL Tag") "d46")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1801,7 +1801,7 @@
         (field
           (name "SKiDL Tag") "d47")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1835,7 +1835,7 @@
         (field
           (name "SKiDL Tag") "d48")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1869,7 +1869,7 @@
         (field
           (name "SKiDL Tag") "d49")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1903,7 +1903,7 @@
         (field
           (name "SKiDL Tag") "d5")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1937,7 +1937,7 @@
         (field
           (name "SKiDL Tag") "d50")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1971,7 +1971,7 @@
         (field
           (name "SKiDL Tag") "d51")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2005,7 +2005,7 @@
         (field
           (name "SKiDL Tag") "d52")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2039,7 +2039,7 @@
         (field
           (name "SKiDL Tag") "d53")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2073,7 +2073,7 @@
         (field
           (name "SKiDL Tag") "d54")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2107,7 +2107,7 @@
         (field
           (name "SKiDL Tag") "d55")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2141,7 +2141,7 @@
         (field
           (name "SKiDL Tag") "d56")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2175,7 +2175,7 @@
         (field
           (name "SKiDL Tag") "d57")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2209,7 +2209,7 @@
         (field
           (name "SKiDL Tag") "d58")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2243,7 +2243,7 @@
         (field
           (name "SKiDL Tag") "d59")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2277,7 +2277,7 @@
         (field
           (name "SKiDL Tag") "d6")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2311,7 +2311,7 @@
         (field
           (name "SKiDL Tag") "d60")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2345,7 +2345,7 @@
         (field
           (name "SKiDL Tag") "d61")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2379,7 +2379,7 @@
         (field
           (name "SKiDL Tag") "d62")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2413,7 +2413,7 @@
         (field
           (name "SKiDL Tag") "d63")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2447,7 +2447,7 @@
         (field
           (name "SKiDL Tag") "d64")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2481,7 +2481,7 @@
         (field
           (name "SKiDL Tag") "d7")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2515,7 +2515,7 @@
         (field
           (name "SKiDL Tag") "d8")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2549,7 +2549,7 @@
         (field
           (name "SKiDL Tag") "d9")
         (field
-          (name "SKiDL Line") "bravo_m6.py:534"))
+          (name "SKiDL Line") "bravo_m6.py:536"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -2575,7 +2575,7 @@
         (field
           (name "SKiDL Tag") "fid1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:410"))
+          (name "SKiDL Line") "bravo_m6.py:411"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -2603,7 +2603,7 @@
         (field
           (name "SKiDL Tag") "fid2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:410"))
+          (name "SKiDL Line") "bravo_m6.py:411"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -2631,7 +2631,7 @@
         (field
           (name "SKiDL Tag") "fid3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:410"))
+          (name "SKiDL Line") "bravo_m6.py:411"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -2659,7 +2659,7 @@
         (field
           (name "SKiDL Tag") "fid4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:410"))
+          (name "SKiDL Line") "bravo_m6.py:411"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -2691,7 +2691,7 @@
         (field
           (name "SKiDL Tag") "h601")
         (field
-          (name "SKiDL Line") "bravo_m6.py:357"))
+          (name "SKiDL Line") "bravo_m6.py:358"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x20_Odd_Even"))
@@ -2721,7 +2721,7 @@
         (field
           (name "SKiDL Tag") "h602")
         (field
-          (name "SKiDL Line") "bravo_m6.py:372"))
+          (name "SKiDL Line") "bravo_m6.py:373"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x20_Odd_Even"))
@@ -2747,7 +2747,7 @@
         (field
           (name "SKiDL Tag") "mh1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:396"))
+          (name "SKiDL Line") "bravo_m6.py:397"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -2775,7 +2775,7 @@
         (field
           (name "SKiDL Tag") "mh2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:396"))
+          (name "SKiDL Line") "bravo_m6.py:397"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -2803,7 +2803,7 @@
         (field
           (name "SKiDL Tag") "mh3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:396"))
+          (name "SKiDL Line") "bravo_m6.py:397"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -2831,7 +2831,7 @@
         (field
           (name "SKiDL Tag") "mh4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:396"))
+          (name "SKiDL Line") "bravo_m6.py:397"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -2867,7 +2867,7 @@
         (field
           (name "SKiDL Tag") "r1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2901,7 +2901,7 @@
         (field
           (name "SKiDL Tag") "r10")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2935,7 +2935,7 @@
         (field
           (name "SKiDL Tag") "r11")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2969,7 +2969,7 @@
         (field
           (name "SKiDL Tag") "r12")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3003,7 +3003,7 @@
         (field
           (name "SKiDL Tag") "r13")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3037,7 +3037,7 @@
         (field
           (name "SKiDL Tag") "r14")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3071,7 +3071,7 @@
         (field
           (name "SKiDL Tag") "r15")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3105,7 +3105,7 @@
         (field
           (name "SKiDL Tag") "r16")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3139,7 +3139,7 @@
         (field
           (name "SKiDL Tag") "r17")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3173,7 +3173,7 @@
         (field
           (name "SKiDL Tag") "r18")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3207,7 +3207,7 @@
         (field
           (name "SKiDL Tag") "r19")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3241,7 +3241,7 @@
         (field
           (name "SKiDL Tag") "r2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3275,7 +3275,7 @@
         (field
           (name "SKiDL Tag") "r20")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3309,7 +3309,7 @@
         (field
           (name "SKiDL Tag") "r21")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3343,7 +3343,7 @@
         (field
           (name "SKiDL Tag") "r22")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3377,7 +3377,7 @@
         (field
           (name "SKiDL Tag") "r23")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3411,7 +3411,7 @@
         (field
           (name "SKiDL Tag") "r24")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3445,7 +3445,7 @@
         (field
           (name "SKiDL Tag") "r25")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3479,7 +3479,7 @@
         (field
           (name "SKiDL Tag") "r26")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3513,7 +3513,7 @@
         (field
           (name "SKiDL Tag") "r27")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3547,7 +3547,7 @@
         (field
           (name "SKiDL Tag") "r28")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3581,7 +3581,7 @@
         (field
           (name "SKiDL Tag") "r29")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3615,7 +3615,7 @@
         (field
           (name "SKiDL Tag") "r3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3649,7 +3649,7 @@
         (field
           (name "SKiDL Tag") "r30")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3683,7 +3683,7 @@
         (field
           (name "SKiDL Tag") "r31")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3717,7 +3717,7 @@
         (field
           (name "SKiDL Tag") "r32")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3751,7 +3751,7 @@
         (field
           (name "SKiDL Tag") "r33")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3785,7 +3785,7 @@
         (field
           (name "SKiDL Tag") "r34")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3819,7 +3819,7 @@
         (field
           (name "SKiDL Tag") "r35")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3853,7 +3853,7 @@
         (field
           (name "SKiDL Tag") "r36")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3887,7 +3887,7 @@
         (field
           (name "SKiDL Tag") "r37")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3921,7 +3921,7 @@
         (field
           (name "SKiDL Tag") "r38")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3955,7 +3955,7 @@
         (field
           (name "SKiDL Tag") "r39")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3989,7 +3989,7 @@
         (field
           (name "SKiDL Tag") "r4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4023,7 +4023,7 @@
         (field
           (name "SKiDL Tag") "r40")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4057,7 +4057,7 @@
         (field
           (name "SKiDL Tag") "r41")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4091,7 +4091,7 @@
         (field
           (name "SKiDL Tag") "r42")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4125,7 +4125,7 @@
         (field
           (name "SKiDL Tag") "r43")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4159,7 +4159,7 @@
         (field
           (name "SKiDL Tag") "r44")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4193,7 +4193,7 @@
         (field
           (name "SKiDL Tag") "r45")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4227,7 +4227,7 @@
         (field
           (name "SKiDL Tag") "r46")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4261,7 +4261,7 @@
         (field
           (name "SKiDL Tag") "r47")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4295,7 +4295,7 @@
         (field
           (name "SKiDL Tag") "r48")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4329,7 +4329,7 @@
         (field
           (name "SKiDL Tag") "r49")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4363,7 +4363,7 @@
         (field
           (name "SKiDL Tag") "r5")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4397,7 +4397,7 @@
         (field
           (name "SKiDL Tag") "r50")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4431,7 +4431,7 @@
         (field
           (name "SKiDL Tag") "r51")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4465,7 +4465,7 @@
         (field
           (name "SKiDL Tag") "r52")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4499,7 +4499,7 @@
         (field
           (name "SKiDL Tag") "r53")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4533,7 +4533,7 @@
         (field
           (name "SKiDL Tag") "r54")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4567,7 +4567,7 @@
         (field
           (name "SKiDL Tag") "r55")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4601,7 +4601,7 @@
         (field
           (name "SKiDL Tag") "r56")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4635,7 +4635,7 @@
         (field
           (name "SKiDL Tag") "r57")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4669,7 +4669,7 @@
         (field
           (name "SKiDL Tag") "r58")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4703,7 +4703,7 @@
         (field
           (name "SKiDL Tag") "r59")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4737,7 +4737,7 @@
         (field
           (name "SKiDL Tag") "r6")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4771,7 +4771,7 @@
         (field
           (name "SKiDL Tag") "r60")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4805,7 +4805,7 @@
         (field
           (name "SKiDL Tag") "r61")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4839,7 +4839,7 @@
         (field
           (name "SKiDL Tag") "r62")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4873,7 +4873,7 @@
         (field
           (name "SKiDL Tag") "r63")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4907,7 +4907,7 @@
         (field
           (name "SKiDL Tag") "r64")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4916,6 +4916,40 @@
         (tstamps "/"))
       (component_classes)
       (tstamps "a23901a8-2fc3-571f-8e61-b3c6a9291d26"))
+    (comp
+      (ref "R65")
+      (value "10k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "MPN") "0603WAF1002T5E")
+        (field
+          (name "LCSC") "C25804")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Silkscreen") "10k")
+        (field
+          (name "Notes") "Pull-down on LED_NOE (/OE1) to GND for default 100% ON")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "r65")
+        (field
+          (name "SKiDL Line") "bravo_m6.py:566"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "0ae77a3b-dcd2-595a-bd49-cc5fc320c4b3"))
     (comp
       (ref "R7")
       (value "2.2k")
@@ -4941,7 +4975,7 @@
         (field
           (name "SKiDL Tag") "r7")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -4975,7 +5009,7 @@
         (field
           (name "SKiDL Tag") "r8")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -5009,7 +5043,7 @@
         (field
           (name "SKiDL Tag") "r9")
         (field
-          (name "SKiDL Line") "bravo_m6.py:524"))
+          (name "SKiDL Line") "bravo_m6.py:526"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -5043,7 +5077,7 @@
         (field
           (name "SKiDL Tag") "u1")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5077,7 +5111,7 @@
         (field
           (name "SKiDL Tag") "u2")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5111,7 +5145,7 @@
         (field
           (name "SKiDL Tag") "u3")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5145,7 +5179,7 @@
         (field
           (name "SKiDL Tag") "u4")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5179,7 +5213,7 @@
         (field
           (name "SKiDL Tag") "u5")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5213,7 +5247,7 @@
         (field
           (name "SKiDL Tag") "u6")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5247,7 +5281,7 @@
         (field
           (name "SKiDL Tag") "u7")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -5281,7 +5315,7 @@
         (field
           (name "SKiDL Tag") "u8")
         (field
-          (name "SKiDL Line") "bravo_m6.py:442"))
+          (name "SKiDL Line") "bravo_m6.py:444"))
       (libsource
         (lib "74xx")
         (part "74AHCT541"))
@@ -7120,9 +7154,9 @@
         (pin "1")
         (pintype "PASSIVE"))
       (node
-        (ref "U1")
-        (pin "1")
-        (pintype "INPUT"))
+        (ref "R65")
+        (pin "2")
+        (pintype "PASSIVE"))
       (node
         (ref "U1")
         (pin "10")
@@ -7130,10 +7164,6 @@
       (node
         (ref "U1")
         (pin "19")
-        (pintype "INPUT"))
-      (node
-        (ref "U2")
-        (pin "1")
         (pintype "INPUT"))
       (node
         (ref "U2")
@@ -7145,10 +7175,6 @@
         (pintype "INPUT"))
       (node
         (ref "U3")
-        (pin "1")
-        (pintype "INPUT"))
-      (node
-        (ref "U3")
         (pin "10")
         (pintype "POWER-IN"))
       (node
@@ -7157,10 +7183,6 @@
         (pintype "INPUT"))
       (node
         (ref "U4")
-        (pin "1")
-        (pintype "INPUT"))
-      (node
-        (ref "U4")
         (pin "10")
         (pintype "POWER-IN"))
       (node
@@ -7169,10 +7191,6 @@
         (pintype "INPUT"))
       (node
         (ref "U5")
-        (pin "1")
-        (pintype "INPUT"))
-      (node
-        (ref "U5")
         (pin "10")
         (pintype "POWER-IN"))
       (node
@@ -7181,10 +7199,6 @@
         (pintype "INPUT"))
       (node
         (ref "U6")
-        (pin "1")
-        (pintype "INPUT"))
-      (node
-        (ref "U6")
         (pin "10")
         (pintype "POWER-IN"))
       (node
@@ -7193,19 +7207,11 @@
         (pintype "INPUT"))
       (node
         (ref "U7")
-        (pin "1")
-        (pintype "INPUT"))
-      (node
-        (ref "U7")
         (pin "10")
         (pintype "POWER-IN"))
       (node
         (ref "U7")
         (pin "19")
-        (pintype "INPUT"))
-      (node
-        (ref "U8")
-        (pin "1")
         (pintype "INPUT"))
       (node
         (ref "U8")
@@ -7845,6 +7851,50 @@
         (pintype "PASSIVE")))
     (net
       (code 175)
+      (name "LED_NOE")
+      (class "Default")
+      (node
+        (ref "H602")
+        (pin "21")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R65")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U3")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U4")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U5")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U6")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U7")
+        (pin "1")
+        (pintype "INPUT"))
+      (node
+        (ref "U8")
+        (pin "1")
+        (pintype "INPUT")))
+    (net
+      (code 176)
       (name "LED_N_AI_A")
       (class "Default")
       (node
@@ -7856,7 +7906,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 176)
+      (code 177)
       (name "LED_N_AO_A")
       (class "Default")
       (node
@@ -7868,7 +7918,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 177)
+      (code 178)
       (name "LED_N_BI_A")
       (class "Default")
       (node
@@ -7880,7 +7930,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 178)
+      (code 179)
       (name "LED_N_BO_A")
       (class "Default")
       (node
@@ -7892,7 +7942,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 179)
+      (code 180)
       (name "LED_N_EO_A")
       (class "Default")
       (node
@@ -7904,7 +7954,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 180)
+      (code 181)
       (name "LED_N_IC_A")
       (class "Default")
       (node
@@ -7916,7 +7966,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 181)
+      (code 182)
       (name "LED_N_RO_A")
       (class "Default")
       (node
@@ -7928,7 +7978,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 182)
+      (code 183)
       (name "LED_N_RST_A")
       (class "Default")
       (node
@@ -7940,7 +7990,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 183)
+      (code 184)
       (name "LED_P_5V_A")
       (class "Default")
       (node
@@ -7952,7 +8002,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 184)
+      (code 185)
       (name "LED_RI_A")
       (class "Default")
       (node
@@ -7964,7 +8014,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 185)
+      (code 186)
       (name "LED_RX_A")
       (class "Default")
       (node
@@ -7976,7 +8026,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 186)
+      (code 187)
       (name "LED_TR_A")
       (class "Default")
       (node
@@ -7988,7 +8038,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 187)
+      (code 188)
       (name "LED_TX_A")
       (class "Default")
       (node
@@ -8000,7 +8050,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 188)
+      (code 189)
       (name "MI")
       (class "Default")
       (node
@@ -8012,7 +8062,7 @@
         (pin "3")
         (pintype "INPUT")))
     (net
-      (code 189)
+      (code 190)
       (name "RI")
       (class "Default")
       (node
@@ -8024,7 +8074,7 @@
         (pin "4")
         (pintype "INPUT")))
     (net
-      (code 190)
+      (code 191)
       (name "RX")
       (class "Default")
       (node
@@ -8036,7 +8086,7 @@
         (pin "4")
         (pintype "INPUT")))
     (net
-      (code 191)
+      (code 192)
       (name "TR")
       (class "Default")
       (node
@@ -8048,7 +8098,7 @@
         (pin "5")
         (pintype "INPUT")))
     (net
-      (code 192)
+      (code 193)
       (name "TX")
       (class "Default")
       (node
