@@ -2,47 +2,10 @@
   (version "D")
   (design
     (source "bravo_m7.py")
-    (date "12/10/2026 03:32 PM")
+    (date "12/11/2026 11:49 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/tp/")
-      (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "bravo_m7.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 2)
       (name "/mcu/")
       (tstamps "/ad3342b0-03e3-5e36-8315-3fae0a0761fa/")
       (title_block
@@ -79,9 +42,9 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 3)
-      (name "/bus/")
-      (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/")
+      (number 2)
+      (name "/")
+      (tstamps "/")
       (title_block
         (title)
         (company)
@@ -116,7 +79,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 4)
+      (number 3)
       (name "/usb/")
       (tstamps "/2500deb9-bb4c-5b15-b8e0-5232ce6d6f19/")
       (title_block
@@ -153,81 +116,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 5)
-      (name "/exp/")
-      (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "bravo_m7.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 6)
-      (name "/io/")
-      (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "bravo_m7.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 7)
+      (number 4)
       (name "/uart/")
       (tstamps "/d50b7cdf-659f-52ae-aa82-5d5ef52eaf59/")
       (title_block
@@ -264,9 +153,120 @@
           (number "9")
           (value ""))))
     (sheet
+      (number 5)
+      (name "/bus/")
+      (tstamps "/607166eb-83bb-57f6-96a3-39233315db51/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/tp/")
+      (tstamps "/b3c46362-7af5-5792-adaa-2d5e624232c9/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
+      (name "/exp/")
+      (tstamps "/b981e926-eb1a-5a60-b077-bc713aa2394f/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "bravo_m7.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
       (number 8)
-      (name "/pwr/")
-      (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/")
+      (name "/io/")
+      (tstamps "/751f0f95-c2a1-5792-93f7-e99dfc884a53/")
       (title_block
         (title)
         (company)
@@ -302,8 +302,8 @@
           (value ""))))
     (sheet
       (number 9)
-      (name "/")
-      (tstamps "/")
+      (name "/pwr/")
+      (tstamps "/036a58f4-21f9-5068-9b49-a4e63c279ef9/")
       (title_block
         (title)
         (company)
@@ -359,7 +359,7 @@
         (field
           (name "SKiDL Tag") "c1_vcc")
         (field
-          (name "SKiDL Line") "bravo_m7.py:983"))
+          (name "SKiDL Line") "bravo_m7.py:987"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -389,7 +389,7 @@
         (field
           (name "SKiDL Tag") "c11_5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:818"))
+          (name "SKiDL Line") "bravo_m7.py:822"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -419,7 +419,7 @@
         (field
           (name "SKiDL Tag") "c12_3v3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:863"))
+          (name "SKiDL Line") "bravo_m7.py:867"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -449,7 +449,7 @@
         (field
           (name "SKiDL Tag") "c13_vin")
         (field
-          (name "SKiDL Line") "bravo_m7.py:768"))
+          (name "SKiDL Line") "bravo_m7.py:772"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -481,7 +481,7 @@
         (field
           (name "SKiDL Tag") "c14_u3_out")
         (field
-          (name "SKiDL Line") "bravo_m7.py:799"))
+          (name "SKiDL Line") "bravo_m7.py:803"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -511,7 +511,7 @@
         (field
           (name "SKiDL Tag") "c16_nrst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1048"))
+          (name "SKiDL Line") "bravo_m7.py:1052"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -541,7 +541,7 @@
         (field
           (name "SKiDL Tag") "c17_vcc_bulk")
         (field
-          (name "SKiDL Line") "bravo_m7.py:985"))
+          (name "SKiDL Line") "bravo_m7.py:989"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -603,7 +603,7 @@
         (field
           (name "SKiDL Tag") "c2_vcc")
         (field
-          (name "SKiDL Line") "bravo_m7.py:984"))
+          (name "SKiDL Line") "bravo_m7.py:988"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -635,7 +635,7 @@
         (field
           (name "SKiDL Tag") "c20_vbus_fused")
         (field
-          (name "SKiDL Line") "bravo_m7.py:669"))
+          (name "SKiDL Line") "bravo_m7.py:673"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -667,7 +667,7 @@
         (field
           (name "SKiDL Tag") "c22_ldo_5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:673"))
+          (name "SKiDL Line") "bravo_m7.py:677"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -877,7 +877,7 @@
         (field
           (name "SKiDL Tag") "c3_vcca")
         (field
-          (name "SKiDL Line") "bravo_m7.py:996"))
+          (name "SKiDL Line") "bravo_m7.py:1000"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -967,7 +967,7 @@
         (field
           (name "SKiDL Tag") "c32_5v_local")
         (field
-          (name "SKiDL Line") "bravo_m7.py:710"))
+          (name "SKiDL Line") "bravo_m7.py:714"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -997,7 +997,7 @@
         (field
           (name "SKiDL Tag") "c33_5v_stack")
         (field
-          (name "SKiDL Line") "bravo_m7.py:713"))
+          (name "SKiDL Line") "bravo_m7.py:717"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1027,7 +1027,7 @@
         (field
           (name "SKiDL Tag") "c34_u10_vdd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1224"))
+          (name "SKiDL Line") "bravo_m7.py:1228"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1057,7 +1057,7 @@
         (field
           (name "SKiDL Tag") "c35_u11_vdd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1257"))
+          (name "SKiDL Line") "bravo_m7.py:1261"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1087,7 +1087,7 @@
         (field
           (name "SKiDL Tag") "c36_mclk_deb")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1470"))
+          (name "SKiDL Line") "bravo_m7.py:1478"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1117,7 +1117,7 @@
         (field
           (name "SKiDL Tag") "c4_hse")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1032"))
+          (name "SKiDL Line") "bravo_m7.py:1036"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1147,7 +1147,7 @@
         (field
           (name "SKiDL Tag") "c5_hse")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1033"))
+          (name "SKiDL Line") "bravo_m7.py:1037"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1177,7 +1177,7 @@
         (field
           (name "SKiDL Tag") "c9_5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:817"))
+          (name "SKiDL Line") "bravo_m7.py:821"))
       (libsource
         (lib "Device")
         (part "C_Small"))
@@ -1207,7 +1207,7 @@
         (field
           (name "SKiDL Tag") "d1_vin_prot")
         (field
-          (name "SKiDL Line") "bravo_m7.py:757"))
+          (name "SKiDL Line") "bravo_m7.py:761"))
       (libsource
         (lib "Diode")
         (part "1N4007"))
@@ -1239,7 +1239,7 @@
         (field
           (name "SKiDL Tag") "d2_user_led")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1555"))
+          (name "SKiDL Line") "bravo_m7.py:1563"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1271,7 +1271,7 @@
         (field
           (name "SKiDL Tag") "d3_led5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:831"))
+          (name "SKiDL Line") "bravo_m7.py:835"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1303,7 +1303,7 @@
         (field
           (name "SKiDL Tag") "d4_led3v3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:876"))
+          (name "SKiDL Line") "bravo_m7.py:880"))
       (libsource
         (lib "Device")
         (part "LED"))
@@ -1393,7 +1393,7 @@
         (field
           (name "SKiDL Tag") "fb1_vcca")
         (field
-          (name "SKiDL Line") "bravo_m7.py:943"))
+          (name "SKiDL Line") "bravo_m7.py:947"))
       (libsource
         (lib "Device")
         (part "FerriteBead_Small"))
@@ -1419,7 +1419,7 @@
         (field
           (name "SKiDL Tag") "fid1")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1409"))
+          (name "SKiDL Line") "bravo_m7.py:1415"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -1447,7 +1447,7 @@
         (field
           (name "SKiDL Tag") "fid2")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1409"))
+          (name "SKiDL Line") "bravo_m7.py:1415"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -1475,7 +1475,7 @@
         (field
           (name "SKiDL Tag") "fid3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1409"))
+          (name "SKiDL Line") "bravo_m7.py:1415"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -1503,7 +1503,7 @@
         (field
           (name "SKiDL Tag") "fid4")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1409"))
+          (name "SKiDL Line") "bravo_m7.py:1415"))
       (libsource
         (lib "Mechanical")
         (part "Fiducial"))
@@ -1535,7 +1535,7 @@
         (field
           (name "SKiDL Tag") "h701_lh")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1276"))
+          (name "SKiDL Line") "bravo_m7.py:1280"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x20_Odd_Even"))
@@ -1565,7 +1565,7 @@
         (field
           (name "SKiDL Tag") "h702_rh")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1291"))
+          (name "SKiDL Line") "bravo_m7.py:1295"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x20_Odd_Even"))
@@ -1595,7 +1595,7 @@
         (field
           (name "SKiDL Tag") "j1_swd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1429"))
+          (name "SKiDL Line") "bravo_m7.py:1437"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_01x04"))
@@ -1657,7 +1657,7 @@
         (field
           (name "SKiDL Tag") "j3_stack_pwr")
         (field
-          (name "SKiDL Line") "bravo_m7.py:717"))
+          (name "SKiDL Line") "bravo_m7.py:721"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_01x02"))
@@ -1687,7 +1687,7 @@
         (field
           (name "SKiDL Tag") "j4_barrel")
         (field
-          (name "SKiDL Line") "bravo_m7.py:740"))
+          (name "SKiDL Line") "bravo_m7.py:744"))
       (libsource
         (lib "Connector")
         (part "Barrel_Jack_Switch"))
@@ -1713,7 +1713,7 @@
         (field
           (name "SKiDL Tag") "mh1")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1397"))
+          (name "SKiDL Line") "bravo_m7.py:1401"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -1741,7 +1741,7 @@
         (field
           (name "SKiDL Tag") "mh2")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1397"))
+          (name "SKiDL Line") "bravo_m7.py:1401"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -1769,7 +1769,7 @@
         (field
           (name "SKiDL Tag") "mh3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1397"))
+          (name "SKiDL Line") "bravo_m7.py:1401"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -1797,7 +1797,7 @@
         (field
           (name "SKiDL Tag") "mh4")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1397"))
+          (name "SKiDL Line") "bravo_m7.py:1401"))
       (libsource
         (lib "Mechanical")
         (part "MountingHole"))
@@ -1865,7 +1865,7 @@
         (field
           (name "SKiDL Tag") "r12_led5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:821"))
+          (name "SKiDL Line") "bravo_m7.py:825"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -1895,7 +1895,7 @@
         (field
           (name "SKiDL Tag") "r13_nrst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1039"))
+          (name "SKiDL Line") "bravo_m7.py:1043"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -1925,7 +1925,7 @@
         (field
           (name "SKiDL Tag") "r14_led3v3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:866"))
+          (name "SKiDL Line") "bravo_m7.py:870"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -1955,7 +1955,7 @@
         (field
           (name "SKiDL Tag") "r15_boot0_pd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1065"))
+          (name "SKiDL Line") "bravo_m7.py:1069"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2045,7 +2045,7 @@
         (field
           (name "SKiDL Tag") "r18_clamp_top")
         (field
-          (name "SKiDL Line") "bravo_m7.py:921"))
+          (name "SKiDL Line") "bravo_m7.py:925"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2075,7 +2075,7 @@
         (field
           (name "SKiDL Tag") "r19_clamp_bot")
         (field
-          (name "SKiDL Line") "bravo_m7.py:931"))
+          (name "SKiDL Line") "bravo_m7.py:935"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2135,7 +2135,7 @@
         (field
           (name "SKiDL Tag") "r20_clamp_damp")
         (field
-          (name "SKiDL Line") "bravo_m7.py:910"))
+          (name "SKiDL Line") "bravo_m7.py:914"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2165,7 +2165,7 @@
         (field
           (name "SKiDL Tag") "r21_mux1_top")
         (field
-          (name "SKiDL Line") "bravo_m7.py:663"))
+          (name "SKiDL Line") "bravo_m7.py:667"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2195,7 +2195,7 @@
         (field
           (name "SKiDL Tag") "r22_mux1_bot")
         (field
-          (name "SKiDL Line") "bravo_m7.py:664"))
+          (name "SKiDL Line") "bravo_m7.py:668"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2225,7 +2225,7 @@
         (field
           (name "SKiDL Tag") "r23_mux1_hyst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:665"))
+          (name "SKiDL Line") "bravo_m7.py:669"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2255,7 +2255,7 @@
         (field
           (name "SKiDL Tag") "r24_mux2_top")
         (field
-          (name "SKiDL Line") "bravo_m7.py:704"))
+          (name "SKiDL Line") "bravo_m7.py:708"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2285,7 +2285,7 @@
         (field
           (name "SKiDL Tag") "r25_mux2_bot")
         (field
-          (name "SKiDL Line") "bravo_m7.py:705"))
+          (name "SKiDL Line") "bravo_m7.py:709"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2315,7 +2315,7 @@
         (field
           (name "SKiDL Tag") "r26_mux2_hyst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:706"))
+          (name "SKiDL Line") "bravo_m7.py:710"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2469,7 +2469,7 @@
         (field
           (name "SKiDL Tag") "r30_cs_ab_pu")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1186"))
+          (name "SKiDL Line") "bravo_m7.py:1190"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2499,7 +2499,7 @@
         (field
           (name "SKiDL Tag") "r31_cs_add_pu")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1187"))
+          (name "SKiDL Line") "bravo_m7.py:1191"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2529,7 +2529,7 @@
         (field
           (name "SKiDL Tag") "r32_mcp_rst_pu")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1188"))
+          (name "SKiDL Line") "bravo_m7.py:1192"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2561,7 +2561,7 @@
         (field
           (name "SKiDL Tag") "r33_clk_guard")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1515"))
+          (name "SKiDL Line") "bravo_m7.py:1523"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2593,7 +2593,7 @@
         (field
           (name "SKiDL Tag") "r34_sysrst_guard")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1497"))
+          (name "SKiDL Line") "bravo_m7.py:1505"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2623,7 +2623,7 @@
         (field
           (name "SKiDL Tag") "r4_boot0")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1055"))
+          (name "SKiDL Line") "bravo_m7.py:1059"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2653,7 +2653,7 @@
         (field
           (name "SKiDL Tag") "r701_mclk_pd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1461"))
+          (name "SKiDL Line") "bravo_m7.py:1469"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2683,7 +2683,7 @@
         (field
           (name "SKiDL Tag") "r702_sys_rst_pu")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1486"))
+          (name "SKiDL Line") "bravo_m7.py:1494"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2713,7 +2713,7 @@
         (field
           (name "SKiDL Tag") "r9_d2_led")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1546"))
+          (name "SKiDL Line") "bravo_m7.py:1554"))
       (libsource
         (lib "Device")
         (part "R_Small"))
@@ -2745,7 +2745,7 @@
         (field
           (name "SKiDL Tag") "sw2_rst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1533"))
+          (name "SKiDL Line") "bravo_m7.py:1541"))
       (libsource
         (lib "Switch")
         (part "SW_Push"))
@@ -2779,7 +2779,7 @@
         (field
           (name "SKiDL Tag") "sw3_boot")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1537"))
+          (name "SKiDL Line") "bravo_m7.py:1545"))
       (libsource
         (lib "Switch")
         (part "SW_Push"))
@@ -2811,7 +2811,7 @@
         (field
           (name "SKiDL Tag") "sw701_mclk")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1457"))
+          (name "SKiDL Line") "bravo_m7.py:1465"))
       (libsource
         (lib "Switch")
         (part "SW_Push"))
@@ -2843,7 +2843,7 @@
         (field
           (name "SKiDL Tag") "sw703_sys_rst")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1482"))
+          (name "SKiDL Line") "bravo_m7.py:1490"))
       (libsource
         (lib "Switch")
         (part "SW_Push"))
@@ -2877,7 +2877,7 @@
         (field
           (name "SKiDL Tag") "tp1_vbus")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -2915,7 +2915,7 @@
         (field
           (name "SKiDL Tag") "tp2_ldo_5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -2953,7 +2953,7 @@
         (field
           (name "SKiDL Tag") "tp3_gnd")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -2991,7 +2991,7 @@
         (field
           (name "SKiDL Tag") "tp4_vcca")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3029,7 +3029,7 @@
         (field
           (name "SKiDL Tag") "tp5_5v_stack")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3067,7 +3067,7 @@
         (field
           (name "SKiDL Tag") "tp6_5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1592"))
+          (name "SKiDL Line") "bravo_m7.py:1600"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3135,7 +3135,7 @@
         (field
           (name "SKiDL Tag") "u10_exp_ab")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1193"))
+          (name "SKiDL Line") "bravo_m7.py:1197"))
       (libsource
         (lib "Interface_Expansion")
         (part "MCP23S17x-x-SS"))
@@ -3167,7 +3167,7 @@
         (field
           (name "SKiDL Tag") "u11_exp_add")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1227"))
+          (name "SKiDL Line") "bravo_m7.py:1231"))
       (libsource
         (lib "Interface_Expansion")
         (part "MCP23S17x-x-SS"))
@@ -3197,7 +3197,7 @@
         (field
           (name "SKiDL Tag") "u2_ldo3v3")
         (field
-          (name "SKiDL Line") "bravo_m7.py:843"))
+          (name "SKiDL Line") "bravo_m7.py:847"))
       (libsource
         (lib "Regulator_Linear")
         (part "MIC5504-3.3YM5"))
@@ -3229,7 +3229,7 @@
         (field
           (name "SKiDL Tag") "u3_ldo5v")
         (field
-          (name "SKiDL Line") "bravo_m7.py:779"))
+          (name "SKiDL Line") "bravo_m7.py:783"))
       (libsource
         (lib "Regulator_Linear")
         (part "AMS1117-5.0"))
@@ -3323,7 +3323,7 @@
         (field
           (name "SKiDL Tag") "u6_clamp431")
         (field
-          (name "SKiDL Line") "bravo_m7.py:890"))
+          (name "SKiDL Line") "bravo_m7.py:894"))
       (libsource
         (lib "Reference_Voltage")
         (part "TL432DBZ"))
@@ -3355,7 +3355,7 @@
         (field
           (name "SKiDL Tag") "u7_pwr_mux1")
         (field
-          (name "SKiDL Line") "bravo_m7.py:640"))
+          (name "SKiDL Line") "bravo_m7.py:644"))
       (libsource
         (lib "Power_Management")
         (part "TPS2116DRL"))
@@ -3419,7 +3419,7 @@
         (field
           (name "SKiDL Tag") "u9_pwr_mux2")
         (field
-          (name "SKiDL Line") "bravo_m7.py:681"))
+          (name "SKiDL Line") "bravo_m7.py:685"))
       (libsource
         (lib "Power_Management")
         (part "TPS2116DRL"))
@@ -3451,7 +3451,7 @@
         (field
           (name "SKiDL Tag") "y1_hse")
         (field
-          (name "SKiDL Line") "bravo_m7.py:1005"))
+          (name "SKiDL Line") "bravo_m7.py:1009"))
       (libsource
         (lib "Device")
         (part "Crystal_GND24_Small"))

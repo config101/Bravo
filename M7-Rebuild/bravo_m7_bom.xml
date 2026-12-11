@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/Bravo/M7-Rebuild/bravo_m7.py</source>
-    <date>12/10/2026 03:32 PM</date>
+    <date>12/11/2026 11:49 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -1054,22 +1054,22 @@
   </components>
   <nets>
     <net code="0" name="VBUS">
-      <node ref="C19" pin="1"/>
-      <node ref="J2" pin="A9"/>
-      <node ref="J2" pin="A4"/>
       <node ref="F1" pin="1"/>
       <node ref="J2" pin="B4"/>
       <node ref="U5" pin="5"/>
       <node ref="TP1" pin="1"/>
+      <node ref="J2" pin="A4"/>
       <node ref="J2" pin="B9"/>
+      <node ref="J2" pin="A9"/>
+      <node ref="C19" pin="1"/>
     </net>
     <net code="1" name="VBUS_FUSED">
+      <node ref="C20" pin="1"/>
+      <node ref="U7" pin="6"/>
+      <node ref="C30" pin="1"/>
+      <node ref="F1" pin="2"/>
       <node ref="U8" pin="5"/>
       <node ref="R29" pin="1"/>
-      <node ref="F1" pin="2"/>
-      <node ref="C20" pin="1"/>
-      <node ref="C30" pin="1"/>
-      <node ref="U7" pin="6"/>
     </net>
     <net code="2" name="VIN">
       <node ref="C13" pin="1"/>
@@ -1077,147 +1077,147 @@
       <node ref="D1" pin="1"/>
     </net>
     <net code="3" name="LDO_5V">
-      <node ref="TP2" pin="1"/>
-      <node ref="U7" pin="5"/>
       <node ref="C14" pin="1"/>
-      <node ref="U7" pin="3"/>
       <node ref="U3" pin="2"/>
       <node ref="C22" pin="1"/>
       <node ref="R21" pin="1"/>
+      <node ref="TP2" pin="1"/>
+      <node ref="U7" pin="5"/>
+      <node ref="U7" pin="3"/>
     </net>
     <net code="4" name="+5V_LOCAL">
-      <node ref="C32" pin="1"/>
-      <node ref="U7" pin="2"/>
-      <node ref="U7" pin="7"/>
-      <node ref="R24" pin="1"/>
-      <node ref="J3" pin="1"/>
       <node ref="U9" pin="5"/>
       <node ref="U9" pin="3"/>
+      <node ref="U7" pin="2"/>
+      <node ref="U7" pin="7"/>
+      <node ref="C32" pin="1"/>
+      <node ref="R24" pin="1"/>
+      <node ref="J3" pin="1"/>
     </net>
     <net code="5" name="+5V_STACK">
-      <node ref="C33" pin="1"/>
-      <node ref="H701" pin="2"/>
-      <node ref="U9" pin="6"/>
       <node ref="TP5" pin="1"/>
       <node ref="J3" pin="2"/>
+      <node ref="H701" pin="2"/>
+      <node ref="C33" pin="1"/>
+      <node ref="U9" pin="6"/>
     </net>
     <net code="6" name="+5V">
-      <node ref="J1" pin="4"/>
-      <node ref="U11" pin="15"/>
-      <node ref="C17" pin="1"/>
-      <node ref="R9" pin="1"/>
-      <node ref="U1" pin="64"/>
-      <node ref="R32" pin="1"/>
-      <node ref="R13" pin="1"/>
-      <node ref="C34" pin="1"/>
-      <node ref="FB1" pin="1"/>
-      <node ref="R12" pin="1"/>
-      <node ref="U1" pin="32"/>
-      <node ref="U11" pin="9"/>
-      <node ref="U9" pin="7"/>
-      <node ref="TP6" pin="1"/>
-      <node ref="C9" pin="1"/>
-      <node ref="U9" pin="2"/>
-      <node ref="C1" pin="1"/>
-      <node ref="R30" pin="1"/>
-      <node ref="U2" pin="1"/>
-      <node ref="C35" pin="1"/>
-      <node ref="SW701" pin="1"/>
-      <node ref="U10" pin="9"/>
-      <node ref="C2" pin="1"/>
-      <node ref="C11" pin="1"/>
-      <node ref="SW3" pin="1"/>
       <node ref="R31" pin="1"/>
       <node ref="U2" pin="3"/>
+      <node ref="TP6" pin="1"/>
+      <node ref="C17" pin="1"/>
+      <node ref="U1" pin="64"/>
+      <node ref="C35" pin="1"/>
+      <node ref="R32" pin="1"/>
+      <node ref="R13" pin="1"/>
+      <node ref="FB1" pin="1"/>
+      <node ref="SW701" pin="1"/>
+      <node ref="R12" pin="1"/>
+      <node ref="U10" pin="9"/>
+      <node ref="U1" pin="32"/>
+      <node ref="SW3" pin="1"/>
+      <node ref="U9" pin="7"/>
       <node ref="R702" pin="1"/>
+      <node ref="J1" pin="4"/>
+      <node ref="U11" pin="15"/>
+      <node ref="R9" pin="1"/>
+      <node ref="C1" pin="1"/>
+      <node ref="U9" pin="2"/>
+      <node ref="C9" pin="1"/>
+      <node ref="C34" pin="1"/>
+      <node ref="R30" pin="1"/>
+      <node ref="U2" pin="1"/>
+      <node ref="C2" pin="1"/>
+      <node ref="U11" pin="9"/>
+      <node ref="C11" pin="1"/>
     </net>
     <net code="7" name="+3V3">
+      <node ref="U2" pin="5"/>
       <node ref="R20" pin="1"/>
+      <node ref="R1" pin="2"/>
       <node ref="R14" pin="1"/>
       <node ref="C12" pin="1"/>
-      <node ref="R1" pin="2"/>
       <node ref="D5" pin="3"/>
-      <node ref="U2" pin="5"/>
     </net>
     <net code="8" name="VCCA">
-      <node ref="TP4" pin="1"/>
       <node ref="FB1" pin="2"/>
       <node ref="U1" pin="13"/>
+      <node ref="TP4" pin="1"/>
       <node ref="C3" pin="1"/>
     </net>
     <net code="9" name="GND">
+      <node ref="J2" pin="A12"/>
+      <node ref="Y2" pin="2"/>
+      <node ref="U11" pin="10"/>
+      <node ref="J2" pin="SH"/>
+      <node ref="C2" pin="2"/>
+      <node ref="C11" pin="2"/>
       <node ref="U1" pin="12"/>
-      <node ref="U3" pin="1"/>
-      <node ref="U1" pin="63"/>
       <node ref="J2" pin="B1"/>
       <node ref="C22" pin="2"/>
+      <node ref="U3" pin="1"/>
+      <node ref="U1" pin="63"/>
+      <node ref="J2" pin="A1"/>
+      <node ref="C27" pin="2"/>
       <node ref="U5" pin="2"/>
       <node ref="C5" pin="2"/>
-      <node ref="C27" pin="2"/>
-      <node ref="J2" pin="A1"/>
+      <node ref="U10" pin="15"/>
+      <node ref="C30" pin="2"/>
+      <node ref="J2" pin="B12"/>
+      <node ref="U7" pin="1"/>
       <node ref="C24" pin="2"/>
       <node ref="C32" pin="2"/>
       <node ref="U6" pin="3"/>
-      <node ref="U7" pin="1"/>
       <node ref="Y1" pin="2"/>
       <node ref="R15" pin="2"/>
-      <node ref="R701" pin="2"/>
-      <node ref="U11" pin="16"/>
+      <node ref="U10" pin="16"/>
+      <node ref="R2" pin="2"/>
+      <node ref="Y2" pin="4"/>
       <node ref="U4" pin="12"/>
       <node ref="C31" pin="2"/>
-      <node ref="Y2" pin="4"/>
-      <node ref="R2" pin="2"/>
-      <node ref="TP3" pin="1"/>
+      <node ref="SW703" pin="1"/>
       <node ref="C17" pin="2"/>
       <node ref="U1" pin="31"/>
+      <node ref="U10" pin="17"/>
       <node ref="U1" pin="65"/>
-      <node ref="U11" pin="17"/>
-      <node ref="C34" pin="2"/>
+      <node ref="R19" pin="2"/>
       <node ref="R22" pin="2"/>
+      <node ref="C35" pin="2"/>
+      <node ref="C4" pin="2"/>
       <node ref="C25" pin="2"/>
       <node ref="C33" pin="2"/>
       <node ref="Y1" pin="4"/>
-      <node ref="C36" pin="2"/>
-      <node ref="C12" pin="2"/>
       <node ref="R3" pin="2"/>
       <node ref="J4" pin="2"/>
-      <node ref="U11" pin="10"/>
+      <node ref="C12" pin="2"/>
+      <node ref="U10" pin="10"/>
       <node ref="C19" pin="2"/>
       <node ref="U9" pin="1"/>
       <node ref="C13" pin="2"/>
       <node ref="C14" pin="2"/>
+      <node ref="J4" pin="3"/>
       <node ref="C28" pin="2"/>
       <node ref="C16" pin="2"/>
-      <node ref="U10" pin="15"/>
-      <node ref="J4" pin="3"/>
-      <node ref="J1" pin="1"/>
       <node ref="H701" pin="1"/>
+      <node ref="SW2" pin="1"/>
+      <node ref="J1" pin="1"/>
+      <node ref="R701" pin="2"/>
+      <node ref="U11" pin="16"/>
+      <node ref="TP3" pin="1"/>
       <node ref="R25" pin="2"/>
       <node ref="C3" pin="2"/>
-      <node ref="U10" pin="10"/>
-      <node ref="U10" pin="16"/>
-      <node ref="SW2" pin="1"/>
-      <node ref="C2" pin="2"/>
-      <node ref="J2" pin="SH"/>
       <node ref="C9" pin="2"/>
       <node ref="C1" pin="2"/>
-      <node ref="SW703" pin="1"/>
-      <node ref="C29" pin="2"/>
+      <node ref="C20" pin="2"/>
+      <node ref="U11" pin="17"/>
       <node ref="D4" pin="1"/>
       <node ref="U8" pin="3"/>
-      <node ref="C20" pin="2"/>
       <node ref="D3" pin="1"/>
-      <node ref="U10" pin="17"/>
+      <node ref="C34" pin="2"/>
+      <node ref="C29" pin="2"/>
       <node ref="C26" pin="2"/>
-      <node ref="C30" pin="2"/>
-      <node ref="J2" pin="B12"/>
       <node ref="U2" pin="2"/>
-      <node ref="R19" pin="2"/>
-      <node ref="C4" pin="2"/>
-      <node ref="C35" pin="2"/>
-      <node ref="J2" pin="A12"/>
-      <node ref="C11" pin="2"/>
-      <node ref="Y2" pin="2"/>
+      <node ref="C36" pin="2"/>
     </net>
     <net code="10" name="MCU_RST">
       <node ref="U1" pin="7"/>
@@ -1227,8 +1227,8 @@
     </net>
     <net code="11" name="BOOT0">
       <node ref="R15" pin="1"/>
-      <node ref="SW3" pin="2"/>
       <node ref="R4" pin="2"/>
+      <node ref="SW3" pin="2"/>
     </net>
     <net code="12" name="CH_DP">
       <node ref="U4" pin="6"/>
@@ -1247,24 +1247,24 @@
       <node ref="U1" pin="28"/>
     </net>
     <net code="16" name="SPI2_SCK">
-      <node ref="U10" pin="12"/>
       <node ref="U11" pin="12"/>
       <node ref="U1" pin="34"/>
+      <node ref="U10" pin="12"/>
     </net>
     <net code="17" name="SPI2_MISO">
+      <node ref="U1" pin="35"/>
       <node ref="U10" pin="14"/>
       <node ref="U11" pin="14"/>
-      <node ref="U1" pin="35"/>
     </net>
     <net code="18" name="SPI2_MOSI">
+      <node ref="U1" pin="36"/>
       <node ref="U10" pin="13"/>
       <node ref="U11" pin="13"/>
-      <node ref="U1" pin="36"/>
     </net>
     <net code="19" name="SPI_CS_AB">
       <node ref="R30" pin="2"/>
-      <node ref="U10" pin="11"/>
       <node ref="U1" pin="33"/>
+      <node ref="U10" pin="11"/>
     </net>
     <net code="20" name="SPI_CS_ADD">
       <node ref="R31" pin="2"/>
@@ -1272,71 +1272,71 @@
       <node ref="U11" pin="11"/>
     </net>
     <net code="21" name="MCP_NRST">
-      <node ref="U1" pin="30"/>
       <node ref="U10" pin="18"/>
+      <node ref="U1" pin="30"/>
       <node ref="U11" pin="18"/>
       <node ref="R32" pin="2"/>
     </net>
     <net code="22" name="SWDIO">
-      <node ref="J1" pin="3"/>
       <node ref="U1" pin="46"/>
+      <node ref="J1" pin="3"/>
     </net>
     <net code="23" name="SWCLK">
       <node ref="U1" pin="49"/>
       <node ref="J1" pin="2"/>
     </net>
     <net code="24" name="CLK">
+      <node ref="R33" pin="2"/>
       <node ref="U1" pin="50"/>
       <node ref="H702" pin="33"/>
-      <node ref="R33" pin="2"/>
     </net>
     <net code="25" name="CLK_OUT">
       <node ref="R33" pin="1"/>
       <node ref="U1" pin="48"/>
     </net>
     <net code="26" name="RX">
-      <node ref="U1" pin="51"/>
       <node ref="H702" pin="35"/>
+      <node ref="U1" pin="51"/>
     </net>
     <net code="27" name="TX">
       <node ref="H702" pin="37"/>
       <node ref="U1" pin="52"/>
     </net>
     <net code="28" name="#RST">
-      <node ref="R34" pin="2"/>
-      <node ref="H702" pin="39"/>
-      <node ref="R702" pin="2"/>
       <node ref="SW703" pin="2"/>
+      <node ref="H702" pin="39"/>
+      <node ref="R34" pin="2"/>
+      <node ref="R702" pin="2"/>
     </net>
     <net code="29" name="MCU_SYSRST">
-      <node ref="R34" pin="1"/>
       <node ref="U1" pin="53"/>
+      <node ref="R34" pin="1"/>
     </net>
     <net code="30" name="MANUAL_CLK">
-      <node ref="U1" pin="54"/>
-      <node ref="C36" pin="1"/>
       <node ref="R701" pin="1"/>
       <node ref="SW701" pin="2"/>
+      <node ref="U1" pin="54"/>
+      <node ref="C36" pin="1"/>
     </net>
     <net code="31" name="LED_STATUS">
       <node ref="D2" pin="1"/>
       <node ref="U1" pin="1"/>
     </net>
     <net code="32" name="BUS0">
-      <node ref="H702" pin="1"/>
       <node ref="U1" pin="47"/>
+      <node ref="H702" pin="1"/>
     </net>
     <net code="33" name="BUS1">
-      <node ref="U1" pin="43"/>
       <node ref="H702" pin="3"/>
+      <node ref="U1" pin="43"/>
     </net>
     <net code="34" name="BUS2">
-      <node ref="U1" pin="42"/>
       <node ref="H702" pin="5"/>
+      <node ref="U1" pin="42"/>
     </net>
     <net code="35" name="BUS3">
-      <node ref="H702" pin="7"/>
       <node ref="U1" pin="41"/>
+      <node ref="H702" pin="7"/>
     </net>
     <net code="36" name="BUS4">
       <node ref="H702" pin="9"/>
@@ -1355,8 +1355,8 @@
       <node ref="H702" pin="15"/>
     </net>
     <net code="40" name="ADD0">
-      <node ref="U11" pin="21"/>
       <node ref="H701" pin="10"/>
+      <node ref="U11" pin="21"/>
     </net>
     <net code="41" name="ADD1">
       <node ref="U11" pin="22"/>
@@ -1367,16 +1367,16 @@
       <node ref="U11" pin="23"/>
     </net>
     <net code="43" name="ADD3">
-      <node ref="U11" pin="24"/>
       <node ref="H701" pin="16"/>
+      <node ref="U11" pin="24"/>
     </net>
     <net code="44" name="ADD4">
-      <node ref="U11" pin="25"/>
       <node ref="H701" pin="18"/>
+      <node ref="U11" pin="25"/>
     </net>
     <net code="45" name="ADD5">
-      <node ref="H701" pin="20"/>
       <node ref="U11" pin="26"/>
+      <node ref="H701" pin="20"/>
     </net>
     <net code="46" name="ADD6">
       <node ref="U11" pin="27"/>
@@ -1395,24 +1395,24 @@
       <node ref="H701" pin="28"/>
     </net>
     <net code="50" name="ADD10">
-      <node ref="H701" pin="30"/>
       <node ref="U11" pin="3"/>
+      <node ref="H701" pin="30"/>
     </net>
     <net code="51" name="ADD11">
-      <node ref="H701" pin="32"/>
       <node ref="U11" pin="4"/>
+      <node ref="H701" pin="32"/>
     </net>
     <net code="52" name="ADD12">
       <node ref="H701" pin="34"/>
       <node ref="U11" pin="5"/>
     </net>
     <net code="53" name="ADD13">
-      <node ref="U11" pin="6"/>
       <node ref="H701" pin="36"/>
+      <node ref="U11" pin="6"/>
     </net>
     <net code="54" name="ADD14">
-      <node ref="U11" pin="7"/>
       <node ref="H701" pin="38"/>
+      <node ref="U11" pin="7"/>
     </net>
     <net code="55" name="ADD15">
       <node ref="U11" pin="8"/>
@@ -1423,44 +1423,44 @@
       <node ref="U10" pin="21"/>
     </net>
     <net code="57" name="A1">
-      <node ref="U10" pin="22"/>
       <node ref="H702" pin="4"/>
+      <node ref="U10" pin="22"/>
     </net>
     <net code="58" name="A2">
       <node ref="H702" pin="6"/>
       <node ref="U10" pin="23"/>
     </net>
     <net code="59" name="A3">
-      <node ref="H702" pin="8"/>
       <node ref="U10" pin="24"/>
+      <node ref="H702" pin="8"/>
     </net>
     <net code="60" name="A4">
-      <node ref="H702" pin="10"/>
       <node ref="U10" pin="25"/>
+      <node ref="H702" pin="10"/>
     </net>
     <net code="61" name="A5">
       <node ref="U10" pin="26"/>
       <node ref="H702" pin="12"/>
     </net>
     <net code="62" name="A6">
-      <node ref="U10" pin="27"/>
       <node ref="H702" pin="14"/>
+      <node ref="U10" pin="27"/>
     </net>
     <net code="63" name="A7">
       <node ref="U10" pin="28"/>
       <node ref="H702" pin="16"/>
     </net>
     <net code="64" name="B0">
-      <node ref="H702" pin="26"/>
       <node ref="U10" pin="1"/>
+      <node ref="H702" pin="26"/>
     </net>
     <net code="65" name="B1">
       <node ref="U10" pin="2"/>
       <node ref="H702" pin="28"/>
     </net>
     <net code="66" name="B2">
-      <node ref="U10" pin="3"/>
       <node ref="H702" pin="30"/>
+      <node ref="U10" pin="3"/>
     </net>
     <net code="67" name="B3">
       <node ref="U10" pin="4"/>
@@ -1471,32 +1471,32 @@
       <node ref="U10" pin="5"/>
     </net>
     <net code="69" name="B5">
-      <node ref="U10" pin="6"/>
       <node ref="H702" pin="36"/>
+      <node ref="U10" pin="6"/>
     </net>
     <net code="70" name="B6">
       <node ref="H702" pin="38"/>
       <node ref="U10" pin="7"/>
     </net>
     <net code="71" name="B7">
-      <node ref="H702" pin="40"/>
       <node ref="U10" pin="8"/>
+      <node ref="H702" pin="40"/>
     </net>
     <net code="72" name="TO">
-      <node ref="H701" pin="3"/>
       <node ref="U1" pin="2"/>
+      <node ref="H701" pin="3"/>
     </net>
     <net code="73" name="TI">
-      <node ref="H701" pin="5"/>
       <node ref="U1" pin="3"/>
+      <node ref="H701" pin="5"/>
     </net>
     <net code="74" name="#HI">
       <node ref="U1" pin="4"/>
       <node ref="H701" pin="7"/>
     </net>
     <net code="75" name="CI">
-      <node ref="U1" pin="11"/>
       <node ref="H701" pin="9"/>
+      <node ref="U1" pin="11"/>
     </net>
     <net code="76" name="CO">
       <node ref="U1" pin="14"/>
@@ -1507,24 +1507,24 @@
       <node ref="H701" pin="13"/>
     </net>
     <net code="78" name="TR">
-      <node ref="U1" pin="16"/>
       <node ref="H701" pin="15"/>
+      <node ref="U1" pin="16"/>
     </net>
     <net code="79" name="#IC">
       <node ref="H701" pin="17"/>
       <node ref="U1" pin="17"/>
     </net>
     <net code="80" name="EC">
-      <node ref="H701" pin="19"/>
       <node ref="U1" pin="18"/>
+      <node ref="H701" pin="19"/>
     </net>
     <net code="81" name="ES">
       <node ref="U1" pin="19"/>
       <node ref="H701" pin="21"/>
     </net>
     <net code="82" name="#EO">
-      <node ref="H701" pin="23"/>
       <node ref="U1" pin="20"/>
+      <node ref="H701" pin="23"/>
     </net>
     <net code="83" name="HI">
       <node ref="H701" pin="25"/>
@@ -1547,16 +1547,16 @@
       <node ref="U1" pin="25"/>
     </net>
     <net code="88" name="#AO">
-      <node ref="U1" pin="27"/>
       <node ref="H701" pin="35"/>
+      <node ref="U1" pin="27"/>
     </net>
     <net code="89" name="#BI">
       <node ref="U1" pin="55"/>
       <node ref="H701" pin="37"/>
     </net>
     <net code="90" name="#BO">
-      <node ref="H701" pin="39"/>
       <node ref="U1" pin="56"/>
+      <node ref="H701" pin="39"/>
     </net>
     <net code="91" name="FLZ">
       <node ref="H701" pin="4"/>
@@ -1567,41 +1567,41 @@
       <node ref="U1" pin="9"/>
     </net>
     <net code="93" name="FLC">
-      <node ref="U1" pin="10"/>
       <node ref="H701" pin="8"/>
+      <node ref="U1" pin="10"/>
     </net>
     <net code="94" name="PA11">
-      <node ref="U1" pin="44"/>
       <node ref="R16" pin="2"/>
+      <node ref="U1" pin="44"/>
     </net>
     <net code="95" name="PA12">
-      <node ref="R17" pin="2"/>
       <node ref="U1" pin="45"/>
+      <node ref="R17" pin="2"/>
     </net>
     <net code="96" name="USB_DP">
-      <node ref="U5" pin="6"/>
       <node ref="J2" pin="B6"/>
       <node ref="J2" pin="A6"/>
       <node ref="U5" pin="1"/>
       <node ref="U4" pin="10"/>
+      <node ref="U5" pin="6"/>
     </net>
     <net code="97" name="USB_DM">
-      <node ref="J2" pin="B7"/>
-      <node ref="U5" pin="4"/>
-      <node ref="J2" pin="A7"/>
-      <node ref="U4" pin="9"/>
       <node ref="U5" pin="3"/>
+      <node ref="J2" pin="B7"/>
+      <node ref="J2" pin="A7"/>
+      <node ref="U5" pin="4"/>
+      <node ref="U4" pin="9"/>
     </net>
     <net code="98" name="MCU_DP_HUB">
-      <node ref="D5" pin="2"/>
-      <node ref="R17" pin="1"/>
-      <node ref="R1" pin="1"/>
       <node ref="U4" pin="8"/>
+      <node ref="D5" pin="2"/>
+      <node ref="R1" pin="1"/>
+      <node ref="R17" pin="1"/>
     </net>
     <net code="99" name="MCU_DM_HUB">
-      <node ref="D5" pin="1"/>
       <node ref="R16" pin="1"/>
       <node ref="U4" pin="7"/>
+      <node ref="D5" pin="1"/>
     </net>
     <net code="100" name="HUB_VCC5">
       <node ref="C25" pin="1"/>
@@ -1620,16 +1620,16 @@
       <node ref="U4" pin="14"/>
     </net>
     <net code="103" name="USB_CC1">
-      <node ref="J2" pin="A5"/>
       <node ref="R2" pin="1"/>
+      <node ref="J2" pin="A5"/>
     </net>
     <net code="104" name="USB_CC2">
-      <node ref="R3" pin="1"/>
       <node ref="J2" pin="B5"/>
+      <node ref="R3" pin="1"/>
     </net>
     <net code="105" name="HUB_XIN">
-      <node ref="U4" pin="16"/>
       <node ref="Y2" pin="1"/>
+      <node ref="U4" pin="16"/>
     </net>
     <net code="106" name="HUB_XOUT">
       <node ref="Y2" pin="3"/>
@@ -1648,14 +1648,14 @@
       <node ref="R28" pin="2"/>
     </net>
     <net code="110" name="MUX1_PR1">
+      <node ref="R21" pin="2"/>
       <node ref="R23" pin="2"/>
       <node ref="U7" pin="4"/>
       <node ref="R22" pin="1"/>
-      <node ref="R21" pin="2"/>
     </net>
     <net code="111" name="MUX1_ST">
-      <node ref="R23" pin="1"/>
       <node ref="U7" pin="8"/>
+      <node ref="R23" pin="1"/>
     </net>
     <net code="112" name="MUX2_PR1">
       <node ref="R24" pin="2"/>
@@ -1668,8 +1668,8 @@
       <node ref="R26" pin="1"/>
     </net>
     <net code="114" name="VIN_RAW">
-      <node ref="J4" pin="1"/>
       <node ref="D1" pin="2"/>
+      <node ref="J4" pin="1"/>
     </net>
     <net code="115" name="N$9">
       <node ref="R12" pin="2"/>
@@ -1700,12 +1700,12 @@
       <node ref="Y1" pin="3"/>
     </net>
     <net code="121" name="PF8_BOOT0">
-      <node ref="R4" pin="1"/>
       <node ref="U1" pin="60"/>
+      <node ref="R4" pin="1"/>
     </net>
     <net code="122" name="N$15">
-      <node ref="R9" pin="2"/>
       <node ref="D2" pin="2"/>
+      <node ref="R9" pin="2"/>
     </net>
   </nets>
 </export>

@@ -9271,7 +9271,7 @@
     (property "SKiDL Tag" "j4_barrel"
       (at 26.67 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:740"
+    (property "SKiDL Line" "bravo_m7.py:744"
       (at 26.67 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9344,7 +9344,7 @@
     (property "SKiDL Tag" "d1_vin_prot"
       (at 46.99 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:757"
+    (property "SKiDL Line" "bravo_m7.py:761"
       (at 46.99 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9415,7 +9415,7 @@
     (property "SKiDL Tag" "c13_vin"
       (at 66.04 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:768"
+    (property "SKiDL Line" "bravo_m7.py:772"
       (at 66.04 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9489,7 +9489,7 @@
     (property "SKiDL Tag" "u3_ldo5v"
       (at 86.36 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:779"
+    (property "SKiDL Line" "bravo_m7.py:783"
       (at 86.36 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9565,7 +9565,7 @@
     (property "SKiDL Tag" "c14_u3_out"
       (at 104.14 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:799"
+    (property "SKiDL Line" "bravo_m7.py:803"
       (at 104.14 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9663,7 +9663,7 @@
     (property "SKiDL Tag" "fb1_vcca"
       (at 134.62 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:943"
+    (property "SKiDL Line" "bravo_m7.py:947"
       (at 134.62 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9734,7 +9734,7 @@
     (property "SKiDL Tag" "c3_vcca"
       (at 143.51 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:996"
+    (property "SKiDL Line" "bravo_m7.py:1000"
       (at 143.51 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9808,7 +9808,7 @@
     (property "SKiDL Tag" "u7_pwr_mux1"
       (at 50.8 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:640"
+    (property "SKiDL Line" "bravo_m7.py:644"
       (at 50.8 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "7"
@@ -9867,7 +9867,7 @@
     (property "SKiDL Tag" "c22_ldo_5v"
       (at 27.94 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:673"
+    (property "SKiDL Line" "bravo_m7.py:677"
       (at 27.94 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9938,7 +9938,7 @@
     (property "SKiDL Tag" "r21_mux1_top"
       (at 35.56 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:663"
+    (property "SKiDL Line" "bravo_m7.py:667"
       (at 35.56 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9982,7 +9982,7 @@
     (property "SKiDL Tag" "r22_mux1_bot"
       (at 38.1 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:664"
+    (property "SKiDL Line" "bravo_m7.py:668"
       (at 38.1 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10053,7 +10053,7 @@
     (property "SKiDL Tag" "r23_mux1_hyst"
       (at 60.96 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:665"
+    (property "SKiDL Line" "bravo_m7.py:669"
       (at 60.96 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10127,7 +10127,7 @@
     (property "SKiDL Tag" "c20_vbus_fused"
       (at 31.75 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:669"
+    (property "SKiDL Line" "bravo_m7.py:673"
       (at 31.75 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10228,7 +10228,7 @@
     (property "SKiDL Tag" "u9_pwr_mux2"
       (at 109.22 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:681"
+    (property "SKiDL Line" "bravo_m7.py:685"
       (at 109.22 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "7"
@@ -10284,7 +10284,7 @@
     (property "SKiDL Tag" "c32_5v_local"
       (at 86.36 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:710"
+    (property "SKiDL Line" "bravo_m7.py:714"
       (at 86.36 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10355,7 +10355,7 @@
     (property "SKiDL Tag" "r24_mux2_top"
       (at 93.98 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:704"
+    (property "SKiDL Line" "bravo_m7.py:708"
       (at 93.98 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10399,7 +10399,7 @@
     (property "SKiDL Tag" "r25_mux2_bot"
       (at 96.52 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:705"
+    (property "SKiDL Line" "bravo_m7.py:709"
       (at 96.52 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10470,7 +10470,7 @@
     (property "SKiDL Tag" "r26_mux2_hyst"
       (at 119.38 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:706"
+    (property "SKiDL Line" "bravo_m7.py:710"
       (at 119.38 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10541,7 +10541,7 @@
     (property "SKiDL Tag" "c33_5v_stack"
       (at 90.17 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:713"
+    (property "SKiDL Line" "bravo_m7.py:717"
       (at 90.17 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10666,7 +10666,7 @@
     (property "SKiDL Tag" "j3_stack_pwr"
       (at 146.05 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:717"
+    (property "SKiDL Line" "bravo_m7.py:721"
       (at 146.05 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10737,7 +10737,7 @@
     (property "SKiDL Tag" "c9_5v"
       (at 27.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:817"
+    (property "SKiDL Line" "bravo_m7.py:821"
       (at 27.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10781,7 +10781,7 @@
     (property "SKiDL Tag" "c11_5v"
       (at 34.29 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:818"
+    (property "SKiDL Line" "bravo_m7.py:822"
       (at 34.29 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10852,7 +10852,7 @@
     (property "SKiDL Tag" "r12_led5v"
       (at 45.72 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:821"
+    (property "SKiDL Line" "bravo_m7.py:825"
       (at 45.72 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10899,7 +10899,7 @@
     (property "SKiDL Tag" "d3_led5v"
       (at 45.72 260.35 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:831"
+    (property "SKiDL Line" "bravo_m7.py:835"
       (at 45.72 260.35 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10970,7 +10970,7 @@
     (property "SKiDL Tag" "u2_ldo3v3"
       (at 72.39 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:843"
+    (property "SKiDL Line" "bravo_m7.py:847"
       (at 72.39 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11101,7 +11101,7 @@
     (property "SKiDL Tag" "c12_3v3"
       (at 95.25 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:863"
+    (property "SKiDL Line" "bravo_m7.py:867"
       (at 95.25 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11172,7 +11172,7 @@
     (property "SKiDL Tag" "r14_led3v3"
       (at 107.95 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:866"
+    (property "SKiDL Line" "bravo_m7.py:870"
       (at 107.95 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11219,7 +11219,7 @@
     (property "SKiDL Tag" "d4_led3v3"
       (at 107.95 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:876"
+    (property "SKiDL Line" "bravo_m7.py:880"
       (at 107.95 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11290,7 +11290,7 @@
     (property "SKiDL Tag" "r18_clamp_top"
       (at 125.73 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:921"
+    (property "SKiDL Line" "bravo_m7.py:925"
       (at 125.73 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11334,7 +11334,7 @@
     (property "SKiDL Tag" "r19_clamp_bot"
       (at 125.73 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:931"
+    (property "SKiDL Line" "bravo_m7.py:935"
       (at 125.73 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11378,7 +11378,7 @@
     (property "SKiDL Tag" "r20_clamp_damp"
       (at 140.97 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:910"
+    (property "SKiDL Line" "bravo_m7.py:914"
       (at 140.97 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11425,7 +11425,7 @@
     (property "SKiDL Tag" "u6_clamp431"
       (at 140.97 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:890"
+    (property "SKiDL Line" "bravo_m7.py:894"
       (at 140.97 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11725,7 +11725,7 @@
     (property "SKiDL Tag" "c1_vcc"
       (at 186.69 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:983"
+    (property "SKiDL Line" "bravo_m7.py:987"
       (at 186.69 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11769,7 +11769,7 @@
     (property "SKiDL Tag" "c2_vcc"
       (at 198.12 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:984"
+    (property "SKiDL Line" "bravo_m7.py:988"
       (at 198.12 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11813,7 +11813,7 @@
     (property "SKiDL Tag" "c17_vcc_bulk"
       (at 209.55 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:985"
+    (property "SKiDL Line" "bravo_m7.py:989"
       (at 209.55 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11941,7 +11941,7 @@
     (property "SKiDL Tag" "y1_hse"
       (at 187.96 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1005"
+    (property "SKiDL Line" "bravo_m7.py:1009"
       (at 187.96 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11989,7 +11989,7 @@
     (property "SKiDL Tag" "c4_hse"
       (at 173.99 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1032"
+    (property "SKiDL Line" "bravo_m7.py:1036"
       (at 173.99 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12060,7 +12060,7 @@
     (property "SKiDL Tag" "c5_hse"
       (at 173.99 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1033"
+    (property "SKiDL Line" "bravo_m7.py:1037"
       (at 173.99 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12131,7 +12131,7 @@
     (property "SKiDL Tag" "r30_cs_ab_pu"
       (at 309.88 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1186"
+    (property "SKiDL Line" "bravo_m7.py:1190"
       (at 309.88 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12202,7 +12202,7 @@
     (property "SKiDL Tag" "r31_cs_add_pu"
       (at 327.66 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1187"
+    (property "SKiDL Line" "bravo_m7.py:1191"
       (at 327.66 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12273,7 +12273,7 @@
     (property "SKiDL Tag" "r32_mcp_rst_pu"
       (at 345.44 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1188"
+    (property "SKiDL Line" "bravo_m7.py:1192"
       (at 345.44 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12347,7 +12347,7 @@
     (property "SKiDL Tag" "u10_exp_ab"
       (at 325.12 92.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1193"
+    (property "SKiDL Line" "bravo_m7.py:1197"
       (at 325.12 92.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12470,7 +12470,7 @@
     (property "SKiDL Tag" "c34_u10_vdd"
       (at 314.96 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1224"
+    (property "SKiDL Line" "bravo_m7.py:1228"
       (at 314.96 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12598,7 +12598,7 @@
     (property "SKiDL Tag" "u11_exp_add"
       (at 378.46 92.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1227"
+    (property "SKiDL Line" "bravo_m7.py:1231"
       (at 378.46 92.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12721,7 +12721,7 @@
     (property "SKiDL Tag" "c35_u11_vdd"
       (at 368.3 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1257"
+    (property "SKiDL Line" "bravo_m7.py:1261"
       (at 368.3 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12873,7 +12873,7 @@
     (property "SKiDL Tag" "h701_lh"
       (at 321.31 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1276"
+    (property "SKiDL Line" "bravo_m7.py:1280"
       (at 321.31 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12993,7 +12993,7 @@
     (property "SKiDL Tag" "h702_rh"
       (at 375.92 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1291"
+    (property "SKiDL Line" "bravo_m7.py:1295"
       (at 375.92 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13134,7 +13134,7 @@
     (property "SKiDL Tag" "mh1"
       (at 304.8 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1397"
+    (property "SKiDL Line" "bravo_m7.py:1401"
       (at 304.8 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH1") (unit 1)))))
@@ -13168,7 +13168,7 @@
     (property "SKiDL Tag" "mh2"
       (at 317.5 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1397"
+    (property "SKiDL Line" "bravo_m7.py:1401"
       (at 317.5 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH2") (unit 1)))))
@@ -13202,7 +13202,7 @@
     (property "SKiDL Tag" "mh3"
       (at 330.2 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1397"
+    (property "SKiDL Line" "bravo_m7.py:1401"
       (at 330.2 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH3") (unit 1)))))
@@ -13236,7 +13236,7 @@
     (property "SKiDL Tag" "mh4"
       (at 342.9 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1397"
+    (property "SKiDL Line" "bravo_m7.py:1401"
       (at 342.9 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH4") (unit 1)))))
@@ -13270,7 +13270,7 @@
     (property "SKiDL Tag" "fid1"
       (at 358.14 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1409"
+    (property "SKiDL Line" "bravo_m7.py:1415"
       (at 358.14 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID1") (unit 1)))))
@@ -13304,7 +13304,7 @@
     (property "SKiDL Tag" "fid2"
       (at 370.84 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1409"
+    (property "SKiDL Line" "bravo_m7.py:1415"
       (at 370.84 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID2") (unit 1)))))
@@ -13338,7 +13338,7 @@
     (property "SKiDL Tag" "fid3"
       (at 383.54 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1409"
+    (property "SKiDL Line" "bravo_m7.py:1415"
       (at 383.54 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID3") (unit 1)))))
@@ -13372,7 +13372,7 @@
     (property "SKiDL Tag" "fid4"
       (at 396.24 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1409"
+    (property "SKiDL Line" "bravo_m7.py:1415"
       (at 396.24 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID4") (unit 1)))))
@@ -13412,7 +13412,7 @@
     (property "SKiDL Tag" "j1_swd"
       (at 170.18 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1429"
+    (property "SKiDL Line" "bravo_m7.py:1437"
       (at 170.18 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13520,7 +13520,7 @@
     (property "SKiDL Tag" "sw3_boot"
       (at 172.72 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1537"
+    (property "SKiDL Line" "bravo_m7.py:1545"
       (at 172.72 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13591,7 +13591,7 @@
     (property "SKiDL Tag" "r15_boot0_pd"
       (at 160.02 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1065"
+    (property "SKiDL Line" "bravo_m7.py:1069"
       (at 160.02 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13635,7 +13635,7 @@
     (property "SKiDL Tag" "r4_boot0"
       (at 175.26 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1055"
+    (property "SKiDL Line" "bravo_m7.py:1059"
       (at 175.26 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13706,7 +13706,7 @@
     (property "SKiDL Tag" "r13_nrst"
       (at 214.63 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1039"
+    (property "SKiDL Line" "bravo_m7.py:1043"
       (at 214.63 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13780,7 +13780,7 @@
     (property "SKiDL Tag" "sw2_rst"
       (at 209.55 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1533"
+    (property "SKiDL Line" "bravo_m7.py:1541"
       (at 209.55 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13824,7 +13824,7 @@
     (property "SKiDL Tag" "c16_nrst"
       (at 224.79 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1048"
+    (property "SKiDL Line" "bravo_m7.py:1052"
       (at 224.79 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13898,7 +13898,7 @@
     (property "SKiDL Tag" "sw701_mclk"
       (at 212.09 243.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1457"
+    (property "SKiDL Line" "bravo_m7.py:1465"
       (at 212.09 243.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13969,7 +13969,7 @@
     (property "SKiDL Tag" "r701_mclk_pd"
       (at 219.71 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1461"
+    (property "SKiDL Line" "bravo_m7.py:1469"
       (at 219.71 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14013,7 +14013,7 @@
     (property "SKiDL Tag" "c36_mclk_deb"
       (at 229.87 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1470"
+    (property "SKiDL Line" "bravo_m7.py:1478"
       (at 229.87 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14084,7 +14084,7 @@
     (property "SKiDL Tag" "r702_sys_rst_pu"
       (at 264.16 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1486"
+    (property "SKiDL Line" "bravo_m7.py:1494"
       (at 264.16 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14158,7 +14158,7 @@
     (property "SKiDL Tag" "sw703_sys_rst"
       (at 259.08 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1482"
+    (property "SKiDL Line" "bravo_m7.py:1490"
       (at 259.08 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14232,7 +14232,7 @@
     (property "SKiDL Tag" "r34_sysrst_guard"
       (at 252.73 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1497"
+    (property "SKiDL Line" "bravo_m7.py:1505"
       (at 252.73 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14279,7 +14279,7 @@
     (property "SKiDL Tag" "r33_clk_guard"
       (at 257.81 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1515"
+    (property "SKiDL Line" "bravo_m7.py:1523"
       (at 257.81 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14323,7 +14323,7 @@
     (property "SKiDL Tag" "r9_d2_led"
       (at 273.05 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1546"
+    (property "SKiDL Line" "bravo_m7.py:1554"
       (at 273.05 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14370,7 +14370,7 @@
     (property "SKiDL Tag" "d2_user_led"
       (at 273.05 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1555"
+    (property "SKiDL Line" "bravo_m7.py:1563"
       (at 273.05 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14447,7 +14447,7 @@
     (property "SKiDL Tag" "tp1_vbus"
       (at 165.1 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 165.1 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14522,7 +14522,7 @@
     (property "SKiDL Tag" "tp2_ldo_5v"
       (at 182.88 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 182.88 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14570,7 +14570,7 @@
     (property "SKiDL Tag" "tp3_gnd"
       (at 200.66 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 200.66 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14645,7 +14645,7 @@
     (property "SKiDL Tag" "tp4_vcca"
       (at 218.44 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 218.44 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14693,7 +14693,7 @@
     (property "SKiDL Tag" "tp5_5v_stack"
       (at 236.22 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 236.22 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14741,7 +14741,7 @@
     (property "SKiDL Tag" "tp6_5v"
       (at 254 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m7.py:1592"
+    (property "SKiDL Line" "bravo_m7.py:1600"
       (at 254 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
