@@ -6,6 +6,8 @@ __pycache__/
 # KiCad & SKiDL transient outputs
 *.erc
 *.log
+M6-Rebuild/production/gerbers/
+M6-Rebuild/production/*.json
 M7-Rebuild/production/gerbers/
 M7-Rebuild/production/*.json
 M7-Rebuild/software/build/
