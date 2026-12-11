@@ -1,5 +1,7 @@
 # Start with PlatformIO in VS Code
 
+> **Bravo M7 readers:** This guide is a MicroPetal Uno R1/R3 reference. For Bravo M7 (`bravo_m7`, `PY32F071R1BU6TR`), see [`M7-Rebuild/README.md`](../../README.md) and [`PINOUT.md`](PINOUT.md).
+
 These instructions target **MicroPetal Uno Rev R3** (`micropetal_uno_r3`, `PY32F071C1BU6`) by default, with notes for legacy **MicroPetal Uno R1** (`micropetal_uno`). The board does not support `PY32F072` in this release.
 
 Goal: compile and upload the blinking-LED program as a PlatformIO project.

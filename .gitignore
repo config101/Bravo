@@ -8,3 +8,4 @@ __pycache__/
 *.log
 M7-Rebuild/production/gerbers/
 M7-Rebuild/production/*.json
+M7-Rebuild/software/build/

@@ -1,58 +1,62 @@
-# Verification — Rev R3 & Rev R1
+# Verification — Bravo M7, MicroPetal Uno R3 & R1
 
-**24/24 compile, mapping, and KiCad XML netlist checks pass** (`tools/verify.py`, **0** warnings in core/libraries/sketches). Physical Rev R1 USB-HID upload and readback of `Blink` were verified on 23 November 2026; **physical Rev R3 bench bring-up (including `ClockCheck` on `Y1` `24 MHz` HSE) is pending first-article PCBA** (see [the Rev R3 bring-up test plan](../../docs/BRINGUP-TEST-PLAN.md)).
+**37/37 active compile, hardware-mapping, and KiCad XML netlist checks pass** (`tools/verify.py --skip-pio`, **0** warnings in core/libraries/sketches; 6 PlatformIO checks cleanly skipped where `pio` is not installed). Physical Bravo M7 bench bring-up is pending first-article PCBA.
 
-## Current Rev R3 + Rev R1 compile & netlist checks
+## Verification Matrix (`tools/verify.py --skip-pio`)
 
-Host: macOS / Apple Silicon (`tools/.venv` with PlatformIO 6.1.19, `puyaisp` 1.6.0, GCC Arm 12.3.1, KiCad 10 `kicad-cli`, and Arduino CLI).
+Host: macOS / Apple Silicon (`arduino-cli`, Homebrew `arm-none-eabi-g++`, KiCad 10 `kicad-cli`, Python 3).
 
 | Check | Scope | Result |
 |---|---|---|
-| `pin-vector-map` | R1 (24-pin) & R3 (25-pin + `D8` PWM) core/variants, mirrored examples, 32 F071 IRQ slots, and `../micropetal_uno_r3.kicad_sch` XML netlist (`--rev r3`) | PASS |
-| Arduino Rev R3 (`48 MHz` default) | `AnalogSerial`, `Blink`, `Button`, `ClockCheck`, `Fade`, `I2CScanner`, `SPILoopback`, `CompileSmoke` (`--warnings all`) | 8/8 PASS |
-| Arduino Rev R1 (`8 MHz` HSI) | `AnalogSerial`, `Blink`, `Button`, `ClockCheck`, `Fade`, `I2CScanner`, `SPILoopback`, `CompileSmoke` (`--warnings all`) | 8/8 PASS |
-| Arduino Rev R3 `ClockCheck` clock menu | `72mhz` (`PLL ×3`), `24mhz` (`HSE` direct), `8mhz` (`HSI`) (`--warnings all`) | 3/3 PASS |
-| PlatformIO (`examples/platformio`, `tests/platformio`) | `micropetal_uno_r3` and `micropetal_uno` (`Blink` + `CompileSmoke`) | 4/4 PASS |
-| `scripts/hw-test.sh --dry-run` | Default `micropetal_uno_r3` (`SW3`/`SW2`, `Blink`, `Button`, `ClockCheck`) and `--board micropetal_uno` | PASS |
+| `pin-vector-map` | Bravo M7 (45 native + 32 `MCP23S17`), R3 (25-pin + `D8` PWM), R1 (24-pin), `BravoM7.h`, `boards.txt` ↔ `bravo_m7.json`, dual example mirrors (7 MicroPetal + 10 Bravo), `.ino`-only `Bravo_Part13_Control_Logic`, 32 F071 IRQ slots, and `../bravo_m7.kicad_sch` XML netlist (`--rev bravo_m7`) | PASS |
+| Arduino Bravo M7 (`72 MHz` default) | 10 `Bravo_*` sketches + `Blink`, `Button`, `ClockCheck`, `CompileSmoke` (`--warnings all`) | 14/14 PASS |
+| Arduino Bravo M7 `ClockCheck` clock menu | `48mhz` (`PLL ×2`), `24mhz` (`HSE` direct), `8mhz` (`HSI`) (`--warnings all`) | 3/3 PASS |
+| Arduino MicroPetal Uno R3 (`48 MHz` default) | 7 generic examples + `CompileSmoke` (`--warnings all`) | 8/8 PASS |
+| Arduino MicroPetal Uno R1 (`8 MHz` HSI) | 7 generic examples + `CompileSmoke` (`--warnings all`) | 8/8 PASS |
+| Arduino MicroPetal Uno R3 `ClockCheck` clock menu | `72mhz`, `24mhz`, `8mhz` (`--warnings all`) | 3/3 PASS |
+| PlatformIO (`examples/platformio`, `tests/platformio`) | `bravo_m7`, `micropetal_uno_r3`, `micropetal_uno` (`--skip-pio`) | 6/6 SKIP |
 
-`CompileSmoke` exercises linkage for `UART` `Print`/`Stream`/`String` (including floating-point `String`), `ADC`, `DAC`, `PWM` (including freed `D8` on Rev R3), `Wire` repeated `START` calls, `SPI`, GPIO interrupts, `tone`, `random`, and compile-time `static_assert` checks for `NUM_DIGITAL_PINS`, `BUTTON_BUILTIN`, and `digitalPinHasPWM(8)`. It is **not** a safe first-run sketch for board bring-up.
+## Compiled Binary Footprints
 
-Binary footprints (limits: `131,072` bytes flash / `16,384` bytes static RAM; dynamic heap and stack are not included in static RAM):
+Limits: `131,072` bytes Flash / `16,384` bytes static RAM (dynamic heap and stack not included in static RAM):
 
-- **Rev R3 (`48 MHz` HSE × `PLL ×2`):** `Blink` **4,908 bytes flash** / **220 bytes RAM**; `ClockCheck` **7,500 bytes flash** / **452 bytes RAM**; `CompileSmoke` **36,876 bytes flash** / **1,460 bytes RAM**.
-- **Rev R1 (`8 MHz` HSI):** `Blink` **2,788 bytes flash** / **220 bytes RAM**; `CompileSmoke` **34,724 bytes flash** / **1,460 bytes RAM**.
+### Bravo M7 (`bravo_m7`, `72 MHz` default)
 
-## Historical Rev R1 fresh-user install & hardware check — 23–24 November 2026
+| Sketch | Flash (bytes) | Static RAM (bytes) |
+|---|---:|---:|
+| `Bravo_Base` | `7,904` | `556` |
+| `Bravo_Part3_LED_Board` | `8,936` | `572` |
+| `Bravo_Part5_Program_Counter` | `11,324` | `968` |
+| `Bravo_Part6_Registers` | `11,224` | `968` |
+| `Bravo_Part7_ALU` | `11,380` | `972` |
+| `Bravo_Part8_Memory_RAM` | `8,396` | `556` |
+| `Bravo_Part9_Memory_Flash` | `11,580` | `968` |
+| `Bravo_Part11_UART_TX` | `7,080` | `324` |
+| `Bravo_Part12_UART_RX` | `7,292` | `324` |
+| `Bravo_Part13_Control_Logic` | `6,484` | `324` |
+| `Blink` | `6,132` | `324` |
+| `Button` | `6,216` | `324` |
+| `ClockCheck` (`72` / `48` / `24` / `8 MHz`) | `8,656` / `8,652` / `8,644` / `6,544` | `556` |
+| `CompileSmoke` | `9,128` | `572` |
 
-Prior to Rev R3 promotion, the Rev R1 release ZIP (`micropetal_uno`) was extracted to an empty folder and installed per the beginner guides (`tools/install.py --sketchbook <empty sketchbook>`, `--no-arduino`, then rerun `--sketchbook`), with a private PlatformIO core and Arduino CLI 1.1.1 (macOS, Apple Silicon):
+### MicroPetal Uno R3 (`48 MHz`) & R1 (`8 MHz`)
 
-- **Installer & upload recipes:** Pinned toolchain, PlatformIO 6.1.19, and `puyaisp` 1.6.0 installed into `tools/.venv`; reruns preserved prior installs under `micropetal-backups`. Both `arduino-cli upload` (no serial port) and `pio run -t upload` invoked `puyaisp -t hid -f <build>.bin`.
-- **Rev R1 hardware flash/readback (23 Nov 2026):** `Blink` (`2,788` bytes flash / `220` bytes RAM, SHA-256 `c7fb1461…a29d`) was written and readback-verified via `puyaisp -t hid` on one F071 Rev R1 board.
-- **Pending physical coverage:** GUI Upload clicking, Windows/Linux host installs, timing/analog measurements, and all Rev R3 electrical/HSE bring-up gates remain pending on hardware (`scripts/hw-test.sh` automates the Arduino + PlatformIO + `Button` + Rev R3 `ClockCheck` upload sequence and restores the prior flash image afterward).
+- **Rev R3:** `Blink` `4,908` B Flash / `220` B RAM; `ClockCheck` `7,476` B Flash / `452` B RAM; `CompileSmoke` `36,812` B Flash / `1,460` B RAM.
+- **Rev R1:** `Blink` `2,804` B Flash / `220` B RAM; `CompileSmoke` `34,696` B Flash / `1,460` B RAM.
 
 ## Reproduce
 
-1. Install the package into an isolated test sketchbook so your personal Arduino IDE settings stay untouched:
+From `M7-Rebuild/software/` (or repo root):
 
 ```sh
-python3 tools/install.py --sketchbook /path/to/test-sketchbook
+python3 M7-Rebuild/software/tools/verify.py --skip-pio
 ```
 
-2. Create a temporary `arduino-cli.yaml` pointing `directories.user` at `/path/to/test-sketchbook`, then run the full suite from `software/` (`verify.py` auto-detects `arduino-cli` and auto-exports `../micropetal_uno_r3.kicad_sch` via `kicad-cli` when `--netlist` is omitted):
+Logs and `results.json` are written under `M7-Rebuild/software/build/verification/`. Standalone hardware-mapping check:
 
 ```sh
-python3 tools/verify.py --config-file /path/to/test-config.yaml --pio tools/.venv/bin/pio
+kicad-cli sch export netlist --format kicadxml -o /tmp/bravo_m7_netlist.xml M7-Rebuild/bravo_m7.kicad_sch
+python3 M7-Rebuild/software/tools/check_hardware_mapping.py --rev bravo_m7 --netlist /tmp/bravo_m7_netlist.xml
 ```
-
-Logs and `results.json` are written under `build/verification`.
-
-3. To export the Rev R3 KiCad XML netlist and run the mapping check standalone from `software/`:
-
-```sh
-kicad-cli sch export netlist --format kicadxml --output /tmp/micropetal_r3.net.xml ../micropetal_uno_r3.kicad_sch
-python3 tools/check_hardware_mapping.py --netlist /tmp/micropetal_r3.net.xml
-```
-
-`check_hardware_mapping.py` defaults to `--rev r3` (pass `--rev r1` for legacy Rev R1 XML netlists). Without `--netlist`, it validates both R1/R3 core tables, variants, mirrored examples, and the 32 F071 peripheral IRQ vectors; portable release archives omit CAD files.
 
 Physical acceptance still requires recorded runtime and peripheral measurements on first-article hardware. Do not describe compile or flash-readback checks as complete hardware validation.

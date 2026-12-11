@@ -1,30 +1,47 @@
-# MicroPetal Uno (Rev R3 & Rev R1) — Arduino + PlatformIO
+# Bravo M7 & MicroPetal Uno — Arduino + PlatformIO
 
-Experimental **0.1.0** board support for the Puya `PY32F071C1BU6` (ARM Cortex-M0+, 128 KB flash / 16 KB SRAM) in the Arduino Uno R3 form factor.
+ArduinoCore-API + Puya F07x HAL board support for the **Bravo M7 Controller** (`bravo_m7`, Puya `PY32F071R1BU6TR` QFN-64) alongside **MicroPetal Uno Rev R3** (`micropetal_uno_r3`) and legacy **Rev R1** (`micropetal_uno`, `PY32F071C1BU6` QFN-48). All three share the same `128 KB` Flash / `16 KB` SRAM die family and factory USB-HID ROM-ISP loader (`0x08000000`, no custom bootloader).
 
-- **MicroPetal Uno Rev R3 (`micropetal_uno_r3`, default):** Zero-jumper fixed `+5V` MCU architecture, `24 MHz` HSE crystal (`Y1`) defaulting to **`48 MHz` (`24 MHz` HSE × `PLL ×2`, USB-ready)** with a 4-option clock selector (`48` / `72` / `24` / `8 MHz`) and graceful `8 MHz` HSI fallback, dedicated `SW1` (`BTN`) on `PA8` (`BUTTON_BUILTIN = 24`), freed `D8` / `D9` / `D12` (including `D8` `TIM16_CH1` PWM), crisp `D2` user LED (`R9 = 2.2 kΩ`), `SW3` (`BOOT`) + `SW2` (`RST`) ROM-HID upload workflow, and recessed `5 V` `J1` SWD. See the [Rev R3 hardware overview](../README.md) and [first-article bench bring-up test plan](../docs/BRINGUP-TEST-PLAN.md).
-- **MicroPetal Uno R1 (`micropetal_uno`, legacy):** Preserved unmodified (`8 MHz` internal HSI, `BUTTON_BUILTIN = 12` on `PB14`, `D8` PWM disabled to protect `U4`, `J3 3–4` boot shunt, solder jumpers). [Legacy Rev R1 Founders Edition at iMania](https://www.imania.dk/micropetal-uno-r1-founders-edition.htm).
+- **Bravo M7 Controller (`bravo_m7`):** `PY32F071R1BU6TR` (QFN-64, `+5V` native), `24 MHz` HSE crystal (`Y1`) defaulting to **`72 MHz` (`24 MHz` HSE × `PLL ×3`)** with `72` / `48` / `24` / `8 MHz` clock menu and graceful `8 MHz` HSI fallback, 45 native MCU pins (`0–44`) + 32 transparent virtual `MCP23S17` `SPI2` expander pins (`45–76`, `U10` `A0..7`/`B0..7` + `U11` `ADD0..15`), integrated `SL2.1A` USB hub + `CH340N` USB-UART on `USART3`, and bundled **`BravoM7`** library (`#include <BravoM7.h>`). See the [Bravo M7 hardware README](../README.md).
+- **MicroPetal Uno Rev R3 (`micropetal_uno_r3`) & Rev R1 (`micropetal_uno`):** Preserved intact for Uno R3 form-factor boards (`48 MHz` default on R3, `8 MHz` HSI on R1).
 
-Uses the official ArduinoCore-API and Puya F07x HAL, rather than pretending this chip is an F030 or STM32. Normal `setup()` / `loop()` sketches; no Arduino Uno/AVR bootloader.
+## `BravoM7` Library & 10 Ported Bravo Sketches
 
-- **F071 vs. F072:** Rev R3 removes the `U4` CAN transceiver entirely (`PY32F071` has no CAN controller). Legacy Rev R1 retains `U4` for an optional F072 assembly, which is not implemented or validated in this release.
-- **Hardware test status:**
-  - **Rev R3:** `24/24` compile, mapping, and KiCad XML netlist checks pass via `tools/verify.py`; physical Rev R3 bench bring-up (including `ClockCheck` for `Y1` `24 MHz` HSE) is pending first-article PCBA.
-  - **Rev R1:** Partly hardware-tested — on 23 November 2026 one F071 board enumerated as the factory USB-HID loader on macOS (Apple Silicon) and `Blink` was written and readback-verified with `puyaisp`; IDE Upload buttons, LED timing, and other peripherals remain unconfirmed. Read [Schematic analysis and power selection](docs/SCHEMATIC-ANALYSIS.md) before connecting a board.
+Bundled at `hardware/micropetal/py32/libraries/BravoM7/` (`src/BravoM7.h`), exposing canonical `BRAVO_*` `constexpr uint8_t` constants (`0–76`), open-drain `#RST` helpers (`bravoReleaseReset()`, `bravoAssertReset()`, `bravoPulseReset()`), `bravoResetPins()`, clock helpers (`bravoPulseClock()`, `bravoPulseClockUs()`), and shadow-coherent fast port helpers (`bravoSet*Input/Output()`, `bravoWrite*()`, `bravoRead*()`, `bravoMcpHealthy()`).
+
+All 10 Bravo test sketches (excluding `Part10_Flash_Programmer`) are ported from `Bravo-V1.0/Arduino Sketches/` and mirrored byte-identically between `examples/Bravo_<Name>/` and `hardware/micropetal/py32/libraries/BravoM7/examples/Bravo_<Name>/`:
+
+| Sketch | Key V1.0 Fixes Applied |
+| :--- | :--- |
+| `Bravo_Base` | Safe `bravoResetPins()` (eliminates `#define B1 A0`, missing `B0`, active-low glitches, push-pull `#RST`) |
+| `Bravo_Part3_LED_Board` | Releases each tested pin group (`A`, `B`, `BUS`, `FL*`, `ADD`) to `INPUT`; edge-detects/debounces `SW701`/`SW703` at `72 MHz` |
+| `Bravo_Part5_Program_Counter` | Open-drain `bravoPulseReset()`; `1 µs` `tOE` settle after `HI`/`#HI` toggle; clean unsigned types |
+| `Bravo_Part6_Registers` | Fixes 1-byte stack overflow (`output[16]` → `output[24]` + `snprintf`) |
+| `Bravo_Part7_ALU` | Releases `BUS` to `INPUT` before `#EO` LOW (no MCU-vs-ALU contention); clocks `#EOFI` before `read_flags()` |
+| `Bravo_Part8_Memory_RAM` | Asserts `BRAVO_NHI = LOW` with `BRAVO_HI = HIGH` in `reset_MAR()`; `1 µs` `tOE` settle; `uint32_t` loop counters (no `32768+` wrap) |
+| `Bravo_Part9_Memory_Flash` | Fixes 6th sector-erase address from `absolute_sector_id` to `first_memory_address`; `reset_MAR()` `#HI` fix; `1 µs` `tOE` settle |
+| `Bravo_Part11_UART_TX` | Uses `bravo_m7`'s `50 kHz` `tone()` cap so `tone(BRAVO_CLK_OUT, 38400)` generates `38.46 kHz` (`+0.16%`) |
+| `Bravo_Part12_UART_RX` | Deasserts `TO` before `#BO` LOW (no UART-RX vs. Reg-B contention); re-confirms `CLK_OUT` output after `noTone()`; `bravoPulseClockUs(100, 100)` |
+| `Bravo_Part13_Control_Logic` | Keeps all 16 control lines `INPUT` (never contends with Control Logic ROMs), drives only `CLK_OUT` |
+
+> **Part 13 Companion Assets:** `Bravo_Part13_Control_Logic/` is kept strictly `.ino`-only. The desktop helper files (`Control_logic_test.py`, `Microcode.txt`, `Microcode-Example-Sheet.xlsx`, `prom.exe`) remain in `Bravo-V1.0/Arduino Sketches/Part13_Control_Logic/`.
+
+## Verification Commands
+
+```sh
+# Export Bravo M7 XML netlist and verify hardware/BSP/manifest/mirror mapping
+kicad-cli sch export netlist --format kicadxml -o /tmp/bravo_m7_netlist.xml ../bravo_m7.kicad_sch
+python3 tools/check_hardware_mapping.py --rev bravo_m7 --netlist /tmp/bravo_m7_netlist.xml
+
+# Run full Arduino CLI verification matrix across bravo_m7, micropetal_uno_r3, and micropetal_uno
+python3 tools/verify.py --skip-pio
+```
 
 ## Documentation
 
-- [Arduino IDE beginner guide](docs/ARDUINO-START.md)
-- [PlatformIO beginner guide](docs/PLATFORMIO-START.md)
-- [Schematic analysis and power selection](docs/SCHEMATIC-ANALYSIS.md)
 - [Pinout and implemented API](docs/PINOUT.md)
 - [Verification results](docs/VERIFICATION.md)
+- [Arduino IDE beginner guide (Uno R1/R3)](docs/ARDUINO-START.md)
+- [PlatformIO beginner guide (Uno R1/R3)](docs/PLATFORMIO-START.md)
+- [Schematic analysis and power selection (Uno R1/R3)](docs/SCHEMATIC-ANALYSIS.md)
 - [Licenses and upstream sources](THIRD-PARTY.md)
-
-## What is included
-
-A classic Arduino hardware package (`hardware/micropetal/py32`), a local PlatformIO platform (`platform`), a cross-platform tool installer (`tools/install.py`), USB-HID ROM-ISP upload recipes, examples (including `Blink`, `Button`, `ClockCheck`, `AnalogSerial`, `Fade`, `I2CScanner`, and `SPILoopback`), build/netlist verification (`tools/verify.py` and `tools/check_hardware_mapping.py`), and the bench upload test script (`scripts/hw-test.sh`). The factory loader means **no custom bootloader and no application flash offset**: sketches start at `0x08000000`.
-
-No USB CDC/Serial, CAN, EEPROM emulation, Servo integration, or blanket AVR-library compatibility is claimed. `Serial` is physical `USART3` (`D2` TX / `D0` RX), not native USB.
-
-This package is local; no public Boards Manager URL is available yet.

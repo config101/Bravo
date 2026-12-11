@@ -1,5 +1,7 @@
 # MicroPetal Uno Rev R3 schematic analysis (with Rev R1 differences)
 
+> **Bravo M7 readers:** This document covers MicroPetal Uno R1/R3. For Bravo M7 (`bravo_m7`, `PY32F071R1BU6TR` QFN-64, dual `MCP23S17`, `SL2.1A` USB hub + `CH340N`), see [`M7-Rebuild/README.md`](../../README.md) and [`PINOUT.md`](PINOUT.md).
+
 Primary analysis is grounded in the promoted Rev R3 CAD files at the repository root (`../micropetal_uno_r3.kicad_sch` and `../micropetal_uno_r3.kicad_pcb`), exported with KiCad 10 CLI and checked against the software core via `tools/check_hardware_mapping.py --rev r3`. First-article PCBA bench characterization is tracked separately in [the Rev R3 bring-up test plan](../../docs/BRINGUP-TEST-PLAN.md); confirm arrived assembly markings match these source files before power-on.
 
 ## Zero-jumper power architecture (Rev R3)

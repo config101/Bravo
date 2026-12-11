@@ -1,5 +1,7 @@
 # Start with Arduino IDE
 
+> **Bravo M7 readers:** This guide is a MicroPetal Uno R1/R3 reference. For Bravo M7 (`bravo_m7`, `PY32F071R1BU6TR`, dual `MCP23S17`, integrated `CH340N` UART), see [`M7-Rebuild/README.md`](../../README.md) and [`PINOUT.md`](PINOUT.md).
+
 These instructions target **MicroPetal Uno Rev R3** (`micropetal_uno_r3`, `PY32F071C1BU6`) by default, with callouts where legacy **MicroPetal Uno R1** (`micropetal_uno`) differs. The board does not support `PY32F072` in this release.
 
 You will make MicroPetal's green LED (`D2`) blink. No breadboard or extra LED is needed.

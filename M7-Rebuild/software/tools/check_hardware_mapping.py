@@ -329,6 +329,34 @@ def _check_mirrored_examples(root: Path) -> None:
             f"Mirrored example differs: {rel}"
         )
 
+    # Bravo M7 10-sketch mirror check (regular files, byte-identical)
+    bravo_lib_dir = root / "hardware/micropetal/py32/libraries/BravoM7/examples"
+    bravo_ex = sorted(p.relative_to(ex_dir) for p in ex_dir.glob("Bravo_*/*.ino"))
+    bravo_lib = sorted(
+        p.relative_to(bravo_lib_dir) for p in bravo_lib_dir.glob("Bravo_*/*.ino")
+    )
+    assert len(bravo_ex) == 10, f"Expected 10 Bravo_* examples, found {len(bravo_ex)}"
+    assert bravo_ex == bravo_lib, (
+        f"BravoM7 example set mismatch: {bravo_ex} != {bravo_lib}"
+    )
+    for rel in bravo_ex:
+        src = ex_dir / rel
+        dst = bravo_lib_dir / rel
+        assert not src.is_symlink() and not dst.is_symlink(), (
+            f"Mirrored Bravo example must be a regular file, not symlink: {rel}"
+        )
+        assert src.read_bytes() == dst.read_bytes(), (
+            f"Mirrored Bravo example differs: {rel}"
+        )
+
+    # Bravo_Part13_Control_Logic/ must remain strictly .ino-only (no desktop/binary assets)
+    for base in (ex_dir, bravo_lib_dir):
+        p13 = base / "Bravo_Part13_Control_Logic"
+        entries = sorted(p.name for p in p13.iterdir())
+        assert entries == ["Bravo_Part13_Control_Logic.ino"], (
+            f"{p13} must be strictly .ino-only, found: {entries}"
+        )
+
 
 def _check_vectors(core: Path) -> None:
     irq = {
