@@ -7,11 +7,10 @@ Produces `bravo_m6.kicad_pcb` implementing the Option D-Side-Buffers layout:
   4x M3 mounting holes (MH1-MH4, Ø 6.0 mm keepouts), 4x optical fiducials
   (FID1-FID4), and 80-pin stacking headers H601 (LH) / H602 (RH) with 1.00 mm
   drills.
-- 147 populated F.Cu SMD placements (8x SN74AHCT541PWR TSSOP-20 in flanking
+- 146 populated F.Cu SMD placements (8x SN74AHCT541PWR TSSOP-20 in flanking
   side columns, 64x 0805 LEDs + 64x 0603 series resistors in the central Matte
-  Black display window, 8x 100nF + 2x 47uF caps, R65 10k /OE pull-down).
-- Underside B.Cu DNP /OE blanking jumper JP1 with GND-pour keepout + 5x5 mm
-  B.SilkS JLCPCB QR placeholder clear of B.Cu copper and vias.
+  Black display window, 8x 100nF + 2x 47uF caps).
+- 5x5 mm B.SilkS JLCPCB QR placeholder clear of B.Cu copper and vias.
 - Pre-routed 0.60 mm +5V perimeter trunk (0.30 mm LED branches), <= 12 mm F.Cu
   CLK stub with 3W (0.60 mm) clearance and unbroken B.Cu GND plane underneath,
   cross-board B.Cu flag bundle (FLZ/FLN/FLC), GridRouter negotiated-congestion
@@ -208,9 +207,6 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "C6": (122.20, 56.45, 0.0, False),
         "U8": (122.20, 63.50, 180.0, False),
         "C8": (122.20, 68.45, 0.0, False),
-        # /OE1 10k pull-down (F.Cu) and underside DNP blanking jumper JP1 (B.Cu)
-        "R65": (122.20, 72.50, 0.0, False),
-        "JP1": (118.00, 79.00, 0.0, True),
     }
 
     # 64 LEDs + 64 paired series resistors tucked directly above each LED
@@ -518,14 +514,16 @@ def _route_all_nets(
     )
 
     # Left & right B.Cu 0.60 mm +5V spines at X = 19.50 (left) and X = 120.25 (right),
-    # clear of both under-IC B.Cu lanes (13.6..16.3) and output escape tips (22.0 / 117.75)
+    # clear of both under-IC B.Cu lanes (13.6..16.3) and output escape tips (22.0 / 117.75).
+    # Segment at spine_ys so every +5V branch anchor lands on a real track vertex.
     l_col_x = 19.50
     r_col_x = 120.25
+    spine_ys = (18.0, 24.0, 36.0, 48.0, 60.0, 66.0, 68.45)
     _add_poly_track(
         board,
         router,
         1,
-        [c9_via, (l_col_x, c9_via[1]), (l_col_x, 68.45)],
+        [c9_via, (l_col_x, c9_via[1]), (l_col_x, spine_ys[0])],
         TRUNK_WIDTH,
         p5v_net,
     )
@@ -533,10 +531,18 @@ def _route_all_nets(
         board,
         router,
         1,
-        [c10_via, (r_col_x, c10_via[1]), (r_col_x, 68.45)],
+        [c10_via, (r_col_x, c10_via[1]), (r_col_x, spine_ys[0])],
         TRUNK_WIDTH,
         p5v_net,
     )
+    for idx in range(len(spine_ys) - 1):
+        ya, yb = spine_ys[idx], spine_ys[idx + 1]
+        _add_poly_track(
+            board, router, 1, [(l_col_x, ya), (l_col_x, yb)], TRUNK_WIDTH, p5v_net
+        )
+        _add_poly_track(
+            board, router, 1, [(r_col_x, ya), (r_col_x, yb)], TRUNK_WIDTH, p5v_net
+        )
 
     # Tap each U1/U3/U5/U7 VCC (pin 20) + C1/C3/C5/C7 pad 1 from left B.Cu spine
     for u_ref, c_ref in (("U1", "C1"), ("U3", "C3"), ("U5", "C5"), ("U7", "C7")):
@@ -574,17 +580,6 @@ def _route_all_nets(
         _add_poly_track(
             board, router, 0, [(cvx, cvy), (cvx, u_vcc[1]), u_vcc], 0.35, p5v_net
         )
-
-    # Connect JP1.2 (+5V on B.Cu) from right B.Cu spine down to JP1.2
-    jp1_2 = _pad_center_mm(_pad_by_num(footprints["JP1"], "2"))
-    _add_poly_track(
-        board,
-        router,
-        1,
-        [(r_col_x, 68.45), (r_col_x, jp1_2[1]), jp1_2],
-        BRANCH_WIDTH,
-        p5v_net,
-    )
 
     # 6. Pre-route all 64 short F.Cu resistor-to-LED mid-nets (R_k.2 -> D_k.2)
     pre_routed_nets: set[str] = {"CLK"}
@@ -850,12 +845,11 @@ def _route_all_nets(
             for k, pad in enumerate(side_pads):
                 pnum = pad.GetNumber()
                 nname = pad.GetNetname()
-                if not nname or nname in ("+5V", "GND") or nname in pre_routed_nets:
-                    continue
-                px, py = _pad_center_mm(pad)
-                ni = net_items[nname]
-                if nname == "LED_NOE":
-                    # Escape /OE1 (pin 1) vertically into the open gap above (LH) or below (RH) the IC
+                if pnum == "1" and nname == "GND":
+                    # Pre-escape /OE1 (pin 1, GND) 1.00 mm outward into the open
+                    # gap above (LH) or below (RH) the IC before signal routing so
+                    # neighboring buffer traces never cross its GND via stub.
+                    px, py = _pad_center_mm(pad)
                     ey_oe = round((py + (-1.00 if ux < 50.0 else 1.00)) / 0.25) * 0.25
                     ex_oe = round(px / 0.25) * 0.25
                     _add_poly_track(
@@ -863,11 +857,15 @@ def _route_all_nets(
                         router,
                         0,
                         [(px, py), (ex_oe, ey_oe)],
-                        TRACK_WIDTH,
-                        ni,
+                        0.25,
+                        gnd_net,
                     )
                     u_escapes[(u_ref, pnum)] = (0, ex_oe, ey_oe)
                     continue
+                if not nname or nname in ("+5V", "GND") or nname in pre_routed_nets:
+                    continue
+                px, py = _pad_center_mm(pad)
+                ni = net_items[nname]
                 ey = round((uy - 3.50) / 0.25) * 0.25 + k * 0.75
                 dy = abs(ey - py)
                 is_input_side = (ux < 50.0 and side_sign < 0) or (
@@ -928,14 +926,18 @@ def _route_all_nets(
         assert path is not None, f"Failed to route +5V branch to {r_ref}"
         end_pt = router.to_mm(path[-1][1], path[-1][2])
         _commit_grid_path(board, router, path, rp1, end_pt, BRANCH_WIDTH, p5v_net)
-        spine_anchors_b.append(end_pt)
+        # Add newly placed B.Cu via(s) as tap targets so subsequent +5V LED
+        # branches daisy-chain cleanly onto real via pads with zero dangling stubs.
+        for idx in range(1, len(path)):
+            if path[idx][0] != path[idx - 1][0]:
+                spine_anchors_b.append(router.to_mm(path[idx][1], path[idx][2]))
     print(f"  Routed 11 +5V LED branches in {time.monotonic() - t0:.2f}s", flush=True)
 
     pre_routed_nets.add("+5V")
     pre_routed_nets.add("GND")
 
-    # 9. Route all remaining signal nets (buffer inputs, buffer outputs, LED_NOE, flags)
-    # Order: short inputs & flags first, then LED_NOE, then buffer outputs (short-to-long)
+    # 9. Route all remaining signal nets (buffer inputs, buffer outputs, flags)
+    # Order: short inputs & flags first, then buffer outputs (short-to-long)
     remaining_nets: list[tuple[int, float, str, list[tuple[int, float, float]]]] = []
     for nname, ni in net_items.items():
         if not nname or nname in pre_routed_nets:
@@ -986,8 +988,6 @@ def _route_all_nets(
             prio = 1
         elif nname.startswith("BUF_"):
             prio = 2
-        elif nname == "LED_NOE":
-            prio = 3
         else:
             prio = 2
         remaining_nets.append((prio, span, nname, pins))
@@ -1027,9 +1027,7 @@ def _route_all_nets(
                 )
             ni = net_items[nname]
             ncode = ni.GetNetCode()
-            pref_lyr: int | None = (
-                1 if nname in ("FLZ", "FLN", "FLC", "LED_NOE") else None
-            )
+            pref_lyr: int | None = 1 if nname in ("FLZ", "FLN", "FLC") else None
             # Prim's MST over pins
             connected = [pins[0]]
             unconnected = list(pins[1:])
@@ -1094,10 +1092,13 @@ def _route_all_nets(
             ):
                 continue
             px, py = _pad_center_mm(pad)
-            pgx, pgy = router.to_grid(px, py)
+            # Reuse pre-escaped tip for TSSOP-20 pin 1 (/OE1 GND) so no crossing
+            esc_gnd = u_escapes.get((ref_fp, pad.GetNumber()))
+            sx, sy = (esc_gnd[1], esc_gnd[2]) if esc_gnd is not None else (px, py)
+            pgx, pgy = router.to_grid(sx, sy)
             best_v: tuple[int, int] | None = None
             best_d2 = 1e9
-            for rad in (*range(4, 15), 3, 2):
+            for rad in (*range(4, 22), 3, 2, 1, 0):
                 for dx in range(-rad, rad + 1):
                     for dy in (-rad, rad) if abs(dx) < rad else range(-rad, rad + 1):
                         vgx, vgy = pgx + dx, pgy + dy
@@ -1108,7 +1109,7 @@ def _route_all_nets(
                             and router.line_passable(0, pgx, pgy, vgx, vgy, gnd_code)
                         ):
                             vx, vy = router.to_mm(vgx, vgy)
-                            d2 = (vx - px) ** 2 + (vy - py) ** 2
+                            d2 = (vx - sx) ** 2 + (vy - sy) ** 2
                             if d2 < best_d2:
                                 best_d2 = d2
                                 best_v = (vgx, vgy)
@@ -1116,24 +1117,170 @@ def _route_all_nets(
                     break
             if best_v is not None:
                 vx, vy = router.to_mm(*best_v)
-                _add_poly_track(board, router, 0, [(px, py), (vx, vy)], 0.25, gnd_net)
+                _add_poly_track(board, router, 0, [(sx, sy), (vx, vy)], 0.25, gnd_net)
                 _add_router_via(board, router, vx, vy, gnd_net)
+            else:
+                # Fallback: route short GND stub from pad/escape to nearest open via cell
+                gnd_targets: set[tuple[int, int, int]] = set()
+                for dx in range(-28, 29):
+                    for dy in range(-28, 29):
+                        vgx, vgy = pgx + dx, pgy + dy
+                        if (
+                            2 <= vgx < router.nx - 2
+                            and 2 <= vgy < router.ny - 2
+                            and router.can_place_via(vgx, vgy, gnd_code)
+                        ):
+                            gnd_targets.add((0, vgx, vgy))
+                if gnd_targets:
+                    path = router.route(
+                        [(0, pgx, pgy)],
+                        gnd_targets,
+                        gnd_code,
+                        preferred_layer=0,
+                        track_width=0.25,
+                        via_diam=VIA_DIAM,
+                    )
+                    if path is not None:
+                        end_pt = router.to_mm(path[-1][1], path[-1][2])
+                        _commit_grid_path(
+                            board, router, path, (sx, sy), end_pt, 0.25, gnd_net
+                        )
+                        _add_router_via(board, router, end_pt[0], end_pt[1], gnd_net)
 
-    # 10. Pour dual-sided F.Cu + B.Cu GND zones (with JP1 B.Cu keepout) and stitch voids
-    jp1_pos = footprints["JP1"].GetPosition()
-    jp1_cx, jp1_cy = pcbnew.ToMM(jp1_pos.x), pcbnew.ToMM(jp1_pos.y)
-    jp1_keepout = (jp1_cx - 2.2, jp1_cy - 1.8, jp1_cx + 2.2, jp1_cy + 1.8)
-    _pour_gnd_zones_with_keepouts(board, gnd_net, jp1_keepout)
+    # 10. Pour dual-sided F.Cu + B.Cu GND zones and stitch voids
+    _pour_gnd_zones(board, gnd_net)
     tpl.stitch_gnd_voids(
         board,
         gnd_net,
         via_diam=VIA_DIAM,
         via_drill=VIA_DRILL,
         clearance=0.20,
-        min_area_mm2=4.0,
-        exclude_rects=[QR_RECT_MM, jp1_keepout],
+        min_area_mm2=1.0,
+        exclude_rects=[QR_RECT_MM],
     )
+    # Catch any small/irregular GND islands whose centroid was blocked on B.Cu
+    _stitch_remaining_gnd_islands(board, router, gnd_net)
     return clk_len, TRUNK_WIDTH
+
+
+def _seg_dist_mm(
+    px: float, py: float, x0: float, y0: float, x1: float, y1: float
+) -> float:
+    dx, dy = x1 - x0, y1 - y0
+    l2 = dx * dx + dy * dy
+    t = (
+        0.0
+        if l2 < 1e-12
+        else max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / l2))
+    )
+    return math.hypot(px - (x0 + t * dx), py - (y0 + t * dy))
+
+
+def _stitch_remaining_gnd_islands(
+    board: pcbnew.BOARD,
+    router: tpl.GridRouter,
+    gnd_net: pcbnew.NETINFO_ITEM,
+) -> None:
+    """Drop a GND stitching via in any filled GND zone island still lacking one."""
+    gnd_code = gnd_net.GetNetCode()
+    filler = pcbnew.ZONE_FILLER(board)
+    filler.Fill(board.Zones())
+    via_r = VIA_DIAM * 0.5
+    stitch_pts: list[tuple[float, float]] = []
+    obs_trks: list[tuple[float, float, float, float, float]] = []
+    obs_vias: list[tuple[float, float, float]] = []
+    obs_other_pads: list[tuple[float, float, float, float]] = []
+    obs_gnd_pads: list[tuple[float, float, float, float]] = []
+    for t in board.GetTracks():
+        if isinstance(t, pcbnew.PCB_VIA):
+            p = t.GetPosition()
+            vx, vy = pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)
+            obs_vias.append((vx, vy, pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) * 0.5))
+            if t.GetNetCode() == gnd_code:
+                stitch_pts.append((vx, vy))
+        elif t.GetNetCode() != gnd_code:
+            obs_trks.append(
+                (
+                    pcbnew.ToMM(t.GetStart().x),
+                    pcbnew.ToMM(t.GetStart().y),
+                    pcbnew.ToMM(t.GetEnd().x),
+                    pcbnew.ToMM(t.GetEnd().y),
+                    pcbnew.ToMM(t.GetWidth()) * 0.5,
+                )
+            )
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            p = pad.GetPosition()
+            bb = pad.GetBoundingBox()
+            rect = (
+                pcbnew.ToMM(bb.GetLeft()),
+                pcbnew.ToMM(bb.GetTop()),
+                pcbnew.ToMM(bb.GetRight()),
+                pcbnew.ToMM(bb.GetBottom()),
+            )
+            if pad.GetNetCode() == gnd_code:
+                obs_gnd_pads.append(rect)
+                if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                    stitch_pts.append((pcbnew.ToMM(p.x), pcbnew.ToMM(p.y)))
+            else:
+                obs_other_pads.append(rect)
+
+    qx0, qy0, qx1, qy1 = QR_RECT_MM
+    drill_r = VIA_DRILL * 0.5
+    added = False
+    for z in board.Zones():
+        if z.GetNetCode() != gnd_code:
+            continue
+        polys = z.GetFilledPolysList(z.GetLayer())
+        for idx in range(polys.OutlineCount()):
+            ol = polys.Outline(idx)
+            if any(
+                ol.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
+                for vx, vy in stitch_pts
+            ):
+                continue
+            bb = ol.BBox()
+            ix0 = math.ceil(pcbnew.ToMM(bb.GetLeft()) * 10)
+            ix1 = math.floor(pcbnew.ToMM(bb.GetRight()) * 10)
+            iy0 = math.ceil(pcbnew.ToMM(bb.GetTop()) * 10)
+            iy1 = math.floor(pcbnew.ToMM(bb.GetBottom()) * 10)
+            best: tuple[float, float, float] | None = None
+            for ix in range(ix0, ix1 + 1):
+                for iy in range(iy0, iy1 + 1):
+                    vx, vy = ix * 0.10, iy * 0.10
+                    if qx0 <= vx <= qx1 and qy0 <= vy <= qy1:
+                        continue
+                    if not ol.PointInside(
+                        pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+                    ):
+                        continue
+                    if any(
+                        x0 - drill_r <= vx <= x1 + drill_r
+                        and y0 - drill_r <= vy <= y1 + drill_r
+                        for x0, y0, x1, y1 in obs_gnd_pads
+                    ):
+                        continue
+                    min_clr = 999.0
+                    for x0, y0, x1, y1, r in obs_trks:
+                        min_clr = min(
+                            min_clr, _seg_dist_mm(vx, vy, x0, y0, x1, y1) - r - via_r
+                        )
+                    for ox, oy, r in obs_vias:
+                        min_clr = min(min_clr, math.hypot(vx - ox, vy - oy) - r - via_r)
+                    for x0, y0, x1, y1 in obs_other_pads:
+                        dx = max(x0 - vx, 0.0, vx - x1)
+                        dy = max(y0 - vy, 0.0, vy - y1)
+                        min_clr = min(min_clr, math.hypot(dx, dy) - via_r)
+                    if min_clr >= 0.20 and (best is None or min_clr > best[0]):
+                        best = (min_clr, vx, vy)
+            if best is not None:
+                _, vx, vy = best
+                _add_router_via(board, router, vx, vy, gnd_net)
+                stitch_pts.append((vx, vy))
+                obs_vias.append((vx, vy, via_r))
+                added = True
+    if added:
+        filler.Fill(board.Zones())
 
 
 def _merge_xy_chain(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
@@ -1218,28 +1365,11 @@ def _commit_grid_path(
         _add_poly_track(board, router, le, [pe, dst_mm], width, net_item)
 
 
-def _pour_gnd_zones_with_keepouts(
+def _pour_gnd_zones(
     board: pcbnew.BOARD,
     gnd_net: pcbnew.NETINFO_ITEM,
-    jp1_keepout: tuple[float, float, float, float],
 ) -> None:
-    """Create F.Cu + B.Cu GND pours (0.20 mm clearance, 0.25 mm thermal reliefs) + JP1 B.Cu keepout."""
-    # B.Cu copper pour keepout around underside JP1 pads (prevents accidental GND short when bridging)
-    ko = pcbnew.ZONE(board)
-    ko.SetIsRuleArea(True)
-    ko.SetDoNotAllowZoneFills(True)
-    ko.SetDoNotAllowVias(False)
-    ko.SetDoNotAllowTracks(False)
-    ko.SetDoNotAllowPads(False)
-    ko.SetDoNotAllowFootprints(False)
-    ko.SetLayer(pcbnew.B_Cu)
-    kx0, ky0, kx1, ky1 = jp1_keepout
-    ko_outline = ko.Outline()
-    ko_outline.NewOutline()
-    for x, y in ((kx0, ky0), (kx1, ky0), (kx1, ky1), (kx0, ky1)):
-        ko_outline.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
-    board.Add(ko)
-
+    """Create F.Cu + B.Cu GND pours (0.20 mm clearance, 0.25 mm thermal reliefs)."""
     # F.Cu & B.Cu GND pours inset 0.45 mm from Edge.Cuts with 7.0 mm corner chamfers
     # enforcing Ø 6.0 mm copper keepout around MH1-MH4 (3.81, 3.81) and preventing corner islands
     inset = 0.45
@@ -1376,7 +1506,7 @@ def _annotate_silkscreen(
     footprints: dict[str, pcbnew.FOOTPRINT],
     comps: dict[str, dict],
 ) -> None:
-    """Apply museum-clean Matte Black front-panel F.SilkS, B.SilkS JP1/QR, and B.Fab notes."""
+    """Apply museum-clean Matte Black front-panel F.SilkS, B.SilkS QR, and B.Fab notes."""
     # Hide all default Reference & Value fields on .Fab first
     for fp in footprints.values():
         fab_layer = pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab
@@ -1435,10 +1565,9 @@ def _annotate_silkscreen(
 
     # Title Badge (X = 81.0..116.3, Y = 61.2..86.0)
     for txt, ty, th in (
-        ("BRAVO M6 SMD v1.0", 67.5, 1.35),
-        ("64x 0805 LED MATRIX", 72.5, 0.85),
-        ("8x SN74AHCT541 BUFFERED", 76.0, 0.85),
-        ("JP1 (/OE) ON BACK", 81.0, 0.85),
+        ("BRAVO M6 SMD v1.0", 69.0, 1.35),
+        ("64x 0805 LED MATRIX", 74.5, 0.85),
+        ("8x SN74AHCT541 BUFFERED", 78.5, 0.85),
     ):
         sa.place_board_label(
             grid,
@@ -1491,7 +1620,7 @@ def _annotate_silkscreen(
             grid, board, 0, targets=(p1x, p1y), radius=0.22, max_search=2.5
         )
 
-    # 4. Decoupling/bulk caps (C1-C10) & R65: concise value-only on F.SilkS, refdes on F.Fab
+    # 4. Decoupling/bulk caps (C1-C10): concise value-only on F.SilkS, refdes on F.Fab
     for ref, tok, dx, dy in (
         ("C9", "47uF", 0.0, -2.05),
         ("C10", "47uF", 0.0, -2.05),
@@ -1503,7 +1632,6 @@ def _annotate_silkscreen(
         ("C4", "100n", 3.55, 0.0),
         ("C6", "100n", 3.55, 0.0),
         ("C8", "100n", 3.55, 0.0),
-        ("R65", "10k", 0.0, 1.65),
     ):
         fp = footprints[ref]
         pos = fp.GetPosition()
@@ -1542,29 +1670,7 @@ def _annotate_silkscreen(
             rotations=(0.0,),
         )
 
-    # 6. Underside B.SilkS: JP1 (/OE blanking jumper), repo URL, and 5x5 mm JLCPCB QR placeholder
-    jp1_fp = footprints["JP1"]
-    jpos = jp1_fp.GetPosition()
-    jx, jy = pcbnew.ToMM(jpos.x), pcbnew.ToMM(jpos.y)
-    jp1_ref = jp1_fp.Reference()
-    jp1_ref.SetLayer(pcbnew.B_SilkS)
-    jp1_ref.SetMirrored(True)
-    jp1_ref.SetVisible(True)
-    jp1_ref.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.90), pcbnew.FromMM(0.90)))
-    jp1_ref.SetTextThickness(pcbnew.FromMM(0.15))
-    jp1_ref.SetTextAngle(pcbnew.EDA_ANGLE(0.0, pcbnew.DEGREES_T))
-    jp1_ref.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(jx), pcbnew.FromMM(jy - 2.30)))
-    sa.place_board_label(
-        grid,
-        board,
-        1,
-        "/OE: OPEN=ON, BRIDGE=BLANK",
-        target=(jx - 2.0, jy + 3.00),
-        height=0.85,
-        thickness=0.15,
-        max_distance=2.0,
-        rotations=(0.0,),
-    )
+    # 6. Underside B.SilkS: board title, repo URL, and 5x5 mm JLCPCB QR placeholder
     sa.place_board_label(
         grid,
         board,

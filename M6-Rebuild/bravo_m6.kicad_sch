@@ -9,8 +9,8 @@
     (date "2026-12-11")
     (rev "1.0")
     (company "Bravo Project")
-    (comment 1 "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (147 F.Cu SMD Placements)")
-    (comment 2 "Drop-In Bravo V1.0 M6 Replacement; Global /OE Blanking via B.Cu JP1 (DNP)"))
+    (comment 1 "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (146 F.Cu SMD Placements)")
+    (comment 2 "Drop-In Bravo V1.0 M6 Replacement; All Buffer /OE Pins Tied to GND"))
   (lib_symbols
     (symbol "74xx:74AHCT541"
       (pin_names
@@ -1002,94 +1002,6 @@
           (number "2"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Jumper:SolderJumper_2_Open"
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0)
-        (hide yes))
-      (exclude_from_sim no)
-      (in_bom no)
-      (on_board yes)
-      (in_pos_files yes)
-      (duplicate_pin_numbers_are_jumpers no)
-      (property "Reference" "JP"
-        (at 0 2.032 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects (font (size 1.27 1.27))))
-      (property "Value" "SolderJumper_2_Open"
-        (at 0 -2.54 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (effects (font (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (property "Datasheet" ""
-        (at 0 -7.62 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (property "Description" "Solder Jumper, 2-pole, open"
-        (at 0 -5.08 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (property "ki_keywords" "solder jumper SPST"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (property "ki_fp_filters" "SolderJumper*Open*"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (symbol "SolderJumper_2_Open_0_1"
-        (polyline
-          (pts (xy -0.254 1.016) (xy -0.254 -1.016))
-          (stroke (width 0.1524) (type default))
-          (fill (type none)))
-        (arc
-          (start -0.254 -1.016)
-          (mid -1.2656 0)
-          (end -0.254 1.016)
-          (stroke (width 0.1524) (type default))
-          (fill (type outline)))
-        (arc
-          (start 0.254 1.016)
-          (mid 1.2656 0)
-          (end 0.254 -1.016)
-          (stroke (width 0.1524) (type default))
-          (fill (type outline)))
-        (polyline
-          (pts (xy 0.254 1.016) (xy 0.254 -1.016))
-          (stroke (width 0.1524) (type default))
-          (fill (type none))))
-      (symbol "SolderJumper_2_Open_1_1"
-        (pin passive line
-          (at -5.08 0 0)
-          (length 3.81)
-          (name "A"
-            (effects (font (size 1.27 1.27))))
-          (number "1"
-            (effects (font (size 1.27 1.27)))))
-        (pin passive line
-          (at 5.08 0 180)
-          (length 3.81)
-          (name "B"
-            (effects (font (size 1.27 1.27))))
-          (number "2"
-            (effects (font (size 1.27 1.27))))))
-      (embedded_fonts no))
     (symbol "Mechanical:Fiducial"
       (exclude_from_sim no)
       (in_bom no)
@@ -1450,6 +1362,16 @@
     (color 0 0 0 0)
     (uuid 94c3c4b9-54d1-56e4-9f95-214898c7f9bc))
   (junction
+    (at 111.76 60.96)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid ffd7d2cf-ff9f-53f6-96f7-509149a87e59))
+  (junction
+    (at 269.24 60.96)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 7c4a64a2-e1fc-5a80-a949-c92f7795ec96))
+  (junction
     (at 228.6 63.5)
     (diameter 0)
     (color 0 0 0 0)
@@ -1515,6 +1437,11 @@
     (color 0 0 0 0)
     (uuid 0ba7c7cd-8af5-5afc-beb6-35b48e190bb6))
   (junction
+    (at 269.24 118.11)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 2c075a37-5bd0-5be3-8052-92fb011a6cf3))
+  (junction
     (at 228.6 119.38)
     (diameter 0)
     (color 0 0 0 0)
@@ -1524,6 +1451,11 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid 14831d68-23d8-5e4d-a321-1be3bf3aafcc))
+  (junction
+    (at 111.76 121.92)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 1ddf701f-d902-55c2-8d00-097fa336a84d))
   (junction
     (at 228.6 124.46)
     (diameter 0)
@@ -1585,6 +1517,11 @@
     (color 0 0 0 0)
     (uuid efb28739-5858-521e-841d-2ad07c7f1c6f))
   (junction
+    (at 269.24 175.26)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 1b60f546-3b4c-55b3-99fa-d245d3c512a5))
+  (junction
     (at 386.08 177.8)
     (diameter 0)
     (color 0 0 0 0)
@@ -1595,30 +1532,30 @@
     (color 0 0 0 0)
     (uuid b70b0b73-6f55-5864-a14c-c0a3eec11a4e))
   (junction
-    (at 22.86 182.88)
+    (at 25.4 182.88)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid 35e5419e-295d-50e8-b18d-94e6bca0d296))
+    (uuid 11bff98e-625e-59cb-a1b4-4b4f511765a2))
   (junction
-    (at 27.94 182.88)
+    (at 35.56 182.88)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid e32c750d-4dc4-52d1-b3a1-92f16dfcc797))
+    (uuid 44456559-4f11-59ba-9d57-233561d465ca))
   (junction
-    (at 40.64 182.88)
+    (at 50.8 182.88)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid 1129f541-a3a2-51d6-87aa-de3cf88e0d48))
+    (uuid 0c893f78-8d16-585d-b6a3-714cbd2b1201))
+  (junction
+    (at 111.76 182.88)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 0866c0fd-1e04-5e0a-a5e1-a094848a298f))
   (junction
     (at 393.7 199.39)
     (diameter 0)
     (color 0 0 0 0)
     (uuid 4da2e32d-5ea3-50fa-8222-2638f51397d1))
-  (junction
-    (at 71.12 200.66)
-    (diameter 0)
-    (color 0 0 0 0)
-    (uuid a8731ae5-c652-5dc8-a871-751d4e07d6cb))
   (junction
     (at 393.7 204.47)
     (diameter 0)
@@ -1635,20 +1572,20 @@
     (color 0 0 0 0)
     (uuid 2e780206-0f22-5c3c-abcc-793fe53c9530))
   (junction
-    (at 22.86 223.52)
+    (at 25.4 223.52)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid 50547961-df04-5ba5-b04b-800b0ba40c8e))
+    (uuid 72b43377-6741-51e2-af68-c6d8d8cb64b2))
   (junction
-    (at 27.94 223.52)
+    (at 35.56 223.52)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid ceb1abea-2701-5fff-82a3-fa718f029ccf))
+    (uuid ebc3cede-8d66-59ed-804a-e1924eb634b3))
   (junction
-    (at 40.64 223.52)
+    (at 50.8 223.52)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid b8c4a9c5-1a27-5303-bb16-628b3cd8e66a))
+    (uuid 8cfe83f0-cd85-5f94-9c99-f32068d77268))
   (junction
     (at 386.08 224.79)
     (diameter 0)
@@ -1670,6 +1607,11 @@
     (color 0 0 0 0)
     (uuid 3b020643-712b-57fb-af31-c76469ac45f0))
   (junction
+    (at 269.24 232.41)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 3bd9813d-4f81-53bd-8cec-eb4aef5167a5))
+  (junction
     (at 386.08 234.95)
     (diameter 0)
     (color 0 0 0 0)
@@ -1684,6 +1626,11 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid f7891baa-433a-5bea-8a98-7b164fbc50ec))
+  (junction
+    (at 111.76 243.84)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid c631815e-ed22-5d50-8598-4190d85c65fb))
   (no_connect
     (at 45.72 35.56)
     (uuid 8d034a26-9dee-56b3-b374-45fdfba9ad46))
@@ -1993,81 +1940,65 @@
     (stroke (width 0) (type default))
     (uuid e2ebd892-3e5e-5775-b144-68d28cb4b921))
   (wire
-    (pts (xy 22.86 182.88) (xy 55.88 182.88))
+    (pts (xy 25.4 182.88) (xy 68.58 182.88))
     (stroke (width 0) (type default))
-    (uuid 8233d310-4575-5b47-93e9-6ea431c09a08))
+    (uuid 56340cfd-c481-57d7-b7e5-e421b57ca528))
   (wire
-    (pts (xy 22.86 223.52) (xy 55.88 223.52))
+    (pts (xy 25.4 223.52) (xy 68.58 223.52))
     (stroke (width 0) (type default))
-    (uuid 8821c6d0-0ecb-5f47-9c98-1fe9da4fe8f1))
+    (uuid 3829d43d-df62-5820-bb7d-8ea7dceeb8c5))
   (wire
-    (pts (xy 22.86 182.88) (xy 17.78 182.88))
+    (pts (xy 25.4 182.88) (xy 20.32 182.88))
     (stroke (width 0) (type default))
-    (uuid dc6e5eb8-2840-550a-8c1a-ef46c4018596))
+    (uuid c67869db-6239-5879-a4fb-12c04f82d65f))
   (wire
-    (pts (xy 22.86 223.52) (xy 17.78 223.52))
+    (pts (xy 25.4 223.52) (xy 20.32 223.52))
     (stroke (width 0) (type default))
-    (uuid c25982f1-22c4-5efb-a953-52d5d4fdf7d6))
+    (uuid 5f1df4ae-fbb0-58e4-becb-8e2d52007c94))
   (wire
-    (pts (xy 27.94 199.39) (xy 27.94 182.88))
+    (pts (xy 35.56 199.39) (xy 35.56 182.88))
     (stroke (width 0) (type default))
-    (uuid 3f83adab-bf6c-56e5-8178-2d732b6e8382))
+    (uuid 6ae4ddb7-b40d-5e83-a604-af8cc40ecb01))
   (wire
-    (pts (xy 27.94 207.01) (xy 27.94 223.52))
+    (pts (xy 35.56 207.01) (xy 35.56 223.52))
     (stroke (width 0) (type default))
-    (uuid 38fe9328-5c58-5aa1-8c6a-e16df5592dd5))
+    (uuid 898b7340-9bb4-5c72-bab5-16c15c15a6c9))
   (wire
-    (pts (xy 40.64 199.39) (xy 40.64 182.88))
+    (pts (xy 50.8 199.39) (xy 50.8 182.88))
     (stroke (width 0) (type default))
-    (uuid 2097c52f-d84e-5df4-ad5c-95982d99019c))
+    (uuid 1c796c10-23eb-5af9-be8c-cefc184b3e80))
   (wire
-    (pts (xy 40.64 207.01) (xy 40.64 223.52))
+    (pts (xy 50.8 207.01) (xy 50.8 223.52))
     (stroke (width 0) (type default))
-    (uuid e39b0140-77a9-5f10-bbcc-cbb783021251))
+    (uuid 9a1fd44e-d2fe-5f04-adf0-1e22112440e8))
   (wire
-    (pts (xy 55.88 189.23) (xy 55.88 182.88))
+    (pts (xy 68.58 189.23) (xy 68.58 182.88))
     (stroke (width 0) (type default))
-    (uuid 3c71d7cd-8747-5eff-a0c1-ce878ff61f81))
+    (uuid 3ae15d64-b682-5091-93e4-0788c6e020a7))
   (wire
-    (pts (xy 55.88 196.85) (xy 55.88 207.01))
+    (pts (xy 68.58 196.85) (xy 68.58 207.01))
     (stroke (width 0) (type default))
-    (uuid 19f29361-0fc5-5bbc-816e-e5fdb76df0ea))
+    (uuid c59a4582-8f0b-5779-b505-f8b31324c833))
   (wire
-    (pts (xy 55.88 214.63) (xy 55.88 223.52))
+    (pts (xy 68.58 214.63) (xy 68.58 223.52))
     (stroke (width 0) (type default))
-    (uuid 31975562-5e85-5d64-a8fc-9a9d6ca8e4c5))
+    (uuid e835049f-201a-537d-9204-2eec00a54f89))
   (wire
-    (pts (xy 81.28 190.5) (xy 81.28 182.88))
+    (pts (xy 114.3 58.42) (xy 111.76 58.42))
     (stroke (width 0) (type default))
-    (uuid 46b6d62e-1dbb-5b96-80e4-3335f96fc846))
+    (uuid db6efd28-eb82-51de-9863-06cdbcb0b96c))
   (wire
-    (pts (xy 71.12 190.5) (xy 71.12 207.01))
+    (pts (xy 111.76 58.42) (xy 111.76 68.58))
     (stroke (width 0) (type default))
-    (uuid b72c89e4-b7a5-5e21-be54-d33043bf1197))
-  (wire
-    (pts (xy 71.12 200.66) (xy 83.82 200.66))
-    (stroke (width 0) (type default))
-    (uuid 4a9d0e71-c249-569c-8702-29c1b4fb8200))
-  (wire
-    (pts (xy 71.12 214.63) (xy 71.12 223.52))
-    (stroke (width 0) (type default))
-    (uuid 145c1cd5-1982-57f7-a32a-93ede50c11ee))
-  (wire
-    (pts (xy 114.3 58.42) (xy 106.68 58.42))
-    (stroke (width 0) (type default))
-    (uuid 9bae5674-8c5d-5c14-810b-6d8789de8117))
-  (wire
-    (pts (xy 114.3 60.96) (xy 111.76 60.96))
-    (stroke (width 0) (type default))
-    (uuid 096214c1-04e2-5efa-80aa-d2003f1d5228))
-  (wire
-    (pts (xy 111.76 60.96) (xy 111.76 68.58))
-    (stroke (width 0) (type default))
-    (uuid 8c53eb3c-4b49-5805-a4cc-9d3e7c025185))
+    (uuid 3bf68143-5cd5-5cd3-bae2-a7aa5a984f4e))
   (wire
     (pts (xy 111.76 68.58) (xy 127 68.58))
     (stroke (width 0) (type default))
     (uuid 621d8c41-3162-5984-80ff-2d707553d3ad))
+  (wire
+    (pts (xy 114.3 60.96) (xy 111.76 60.96))
+    (stroke (width 0) (type default))
+    (uuid 096214c1-04e2-5efa-80aa-d2003f1d5228))
   (wire
     (pts (xy 114.3 35.56) (xy 104.14 35.56))
     (stroke (width 0) (type default))
@@ -2289,21 +2220,21 @@
     (stroke (width 0) (type default))
     (uuid 5f9260f6-1ccd-5160-a1a6-553c2b03c34d))
   (wire
-    (pts (xy 114.3 119.38) (xy 106.68 119.38))
+    (pts (xy 114.3 119.38) (xy 111.76 119.38))
     (stroke (width 0) (type default))
-    (uuid 10a2e975-051a-5069-b8b1-e74591450d60))
+    (uuid a0d4904d-79bc-5d68-bdad-2d66bdf775da))
   (wire
-    (pts (xy 114.3 121.92) (xy 111.76 121.92))
+    (pts (xy 111.76 119.38) (xy 111.76 129.54))
     (stroke (width 0) (type default))
-    (uuid 327fce9c-a449-557b-aef8-885265095030))
-  (wire
-    (pts (xy 111.76 121.92) (xy 111.76 129.54))
-    (stroke (width 0) (type default))
-    (uuid ca4e675c-7704-561a-8646-8733fdfd1b47))
+    (uuid f977254d-763c-59c7-885e-f02a053a6792))
   (wire
     (pts (xy 111.76 129.54) (xy 127 129.54))
     (stroke (width 0) (type default))
     (uuid 845426fe-45f1-5e3d-aa44-f28835a41a56))
+  (wire
+    (pts (xy 114.3 121.92) (xy 111.76 121.92))
+    (stroke (width 0) (type default))
+    (uuid 327fce9c-a449-557b-aef8-885265095030))
   (wire
     (pts (xy 114.3 96.52) (xy 104.14 96.52))
     (stroke (width 0) (type default))
@@ -2525,21 +2456,21 @@
     (stroke (width 0) (type default))
     (uuid d5a4ef2d-b0ce-5265-89dd-fce883597b03))
   (wire
-    (pts (xy 114.3 180.34) (xy 106.68 180.34))
+    (pts (xy 114.3 180.34) (xy 111.76 180.34))
     (stroke (width 0) (type default))
-    (uuid db40503b-f4ba-5215-aab1-a6c77a21179b))
+    (uuid 454cbb5b-4825-5512-a18f-b3516f28c769))
   (wire
-    (pts (xy 114.3 182.88) (xy 111.76 182.88))
+    (pts (xy 111.76 180.34) (xy 111.76 190.5))
     (stroke (width 0) (type default))
-    (uuid d9816ade-e758-5f6c-ba00-9220f0c61eb3))
-  (wire
-    (pts (xy 111.76 182.88) (xy 111.76 190.5))
-    (stroke (width 0) (type default))
-    (uuid 2646c96c-eecd-5992-89d7-4cbfa4920bfb))
+    (uuid c166edb5-b4d7-5267-873e-69413e8a14f0))
   (wire
     (pts (xy 111.76 190.5) (xy 127 190.5))
     (stroke (width 0) (type default))
     (uuid 142d02da-fb0c-5099-8983-65952c948459))
+  (wire
+    (pts (xy 114.3 182.88) (xy 111.76 182.88))
+    (stroke (width 0) (type default))
+    (uuid d9816ade-e758-5f6c-ba00-9220f0c61eb3))
   (wire
     (pts (xy 114.3 157.48) (xy 104.14 157.48))
     (stroke (width 0) (type default))
@@ -2765,21 +2696,21 @@
     (stroke (width 0) (type default))
     (uuid ae8755a4-7dec-58ca-ba1a-97df042e22cb))
   (wire
-    (pts (xy 114.3 241.3) (xy 106.68 241.3))
+    (pts (xy 114.3 241.3) (xy 111.76 241.3))
     (stroke (width 0) (type default))
-    (uuid 93b0f273-8fd6-5627-b885-86e20dd023e8))
+    (uuid 793d8afd-4ef4-590e-bc24-0160020b915d))
   (wire
-    (pts (xy 114.3 243.84) (xy 111.76 243.84))
+    (pts (xy 111.76 241.3) (xy 111.76 251.46))
     (stroke (width 0) (type default))
-    (uuid 2b7d07d3-bbce-5b0e-95a4-a2600dc64fab))
-  (wire
-    (pts (xy 111.76 243.84) (xy 111.76 251.46))
-    (stroke (width 0) (type default))
-    (uuid f93467d1-2bc1-5d8d-b212-d93f4864aaf8))
+    (uuid cb0d613e-632b-5896-ba9d-aadd81e7f708))
   (wire
     (pts (xy 111.76 251.46) (xy 127 251.46))
     (stroke (width 0) (type default))
     (uuid 59628a81-8371-5fe7-b236-59367f57e898))
+  (wire
+    (pts (xy 114.3 243.84) (xy 111.76 243.84))
+    (stroke (width 0) (type default))
+    (uuid 2b7d07d3-bbce-5b0e-95a4-a2600dc64fab))
   (wire
     (pts (xy 114.3 218.44) (xy 104.14 218.44))
     (stroke (width 0) (type default))
@@ -3005,21 +2936,21 @@
     (stroke (width 0) (type default))
     (uuid b1656b27-d6fb-5c4d-9983-87f97c80b927))
   (wire
-    (pts (xy 271.78 58.42) (xy 264.16 58.42))
+    (pts (xy 271.78 58.42) (xy 269.24 58.42))
     (stroke (width 0) (type default))
-    (uuid 8b50355e-4c02-5e85-bcc7-f97251f3d839))
+    (uuid 8aaa1f05-b717-5d5e-ab68-e44d37d6cc59))
   (wire
-    (pts (xy 271.78 60.96) (xy 269.24 60.96))
+    (pts (xy 269.24 58.42) (xy 269.24 68.58))
     (stroke (width 0) (type default))
-    (uuid b829c1a6-bca3-5618-8d7b-6d170cd71c8d))
-  (wire
-    (pts (xy 269.24 60.96) (xy 269.24 68.58))
-    (stroke (width 0) (type default))
-    (uuid 2e12b35a-eafc-5ac0-9df1-4bdc7083a11c))
+    (uuid 7f9271dd-e840-5344-b403-f2e4e5d23120))
   (wire
     (pts (xy 269.24 68.58) (xy 284.48 68.58))
     (stroke (width 0) (type default))
     (uuid c04c0bed-a809-5dd8-8b7f-88cf590db4cb))
+  (wire
+    (pts (xy 271.78 60.96) (xy 269.24 60.96))
+    (stroke (width 0) (type default))
+    (uuid b829c1a6-bca3-5618-8d7b-6d170cd71c8d))
   (wire
     (pts (xy 271.78 35.56) (xy 261.62 35.56))
     (stroke (width 0) (type default))
@@ -3241,21 +3172,21 @@
     (stroke (width 0) (type default))
     (uuid 698f096e-52a8-5d65-b359-b2a671256090))
   (wire
-    (pts (xy 271.78 115.57) (xy 264.16 115.57))
+    (pts (xy 271.78 115.57) (xy 269.24 115.57))
     (stroke (width 0) (type default))
-    (uuid e62d4db8-423e-5caf-94de-b4a2de880767))
+    (uuid 7ed18770-c0ce-5d90-9488-5206ab48ae28))
   (wire
-    (pts (xy 271.78 118.11) (xy 269.24 118.11))
+    (pts (xy 269.24 115.57) (xy 269.24 125.73))
     (stroke (width 0) (type default))
-    (uuid 721234d7-41e1-53cf-af84-15a1933b1b8e))
-  (wire
-    (pts (xy 269.24 118.11) (xy 269.24 125.73))
-    (stroke (width 0) (type default))
-    (uuid c3b42153-c5a4-5660-9a09-8d8f02607d6c))
+    (uuid 1cb04d53-7e69-5eae-85c8-77b559d46609))
   (wire
     (pts (xy 269.24 125.73) (xy 284.48 125.73))
     (stroke (width 0) (type default))
     (uuid fcdd15d1-20a7-59bb-8fed-46bb57949bcd))
+  (wire
+    (pts (xy 271.78 118.11) (xy 269.24 118.11))
+    (stroke (width 0) (type default))
+    (uuid 721234d7-41e1-53cf-af84-15a1933b1b8e))
   (wire
     (pts (xy 271.78 92.71) (xy 261.62 92.71))
     (stroke (width 0) (type default))
@@ -3477,21 +3408,21 @@
     (stroke (width 0) (type default))
     (uuid 98a60ce5-6fc6-509e-90b2-6dfda6d6ebda))
   (wire
-    (pts (xy 271.78 172.72) (xy 264.16 172.72))
+    (pts (xy 271.78 172.72) (xy 269.24 172.72))
     (stroke (width 0) (type default))
-    (uuid 8aa129c5-07c6-5979-af8a-e44c6392af8d))
+    (uuid 99cd04fc-c16c-51e1-a875-407dba3af72d))
   (wire
-    (pts (xy 271.78 175.26) (xy 269.24 175.26))
+    (pts (xy 269.24 172.72) (xy 269.24 182.88))
     (stroke (width 0) (type default))
-    (uuid dca43d8e-3e11-5645-bdc5-86b9c45e6f87))
-  (wire
-    (pts (xy 269.24 175.26) (xy 269.24 182.88))
-    (stroke (width 0) (type default))
-    (uuid 24f9f0b9-ac8c-596c-ac8c-0a894ea3e717))
+    (uuid d6670dff-7d07-5d39-b54a-7f64224dfec0))
   (wire
     (pts (xy 269.24 182.88) (xy 284.48 182.88))
     (stroke (width 0) (type default))
     (uuid 52c8aa4f-c39c-559a-b54d-72ba8a4d932d))
+  (wire
+    (pts (xy 271.78 175.26) (xy 269.24 175.26))
+    (stroke (width 0) (type default))
+    (uuid dca43d8e-3e11-5645-bdc5-86b9c45e6f87))
   (wire
     (pts (xy 271.78 149.86) (xy 261.62 149.86))
     (stroke (width 0) (type default))
@@ -3713,21 +3644,21 @@
     (stroke (width 0) (type default))
     (uuid f7379f37-3c49-5977-b734-14b7bcca8927))
   (wire
-    (pts (xy 271.78 229.87) (xy 264.16 229.87))
+    (pts (xy 271.78 229.87) (xy 269.24 229.87))
     (stroke (width 0) (type default))
-    (uuid 1c0aed11-01ea-5479-b88d-5f47989f651a))
+    (uuid 161bea82-53a6-50d8-8f33-5dad348d10ab))
   (wire
-    (pts (xy 271.78 232.41) (xy 269.24 232.41))
+    (pts (xy 269.24 229.87) (xy 269.24 240.03))
     (stroke (width 0) (type default))
-    (uuid 3731f9aa-c51c-52de-9bf7-3a7e532915f9))
-  (wire
-    (pts (xy 269.24 232.41) (xy 269.24 240.03))
-    (stroke (width 0) (type default))
-    (uuid b04b2834-c75c-5266-9dd8-ea06f1f9dae7))
+    (uuid 614901f8-ee21-5c4b-95e2-c6cebae25c89))
   (wire
     (pts (xy 269.24 240.03) (xy 284.48 240.03))
     (stroke (width 0) (type default))
     (uuid 36e733f8-7300-5932-9246-9eece9454dce))
+  (wire
+    (pts (xy 271.78 232.41) (xy 269.24 232.41))
+    (stroke (width 0) (type default))
+    (uuid 3731f9aa-c51c-52de-9bf7-3a7e532915f9))
   (wire
     (pts (xy 271.78 207.01) (xy 261.62 207.01))
     (stroke (width 0) (type default))
@@ -4314,416 +4245,371 @@
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
     (uuid 2daedda6-dfca-5782-88a3-07534e790b9a))
-  (text "2. POWER RAIL, /OE BLANKING & DIRECT +5V LED"
+  (text "2. POWER RAIL & DIRECT +5V LED"
     (exclude_from_sim no)
     (at 17.78 173.99 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid b4ddef51-095e-56d5-803e-79d7fc0dd734))
-  (label "LED_NOE"
-    (at 83.82 200.66 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 59d9add6-4ada-572a-977b-f449cdd73228))
+    (uuid 09fa8f59-4b8b-5aa6-b203-d37d91a10449))
   (text "3. MECHANICAL & FIDUCIALS"
     (exclude_from_sim no)
     (at 17.78 245.11 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 8c8ca275-c7ab-52d3-8be9-27f1bda3133f))
+    (uuid 1c9496c7-f0a0-5f67-9505-0f07c695d464))
   (text "4. U1: ADDRESS BUS LO (ADD0-ADD7) [Yellow / 2.2k]"
     (exclude_from_sim no)
     (at 96.52 21.59 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 9fcf296e-70e2-58a8-9bc2-54a9acd41c4c))
-  (label "LED_NOE"
-    (at 106.68 58.42 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 8e00a996-e9af-55f0-a37f-eb7d17353fd4))
+    (uuid 4dbbc765-feba-5c3e-9c0a-478b83999ebe))
   (label "ADD0"
     (at 104.14 35.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 3a52a437-b234-5d00-8236-93610dfe1236))
+    (uuid 948fec81-078e-5bf9-bf46-9e5d51ee0b1b))
   (label "ADD1"
     (at 104.14 38.1 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 5e875fc5-6228-5607-a383-6e311c5cba51))
+    (uuid d1036297-855e-5066-9392-cd775a31446b))
   (label "ADD2"
     (at 104.14 40.64 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 7f783b31-ea76-5ef9-a15d-1609e57b43b7))
+    (uuid ba98db9e-3110-5431-8c18-fb2acd6d2345))
   (label "ADD3"
     (at 104.14 43.18 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 79e3f02c-0994-5724-98b5-7c53191c42ed))
+    (uuid ed9ca1cb-8f1b-56e5-b2c8-2eac6fdf646e))
   (label "ADD4"
     (at 104.14 45.72 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid b783eeff-a78a-57bb-baf9-ef845fef87e6))
+    (uuid a849e304-4364-5601-8e2e-773a1df02f7a))
   (label "ADD5"
     (at 104.14 48.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid f112b1f4-c15f-5e79-aedf-839fdb1731a8))
+    (uuid 8c140409-9eae-5b83-80cc-47cb2c8a976f))
   (label "ADD6"
     (at 104.14 50.8 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 3f3b2454-55bd-5a75-8ed9-ed8a47c382b6))
+    (uuid a1b4e35a-004f-52d2-9180-8cbb471d9fb3))
   (label "ADD7"
     (at 104.14 53.34 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 41ab09c6-f3ed-50f6-8c1e-b07f02f6c7ac))
+    (uuid 8257833b-ce0c-5db7-9f01-62a4aa4ca6f6))
   (text "5. U3: ADDRESS BUS HI (ADD8-ADD15) [Yellow / 2.2k]"
     (exclude_from_sim no)
     (at 96.52 82.55 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid db7e4413-9c25-5f79-b5a6-422c0233ada0))
-  (label "LED_NOE"
-    (at 106.68 119.38 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid cfa3e2c6-c1ff-5761-a47d-d69a9aa47974))
+    (uuid 872a0dfc-9f3e-5532-b36b-e1640becaee6))
   (label "ADD8"
     (at 104.14 96.52 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid c4b0b005-8eb1-5b6b-97d7-1aa6f4f6011b))
+    (uuid 6f1238bc-0506-5dc3-b4dc-a970273e1aeb))
   (label "ADD9"
     (at 104.14 99.06 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2f49dcb7-5abd-5c3f-bb28-66d62a18f1d9))
+    (uuid bd4cc849-5556-5877-8268-80692ed175ed))
   (label "ADD10"
     (at 104.14 101.6 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 15ffdbf1-e404-5450-9e47-90fcffbad624))
+    (uuid 7ffde619-fd43-58af-bf8c-b962e5f89a42))
   (label "ADD11"
     (at 104.14 104.14 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ef71ebe2-a701-5627-b46c-649f2aec72fa))
+    (uuid 02ab75a0-edb0-5e25-bf62-a348c4271bf0))
   (label "ADD12"
     (at 104.14 106.68 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 3efd71ed-6136-5277-9f5f-f3cc838d2171))
+    (uuid 01e99722-f732-57c8-b790-f732f852b5ff))
   (label "ADD13"
     (at 104.14 109.22 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 9ae982a3-788a-55a6-98ff-5088a0be6054))
+    (uuid be86add3-640f-5d29-8ed0-4b57bb5ad28b))
   (label "ADD14"
     (at 104.14 111.76 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ed97e885-a25c-520d-a396-42282ada4440))
+    (uuid 2f25ae78-807d-54ae-a3a5-6be3b897b867))
   (label "ADD15"
     (at 104.14 114.3 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid b488e44f-f6cd-5921-b415-046c6556fa8c))
+    (uuid 72120cdd-24e9-5737-b3ae-65d794843ae8))
   (text "6. U5: MICROCODE CONTROL LO (CI-#EO) [Blue / 2.2k]"
     (exclude_from_sim no)
     (at 96.52 143.51 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 51561683-48c8-553e-923b-7ab4f8b3c08e))
-  (label "LED_NOE"
-    (at 106.68 180.34 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ca1ae4e5-83f1-5dc1-a431-5fc148214759))
+    (uuid 6e9a877c-8b12-5880-bf14-272c92020f52))
   (label "CI"
     (at 104.14 157.48 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 81522867-9729-51cd-b0f8-6b19130c9452))
+    (uuid 85d90244-dc82-5718-87e1-5c482aac393c))
   (label "CO"
     (at 104.14 160.02 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 59763319-145c-5bd5-8c4a-002c75cde22f))
+    (uuid 6a0f2b99-4a59-580f-9d95-267a24f1d7e1))
   (label "CEME"
     (at 104.14 162.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 53a9eea3-33e5-5820-b342-2b05662aadf6))
+    (uuid b13f101f-f54c-53de-b1f4-635192fbdb7b))
   (label "TR"
     (at 104.14 165.1 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid bedf7d87-87fe-572f-8b43-1df60f6008c6))
+    (uuid 734ccd4d-6f49-50d6-93c8-6e1ba95721c2))
   (label "#IC"
     (at 104.14 167.64 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 663a5213-353c-50c7-98b2-07a5ec183a58))
+    (uuid 66d9017e-db35-5fd9-84f9-ad6e1bb4667a))
   (label "EC"
     (at 104.14 170.18 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 0a3df0f6-bcc9-5271-82ea-e4655830e767))
+    (uuid 755d3a82-befb-5eae-b920-6618862537aa))
   (label "ES"
     (at 104.14 172.72 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 7a396212-0016-5409-aa5f-bde40363dec9))
+    (uuid 94a4ba34-1cf1-518f-95af-cb60a79b926c))
   (label "#EO"
     (at 104.14 175.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 02e55322-0ab9-52bd-9a27-4089a8fdd6dc))
+    (uuid 4923a66e-fb0c-51eb-8470-1d8a68603cd1))
   (text "7. U7: MICROCODE CONTROL HI (HI-#BO) [Blue / 2.2k]"
     (exclude_from_sim no)
     (at 96.52 204.47 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid fae7388c-257f-522a-8385-8a7a0e45ea6c))
-  (label "LED_NOE"
-    (at 106.68 241.3 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2545633c-657e-53d5-8445-942ce5bf75b9))
+    (uuid 0372a9d7-110c-5064-aba0-1b8a40e38b88))
   (label "HI"
     (at 104.14 218.44 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4852293d-d647-5707-a224-5207c49b93d9))
+    (uuid 81b3d330-cb75-5d25-9ea6-25aed79435bb))
   (label "MI"
     (at 104.14 220.98 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid d272d328-9292-5b6c-ab34-4e5a391c8ea2))
+    (uuid 1cebea67-e1dc-59fa-884e-eaecb58e2cf8))
   (label "RI"
     (at 104.14 223.52 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid bfc88f06-13b9-538a-ae33-3d35f5ea5219))
+    (uuid ebdd1e8d-3359-5dfc-9020-4853f8d5ee88))
   (label "#RO"
     (at 104.14 226.06 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid fe5822d5-3ddf-540d-8f18-b8fd8d8229de))
+    (uuid 2e9ab50d-996d-58a7-b113-fcc98cd77590))
   (label "#AI"
     (at 104.14 228.6 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 95780c0b-ce87-5440-aed2-a1d677a54f0b))
+    (uuid 7ba43258-9a75-5dce-8cd6-2aab90443919))
   (label "#AO"
     (at 104.14 231.14 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4f8e3d65-384f-53ee-8594-aed631a9e9d0))
+    (uuid bf4a530d-e517-54d7-b11d-0ca4b5a593c8))
   (label "#BI"
     (at 104.14 233.68 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e930fbc7-e8e4-5076-87ba-14f18814165d))
+    (uuid c9c4f6f2-198c-58bc-940a-2ad67df78287))
   (label "#BO"
     (at 104.14 236.22 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4d18835e-c5da-5f64-883d-e8f65cc21f8a))
+    (uuid 8582ffa4-4b7f-5c9d-a071-fa88580114ce))
   (text "8. U2: A REGISTER (A7-A0) [Red / 2.2k]"
     (exclude_from_sim no)
     (at 254 21.59 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid a72f46cf-98e2-5a8f-b60c-a4404f9d4d9a))
-  (label "LED_NOE"
-    (at 264.16 58.42 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e156231f-1c14-55ec-92ff-fa1d4ef8f0e2))
+    (uuid 31ef3c5b-788c-5aba-96d2-ce5dd440c08e))
   (label "A7"
     (at 261.62 35.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 5b0685e8-5899-5639-9856-9240db50d31a))
+    (uuid 87e18578-968b-5f3a-9242-1433f0aa14a4))
   (label "A6"
     (at 261.62 38.1 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 10d708d9-f49a-513c-9205-a99f995825bb))
+    (uuid d362093f-9450-563e-9cd5-1707309c5ae5))
   (label "A5"
     (at 261.62 40.64 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 040404fd-2fb5-5bcf-b076-83b4f07efcdc))
+    (uuid 5542b540-df0e-5e4a-a2a7-833643b834de))
   (label "A4"
     (at 261.62 43.18 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 42f8a442-cd82-59ae-bc90-9385bbd471c9))
+    (uuid 6e38654c-2f32-586d-98e8-9b6c8ca65bb7))
   (label "A3"
     (at 261.62 45.72 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4607ae0a-64ad-5de6-91a7-0cc5f3554d39))
+    (uuid b1cf5c0d-4751-59ca-91c7-af50309eef1e))
   (label "A2"
     (at 261.62 48.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid a80d0f71-ea84-5b6f-8c38-801954e72cc5))
+    (uuid 1a530688-a1b3-55e0-a22d-2d4a89178380))
   (label "A1"
     (at 261.62 50.8 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 92a47e22-211e-52ce-b037-05d825ad60e9))
+    (uuid 01d04f57-ec51-5318-a626-4c9d2c999702))
   (label "A0"
     (at 261.62 53.34 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 31cd7e1c-b0ee-5f02-aa27-dee7f86909fb))
+    (uuid 5caecd3f-f763-51a6-9830-4afee9f98e4a))
   (text "9. U4: 8-BIT DATA BUS (BUS7-BUS0) [Emerald Green / 10k]"
     (exclude_from_sim no)
     (at 254 78.74 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 6e19547a-4cb9-5d53-a3be-0e872af5b047))
-  (label "LED_NOE"
-    (at 264.16 115.57 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid a9cce632-a5dc-5693-b16c-4391f3e1ddce))
+    (uuid 58cfa0db-4047-5e67-aca0-3c6a3875db10))
   (label "BUS7"
     (at 261.62 92.71 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 7ab1ea62-9323-552d-b196-ab251c8b7c49))
+    (uuid 6cbbc781-ea58-5340-94f7-a68c3c86ddbc))
   (label "BUS6"
     (at 261.62 95.25 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid bb13370d-517d-5d40-94a0-672075a25f91))
+    (uuid 1d0bc601-15d2-5771-904c-44ba93bdc75a))
   (label "BUS5"
     (at 261.62 97.79 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ee8883a8-7662-5c5c-bab9-70cfb1eb5e67))
+    (uuid c4690128-472c-5ce5-bfbc-3e3c4922c2aa))
   (label "BUS4"
     (at 261.62 100.33 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e18ab344-cd8e-5645-8459-0ae5fc72ca59))
+    (uuid 47d71fb1-11bb-57b6-960f-c45c3b6f14f0))
   (label "BUS3"
     (at 261.62 102.87 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 53c07aa1-80bb-55c8-a841-7ebe8ef0a925))
+    (uuid 07a785a0-6dd3-5320-bc7d-00d3a9051fc2))
   (label "BUS2"
     (at 261.62 105.41 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e2d7f389-4272-5481-9374-cd0897cafb14))
+    (uuid b8cc28ab-35cb-5c97-9131-8d59374a553d))
   (label "BUS1"
     (at 261.62 107.95 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 0d1db3ad-bab8-5055-9dd1-b74050885731))
+    (uuid 682f75a2-e015-5002-8d93-feb4c121f912))
   (label "BUS0"
     (at 261.62 110.49 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ed758c67-d462-5965-8fd4-db671de8cb63))
+    (uuid 40a803b0-9b27-5766-90b1-1846f0a85cde))
   (text "10. U6: B REGISTER (B7-B0) [Red / 2.2k]"
     (exclude_from_sim no)
     (at 254 135.89 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 434185cc-599d-5ac5-8bac-c2f02d03c9dc))
-  (label "LED_NOE"
-    (at 264.16 172.72 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 9b5a00f8-cee7-5d5d-9dd4-74853528b002))
+    (uuid ce2510ed-f2d3-5d24-b9c8-b1a07a7eb0ea))
   (label "B7"
     (at 261.62 149.86 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 635c1935-5d1a-5f6c-9aaa-0b54a76b7bd8))
+    (uuid a7c9526d-fe22-5004-8f30-d35dcd5a8146))
   (label "B6"
     (at 261.62 152.4 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 904b83ec-a678-562a-b010-f6371c8ee024))
+    (uuid ec15309a-4f85-5107-9690-d4943b275a6d))
   (label "B5"
     (at 261.62 154.94 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 855821dd-9058-52c0-8399-c665e55930be))
+    (uuid 63ab92dc-5202-5b80-9a76-597307d39470))
   (label "B4"
     (at 261.62 157.48 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid c1e0ad39-220f-5cba-b95d-effe487cc7b7))
+    (uuid f7a44d23-0d8f-52bd-8105-429ee7f37159))
   (label "B3"
     (at 261.62 160.02 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2a827cea-a499-5fc8-9034-07a42eb4f87e))
+    (uuid cb60c091-e20f-5f11-8343-c34cbd56b697))
   (label "B2"
     (at 261.62 162.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid a7931b05-2011-59e8-8c54-1baef8eceed0))
+    (uuid 7522d022-f2cd-52c3-95d1-5cc78aaeb0a2))
   (label "B1"
     (at 261.62 165.1 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 145964a0-ddfd-5c5c-b37c-b24d5dd46ba4))
+    (uuid 3f036054-4475-5cd4-955b-9e13f89bcff6))
   (label "B0"
     (at 261.62 167.64 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 465b0c71-ac4d-5aad-b7a4-d0147018f3ad))
+    (uuid 38bc74a4-9ae3-5dea-88d8-815bc0eacffd))
   (text "11. U8: SYS / UART / CLK / FLAGS [10k Green, 2.2k Other]"
     (exclude_from_sim no)
     (at 254 193.04 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 20390463-55ef-5029-ab4f-6ab4e0553696))
-  (label "LED_NOE"
-    (at 264.16 229.87 0)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 99f178bb-a441-59a6-9af0-67ea7d4ce589))
+    (uuid 8b013ad1-45ff-50f9-b9ee-2cc5661ae790))
   (label "#RST"
     (at 261.62 207.01 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 50ec35ad-0878-5d4b-8fa5-d43056f65750))
+    (uuid fc08c498-d469-5904-8809-37d0624d3685))
   (label "TX"
     (at 261.62 209.55 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid fc49e519-fff0-56e8-80d8-04ac435103fc))
+    (uuid c8661402-a201-5b48-9b38-2937c896660f))
   (label "RX"
     (at 261.62 212.09 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 33cdc3ef-e225-5ad5-8d65-dc721985c87d))
+    (uuid a8a7786e-5d30-59c5-abbf-03cba862da61))
   (label "CLK"
     (at 261.62 214.63 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid fef5eed0-da84-59f8-9c29-b8ecabb65db3))
+    (uuid 72e34e5a-ceb8-56ee-a441-f7946f77980a))
   (label "FLC"
     (at 261.62 219.71 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 78f40fff-2772-5aee-aae8-df9daa3a9b67))
+    (uuid 7711db5d-cc3c-5374-9280-fde6dd9a7955))
   (label "FLN"
     (at 261.62 222.25 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 1283b8b7-9c0c-59d7-b6ba-9c6291740e3e))
+    (uuid 42ee71f4-e923-5627-a134-d8e8308078ac))
   (label "FLZ"
     (at 261.62 224.79 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid d16df397-d142-5a15-942b-54dda32139bf))
+    (uuid c13df836-134b-5269-85cf-7d9183fbdbf8))
   (symbol
     (lib_id "Connector_Generic:Conn_02x20_Odd_Even")
     (at 50.8 55.88 0)
@@ -4760,7 +4646,7 @@
     (property "SKiDL Tag" "h601"
       (at 50.8 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:360"
+    (property "SKiDL Line" "bravo_m6.py:357"
       (at 50.8 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4934,7 +4820,7 @@
     (property "SKiDL Tag" "h602"
       (at 50.8 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:375"
+    (property "SKiDL Line" "bravo_m6.py:372"
       (at 50.8 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5020,115 +4906,115 @@
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "H602") (unit 1)))))
   (symbol
     (lib_id "power:+5V")
-    (at 22.86 182.88 0)
+    (at 25.4 182.88 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 558858e7-3772-5001-a11c-9e6671a42560)
+    (uuid 2bd12e76-94fd-5e3f-b152-c4ff6d7f58ab)
     (property "Reference" "#PWR003"
-      (at 22.86 182.88 0)
+      (at 25.4 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
-      (at 22.86 179.07 0)
+      (at 25.4 179.07 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 22.86 182.88 0)
+      (at 25.4 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 22.86 182.88 0)
+      (at 25.4 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 22.86 182.88 0)
+      (at 25.4 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0c2678ad-a094-5edc-91fb-80c8fda77f7c))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR003") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
-    (at 17.78 182.88 0)
+    (at 20.32 182.88 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 86175937-0a7c-53eb-86a6-302163ad3aa0)
+    (uuid a751af85-c0ab-5b4e-b243-b2771dc3764a)
     (property "Reference" "#FLG01"
-      (at 17.78 182.88 0)
+      (at 20.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "PWR_FLAG"
-      (at 17.78 182.88 0)
+      (at 20.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Footprint" ""
-      (at 17.78 182.88 0)
+      (at 20.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 17.78 182.88 0)
+      (at 20.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 17.78 182.88 0)
+      (at 20.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ad658e84-4c58-5762-83f1-fa735d589da7))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#FLG01") (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 22.86 223.52 0)
+    (at 25.4 223.52 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b81df75d-09e6-52a3-8459-0907a0905fe7)
+    (uuid 030cbb65-370b-563f-80dd-c6ab151e8a31)
     (property "Reference" "#PWR004"
-      (at 22.86 223.52 0)
+      (at 25.4 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
-      (at 22.86 227.33 0)
+      (at 25.4 227.33 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 22.86 223.52 0)
+      (at 25.4 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 22.86 223.52 0)
+      (at 25.4 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 22.86 223.52 0)
+      (at 25.4 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid bcbe856f-2bfc-5f8c-a1b5-66ebc4b63c93))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR004") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
-    (at 17.78 223.52 0)
+    (at 20.32 223.52 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d7ce5a5b-f8fe-568f-ac79-da8fe8f623fb)
+    (uuid a2c8f9d8-3b2e-5007-afdf-de1a481c6df5)
     (property "Reference" "#FLG02"
-      (at 17.78 223.52 0)
+      (at 20.32 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "PWR_FLAG"
-      (at 17.78 223.52 0)
+      (at 20.32 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Footprint" ""
-      (at 17.78 223.52 0)
+      (at 20.32 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 17.78 223.52 0)
+      (at 20.32 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 17.78 223.52 0)
+      (at 20.32 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 17e5f562-de84-549a-b9d7-f6392dfac2c7))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#FLG02") (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 27.94 203.2 0)
+    (at 35.56 203.2 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -5136,40 +5022,40 @@
     (dnp no)
     (uuid 285f5e67-d637-50ea-8231-0597ff6793f1)
     (property "Reference" "C9"
-      (at 31.75 200.66 0)
+      (at 39.37 200.66 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "47uF"
-      (at 31.75 205.74 0)
+      (at 39.37 205.74 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "CL31A476MPHNNNE"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C96123"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "47uF"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Local +5V bulk at H601 LH.1/LH.2 power entry"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "c9"
-      (at 27.94 203.2 0)
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:493"
-      (at 27.94 203.2 0)
+    (property "SKiDL Line" "bravo_m6.py:490"
+      (at 35.56 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0cce06a8-cad5-578d-83ff-4456e3247354))
@@ -5178,7 +5064,7 @@
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "C9") (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 40.64 203.2 0)
+    (at 50.8 203.2 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -5186,40 +5072,40 @@
     (dnp no)
     (uuid 9897c340-0293-52cc-8f03-a604a6e0f780)
     (property "Reference" "C10"
-      (at 44.45 200.66 0)
+      (at 54.61 200.66 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "47uF"
-      (at 44.45 205.74 0)
+      (at 54.61 205.74 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "CL31A476MPHNNNE"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C96123"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "47uF"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Local +5V bulk on RH side above U2"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "c10"
-      (at 40.64 203.2 0)
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:493"
-      (at 40.64 203.2 0)
+    (property "SKiDL Line" "bravo_m6.py:490"
+      (at 50.8 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f4e18cd4-895d-5ea8-9af2-87bde7166378))
@@ -5228,7 +5114,7 @@
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "C10") (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 55.88 193.04 0)
+    (at 68.58 193.04 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -5236,40 +5122,40 @@
     (dnp no)
     (uuid db3e42cc-0685-553c-ae1a-1dd28d63b3f3)
     (property "Reference" "R54"
-      (at 59.69 191.77 0)
+      (at 72.39 191.77 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "2.2k"
-      (at 59.69 194.31 0)
+      (at 72.39 194.31 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "0603WAF2201T5E"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C4190"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "2.2k"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Series resistor for D64 (+5V)"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "r54"
-      (at 55.88 193.04 0)
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
-      (at 55.88 193.04 0)
+    (property "SKiDL Line" "bravo_m6.py:524"
+      (at 68.58 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b9eacebe-c8a4-5f46-a34f-4ebfeb8d2aac))
@@ -5278,7 +5164,7 @@
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "R54") (unit 1)))))
   (symbol
     (lib_id "Device:LED")
-    (at 55.88 210.82 90)
+    (at 68.58 210.82 90)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -5286,194 +5172,46 @@
     (dnp no)
     (uuid 646ef13b-8535-5a41-a6ed-65f0db8da2b6)
     (property "Reference" "D64"
-      (at 59.69 209.55 270)
+      (at 72.39 209.55 270)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "LED_White"
-      (at 59.69 212.09 270)
+      (at 72.39 212.09 270)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "LED_SMD:LED_0805_2012Metric"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Light emitting diode"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "KT-0805W"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C34499"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "+5V"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "White 0805 LED for +5V (direct)"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "d64"
-      (at 55.88 210.82 0)
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
-      (at 55.88 210.82 0)
+    (property "SKiDL Line" "bravo_m6.py:534"
+      (at 68.58 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 8d3eb7e9-f6ae-5e37-aa43-f6a18135a352))
     (pin "2"
       (uuid 660130b4-e8bf-51e0-9314-cae9de87e328))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "D64") (unit 1)))))
-  (symbol
-    (lib_id "Jumper:SolderJumper_2_Open")
-    (at 76.2 190.5 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom no)
-    (on_board yes)
-    (dnp yes)
-    (uuid 332f0e91-a4a7-5909-9625-9167b2ff58b1)
-    (property "Reference" "JP1"
-      (at 76.2 186.69 0)
-      (effects (font (size 1.27 1.27))))
-    (property "Value" "OE_BLANK"
-      (at 76.2 194.31 0)
-      (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" ""
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Solder Jumper, 2-pole, open"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "DNP"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Silkscreen" "JP1"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "DNP B.Cu /OE blanking jumper: OPEN=ON, BRIDGE=BLANK"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "jp1"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:532"
-      (at 76.2 190.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1"
-      (uuid 6d44ee05-0fbe-5b1a-9072-472490320aa4))
-    (pin "2"
-      (uuid 1ca430c6-5d98-5c51-bbec-f404431e86df))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "JP1") (unit 1)))))
-  (symbol
-    (lib_id "power:+5V")
-    (at 81.28 182.88 0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board no)
-    (dnp no)
-    (uuid 1dc1bb51-ec34-59da-82d8-2a328fb6966c)
-    (property "Reference" "#PWR005"
-      (at 81.28 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Value" "+5V"
-      (at 81.28 179.07 0)
-      (effects (font (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 81.28 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" ""
-      (at 81.28 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" ""
-      (at 81.28 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1"
-      (uuid b61278ca-c94b-5eee-8dcc-8c92be35ee62))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR005") (unit 1)))))
-  (symbol
-    (lib_id "Device:R")
-    (at 71.12 210.82 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid eff7448c-422e-56f3-bcd7-aea068011daa)
-    (property "Reference" "R65"
-      (at 74.93 209.55 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "10k"
-      (at 74.93 212.09 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" ""
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "0603WAF1002T5E"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C25804"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Basic"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Silkscreen" "10k"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "LED_NOE pull-down to GND (all 63 signal LEDs ON by default)"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "r65"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:520"
-      (at 71.12 210.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1"
-      (uuid 0206773a-1e28-50db-b1ae-cc804e8ff692))
-    (pin "2"
-      (uuid 797ec832-668c-5b03-933f-e590a75d3cae))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "R65") (unit 1)))))
-  (symbol
-    (lib_id "power:GND")
-    (at 71.12 223.52 0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board no)
-    (dnp no)
-    (uuid 6cf4c34b-1b4f-5eeb-a3bc-e9be1c56c35c)
-    (property "Reference" "#PWR006"
-      (at 71.12 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Value" "GND"
-      (at 71.12 227.33 0)
-      (effects (font (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 71.12 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" ""
-      (at 71.12 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" ""
-      (at 71.12 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1"
-      (uuid 1c48363b-2cb7-5a0f-9b93-f57f2f168671))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR006") (unit 1)))))
   (symbol
     (lib_id "Mechanical:MountingHole")
     (at 25.4 254 0)
@@ -5504,7 +5242,7 @@
     (property "SKiDL Tag" "mh1"
       (at 25.4 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:399"
+    (property "SKiDL Line" "bravo_m6.py:396"
       (at 25.4 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH1") (unit 1)))))
@@ -5538,7 +5276,7 @@
     (property "SKiDL Tag" "fid1"
       (at 25.4 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:413"
+    (property "SKiDL Line" "bravo_m6.py:410"
       (at 25.4 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID1") (unit 1)))))
@@ -5572,7 +5310,7 @@
     (property "SKiDL Tag" "mh2"
       (at 43.18 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:399"
+    (property "SKiDL Line" "bravo_m6.py:396"
       (at 43.18 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH2") (unit 1)))))
@@ -5606,7 +5344,7 @@
     (property "SKiDL Tag" "fid2"
       (at 43.18 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:413"
+    (property "SKiDL Line" "bravo_m6.py:410"
       (at 43.18 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID2") (unit 1)))))
@@ -5640,7 +5378,7 @@
     (property "SKiDL Tag" "mh3"
       (at 60.96 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:399"
+    (property "SKiDL Line" "bravo_m6.py:396"
       (at 60.96 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH3") (unit 1)))))
@@ -5674,7 +5412,7 @@
     (property "SKiDL Tag" "fid3"
       (at 60.96 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:413"
+    (property "SKiDL Line" "bravo_m6.py:410"
       (at 60.96 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID3") (unit 1)))))
@@ -5708,7 +5446,7 @@
     (property "SKiDL Tag" "mh4"
       (at 78.74 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:399"
+    (property "SKiDL Line" "bravo_m6.py:396"
       (at 78.74 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "MH4") (unit 1)))))
@@ -5742,7 +5480,7 @@
     (property "SKiDL Tag" "fid4"
       (at 78.74 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:413"
+    (property "SKiDL Line" "bravo_m6.py:410"
       (at 78.74 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "FID4") (unit 1)))))
@@ -5788,7 +5526,7 @@
     (property "SKiDL Tag" "u1"
       (at 127 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 127 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5840,8 +5578,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f3ffb5ae-dbb2-5e61-812d-7a4c2e768062)
-    (property "Reference" "#PWR007"
+    (uuid cbd115e0-292e-5ebf-9fd3-97295ab0ef4e)
+    (property "Reference" "#PWR005"
       (at 127 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -5857,8 +5595,8 @@
       (at 127 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 5b8f733e-6561-5280-971a-baf0b987826d))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR007") (unit 1)))))
+      (uuid b61278ca-c94b-5eee-8dcc-8c92be35ee62))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR005") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 127 68.58 0)
@@ -5867,8 +5605,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f6ebbf5b-7dc1-5e50-8265-f7c1ef08a9ff)
-    (property "Reference" "#PWR008"
+    (uuid 076dd307-67f7-5a3a-8477-e2994b19d469)
+    (property "Reference" "#PWR006"
       (at 127 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5884,8 +5622,8 @@
       (at 127 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 42b89111-0e0e-583c-b800-99f866d93188))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR008") (unit 1)))))
+      (uuid 1c48363b-2cb7-5a0f-9b93-f57f2f168671))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR006") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 101.6 63.5 0)
@@ -5928,7 +5666,7 @@
     (property "SKiDL Tag" "c1"
       (at 101.6 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 101.6 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5944,8 +5682,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 65486aad-38ed-57d6-8489-7b97bf047e0f)
-    (property "Reference" "#PWR009"
+    (uuid 2113d4c5-f08c-5e85-8281-8ec1dca12eac)
+    (property "Reference" "#PWR007"
       (at 101.6 59.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -5961,8 +5699,8 @@
       (at 101.6 59.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR009") (unit 1)))))
+      (uuid 5b8f733e-6561-5280-971a-baf0b987826d))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR007") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 101.6 67.31 0)
@@ -5971,8 +5709,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6c25d78c-b67c-5a65-939c-1e76e433b511)
-    (property "Reference" "#PWR010"
+    (uuid 4397087f-b12b-59d0-80f1-5835faf43b0f)
+    (property "Reference" "#PWR008"
       (at 101.6 67.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5988,8 +5726,8 @@
       (at 101.6 67.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR010") (unit 1)))))
+      (uuid 42b89111-0e0e-583c-b800-99f866d93188))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR008") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 172.72 27.94 90)
@@ -6032,7 +5770,7 @@
     (property "SKiDL Tag" "r34"
       (at 172.72 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6082,7 +5820,7 @@
     (property "SKiDL Tag" "d44"
       (at 190.5 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6132,7 +5870,7 @@
     (property "SKiDL Tag" "r33"
       (at 172.72 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6182,7 +5920,7 @@
     (property "SKiDL Tag" "d43"
       (at 190.5 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6232,7 +5970,7 @@
     (property "SKiDL Tag" "r32"
       (at 172.72 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6282,7 +6020,7 @@
     (property "SKiDL Tag" "d42"
       (at 190.5 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6332,7 +6070,7 @@
     (property "SKiDL Tag" "r31"
       (at 172.72 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6382,7 +6120,7 @@
     (property "SKiDL Tag" "d41"
       (at 190.5 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6432,7 +6170,7 @@
     (property "SKiDL Tag" "r30"
       (at 172.72 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6482,7 +6220,7 @@
     (property "SKiDL Tag" "d40"
       (at 190.5 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6532,7 +6270,7 @@
     (property "SKiDL Tag" "r29"
       (at 172.72 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6582,7 +6320,7 @@
     (property "SKiDL Tag" "d39"
       (at 190.5 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6632,7 +6370,7 @@
     (property "SKiDL Tag" "r28"
       (at 172.72 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6682,7 +6420,7 @@
     (property "SKiDL Tag" "d38"
       (at 190.5 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6732,7 +6470,7 @@
     (property "SKiDL Tag" "r27"
       (at 172.72 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6782,7 +6520,7 @@
     (property "SKiDL Tag" "d37"
       (at 190.5 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6798,8 +6536,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 12771046-adae-567a-a9a5-f61c795b1ec1)
-    (property "Reference" "#PWR011"
+    (uuid 95b61778-688d-569f-8b2c-c2a992f0b8cd)
+    (property "Reference" "#PWR009"
       (at 228.6 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6815,8 +6553,8 @@
       (at 228.6 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR011") (unit 1)))))
+      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR009") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 127 109.22 0)
@@ -6859,7 +6597,7 @@
     (property "SKiDL Tag" "u3"
       (at 127 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 127 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6911,8 +6649,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 70e2d8b5-99ae-514c-a1cc-da6c47af496d)
-    (property "Reference" "#PWR012"
+    (uuid b3ca1baf-d087-527b-89fc-23bb2e40f0f3)
+    (property "Reference" "#PWR010"
       (at 127 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -6928,8 +6666,8 @@
       (at 127 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR012") (unit 1)))))
+      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR010") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 127 129.54 0)
@@ -6938,8 +6676,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4efd211c-68d9-5f99-9f4e-83af60e1e0c2)
-    (property "Reference" "#PWR013"
+    (uuid 92d67227-c629-5191-ab0b-3dcc125b4d45)
+    (property "Reference" "#PWR011"
       (at 127 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6955,8 +6693,8 @@
       (at 127 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR013") (unit 1)))))
+      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR011") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 101.6 124.46 0)
@@ -6999,7 +6737,7 @@
     (property "SKiDL Tag" "c3"
       (at 101.6 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 101.6 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7015,8 +6753,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d1fc25c8-f1f3-50e9-8093-902928accb99)
-    (property "Reference" "#PWR014"
+    (uuid 1198ae36-0b89-5cd9-9aac-5819039f8106)
+    (property "Reference" "#PWR012"
       (at 101.6 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -7032,8 +6770,8 @@
       (at 101.6 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR014") (unit 1)))))
+      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR012") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 101.6 128.27 0)
@@ -7042,8 +6780,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e792b494-8a37-5aa3-b545-5917cadb4dd1)
-    (property "Reference" "#PWR015"
+    (uuid 78d14eed-920f-5283-bbc0-e9f902bde34f)
+    (property "Reference" "#PWR013"
       (at 101.6 128.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7059,8 +6797,8 @@
       (at 101.6 128.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR015") (unit 1)))))
+      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR013") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 172.72 88.9 90)
@@ -7103,7 +6841,7 @@
     (property "SKiDL Tag" "r26"
       (at 172.72 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7153,7 +6891,7 @@
     (property "SKiDL Tag" "d36"
       (at 190.5 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7203,7 +6941,7 @@
     (property "SKiDL Tag" "r25"
       (at 172.72 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7253,7 +6991,7 @@
     (property "SKiDL Tag" "d35"
       (at 190.5 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7303,7 +7041,7 @@
     (property "SKiDL Tag" "r24"
       (at 172.72 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7353,7 +7091,7 @@
     (property "SKiDL Tag" "d34"
       (at 190.5 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7403,7 +7141,7 @@
     (property "SKiDL Tag" "r23"
       (at 172.72 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7453,7 +7191,7 @@
     (property "SKiDL Tag" "d33"
       (at 190.5 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7503,7 +7241,7 @@
     (property "SKiDL Tag" "r22"
       (at 172.72 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7553,7 +7291,7 @@
     (property "SKiDL Tag" "d32"
       (at 190.5 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7603,7 +7341,7 @@
     (property "SKiDL Tag" "r21"
       (at 172.72 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7653,7 +7391,7 @@
     (property "SKiDL Tag" "d31"
       (at 190.5 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7703,7 +7441,7 @@
     (property "SKiDL Tag" "r20"
       (at 172.72 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7753,7 +7491,7 @@
     (property "SKiDL Tag" "d30"
       (at 190.5 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7803,7 +7541,7 @@
     (property "SKiDL Tag" "r19"
       (at 172.72 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7853,7 +7591,7 @@
     (property "SKiDL Tag" "d29"
       (at 190.5 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7869,8 +7607,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4eaf8ab2-1d25-540c-9111-dd94d7e6b683)
-    (property "Reference" "#PWR016"
+    (uuid 0bce0fe4-a1d1-5ec5-8010-9cc859215275)
+    (property "Reference" "#PWR014"
       (at 228.6 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7886,8 +7624,8 @@
       (at 228.6 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR016") (unit 1)))))
+      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR014") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 127 170.18 0)
@@ -7930,7 +7668,7 @@
     (property "SKiDL Tag" "u5"
       (at 127 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 127 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7982,8 +7720,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b1335fe2-b54c-5954-bd0d-4b34eb7c3f35)
-    (property "Reference" "#PWR017"
+    (uuid bf8898d7-7e08-52b5-a273-7c220612c85d)
+    (property "Reference" "#PWR015"
       (at 127 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -7999,8 +7737,8 @@
       (at 127 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR017") (unit 1)))))
+      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR015") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 127 190.5 0)
@@ -8009,8 +7747,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1f61f80e-1633-5fae-9010-6046a0b75850)
-    (property "Reference" "#PWR018"
+    (uuid 7f12aa62-86bd-5da1-a50e-4994ef478ed3)
+    (property "Reference" "#PWR016"
       (at 127 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8026,8 +7764,8 @@
       (at 127 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR018") (unit 1)))))
+      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR016") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 101.6 185.42 0)
@@ -8070,7 +7808,7 @@
     (property "SKiDL Tag" "c5"
       (at 101.6 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 101.6 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8086,8 +7824,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5de36234-f7f5-5f62-bf3a-7d7abb441a7e)
-    (property "Reference" "#PWR019"
+    (uuid 6a8b1041-2af9-520e-b84f-65eacefae056)
+    (property "Reference" "#PWR017"
       (at 101.6 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -8103,8 +7841,8 @@
       (at 101.6 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR019") (unit 1)))))
+      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR017") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 101.6 189.23 0)
@@ -8113,8 +7851,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 9b2a7366-884f-5367-beb1-e812f49e69fd)
-    (property "Reference" "#PWR020"
+    (uuid 1c806c90-5470-5336-85a3-1174c9b64286)
+    (property "Reference" "#PWR018"
       (at 101.6 189.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8130,8 +7868,8 @@
       (at 101.6 189.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR020") (unit 1)))))
+      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR018") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 172.72 149.86 90)
@@ -8174,7 +7912,7 @@
     (property "SKiDL Tag" "r38"
       (at 172.72 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8224,7 +7962,7 @@
     (property "SKiDL Tag" "d48"
       (at 190.5 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8274,7 +8012,7 @@
     (property "SKiDL Tag" "r39"
       (at 172.72 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8324,7 +8062,7 @@
     (property "SKiDL Tag" "d49"
       (at 190.5 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8374,7 +8112,7 @@
     (property "SKiDL Tag" "r40"
       (at 172.72 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8424,7 +8162,7 @@
     (property "SKiDL Tag" "d50"
       (at 190.5 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8474,7 +8212,7 @@
     (property "SKiDL Tag" "r41"
       (at 172.72 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8524,7 +8262,7 @@
     (property "SKiDL Tag" "d51"
       (at 190.5 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8575,7 +8313,7 @@
     (property "SKiDL Tag" "d57"
       (at 172.72 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8625,7 +8363,7 @@
     (property "SKiDL Tag" "r47"
       (at 190.5 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8675,7 +8413,7 @@
     (property "SKiDL Tag" "r42"
       (at 172.72 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8725,7 +8463,7 @@
     (property "SKiDL Tag" "d52"
       (at 190.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8775,7 +8513,7 @@
     (property "SKiDL Tag" "r43"
       (at 172.72 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8825,7 +8563,7 @@
     (property "SKiDL Tag" "d53"
       (at 190.5 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8876,7 +8614,7 @@
     (property "SKiDL Tag" "d58"
       (at 172.72 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8926,7 +8664,7 @@
     (property "SKiDL Tag" "r48"
       (at 190.5 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8942,8 +8680,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 082334d8-4ec2-5d9c-9ca7-0c85159c6f72)
-    (property "Reference" "#PWR021"
+    (uuid 0de9dc9f-0e81-5dce-be75-1beb199b5b9b)
+    (property "Reference" "#PWR019"
       (at 228.6 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8959,8 +8697,8 @@
       (at 228.6 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR021") (unit 1)))))
+      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR019") (unit 1)))))
   (symbol
     (lib_id "power:+5V")
     (at 236.22 167.64 0)
@@ -8969,8 +8707,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d6fc4abf-4675-5457-b0bf-0598d1658ad8)
-    (property "Reference" "#PWR022"
+    (uuid 431abe7a-62a1-5cfd-91b2-82334e3634d8)
+    (property "Reference" "#PWR020"
       (at 236.22 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -8986,8 +8724,8 @@
       (at 236.22 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR022") (unit 1)))))
+      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR020") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 127 231.14 0)
@@ -9030,7 +8768,7 @@
     (property "SKiDL Tag" "u7"
       (at 127 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 127 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9082,8 +8820,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5e570a42-5b26-5097-9edd-b3ac7d046c94)
-    (property "Reference" "#PWR023"
+    (uuid 2e8e9f50-fe0b-5ac7-86b1-7612d87fc82e)
+    (property "Reference" "#PWR021"
       (at 127 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -9099,8 +8837,8 @@
       (at 127 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR023") (unit 1)))))
+      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR021") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 127 251.46 0)
@@ -9109,8 +8847,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 08b3f6d5-532f-5821-aca0-a546fac123e6)
-    (property "Reference" "#PWR024"
+    (uuid 3598649b-3c02-504c-95cd-ed1156aa98cd)
+    (property "Reference" "#PWR022"
       (at 127 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9126,8 +8864,8 @@
       (at 127 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR024") (unit 1)))))
+      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR022") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 101.6 246.38 0)
@@ -9170,7 +8908,7 @@
     (property "SKiDL Tag" "c7"
       (at 101.6 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 101.6 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9186,8 +8924,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b9239043-80b3-5e6a-a32e-de6f6569b724)
-    (property "Reference" "#PWR025"
+    (uuid d9ffb862-e4db-57c4-8b70-6dd8a3b71f12)
+    (property "Reference" "#PWR023"
       (at 101.6 242.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -9203,8 +8941,8 @@
       (at 101.6 242.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR025") (unit 1)))))
+      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR023") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 101.6 250.19 0)
@@ -9213,8 +8951,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid ae3707b0-d99c-5f2b-b50a-f57379401c6b)
-    (property "Reference" "#PWR026"
+    (uuid e02406f1-f024-5abc-b44c-16d9f9fd35d7)
+    (property "Reference" "#PWR024"
       (at 101.6 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9230,8 +8968,8 @@
       (at 101.6 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR026") (unit 1)))))
+      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR024") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 172.72 210.82 90)
@@ -9274,7 +9012,7 @@
     (property "SKiDL Tag" "r44"
       (at 172.72 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9324,7 +9062,7 @@
     (property "SKiDL Tag" "d54"
       (at 190.5 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9374,7 +9112,7 @@
     (property "SKiDL Tag" "r45"
       (at 172.72 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9424,7 +9162,7 @@
     (property "SKiDL Tag" "d55"
       (at 190.5 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9474,7 +9212,7 @@
     (property "SKiDL Tag" "r46"
       (at 172.72 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 172.72 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9524,7 +9262,7 @@
     (property "SKiDL Tag" "d56"
       (at 190.5 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 190.5 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9575,7 +9313,7 @@
     (property "SKiDL Tag" "d59"
       (at 172.72 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9625,7 +9363,7 @@
     (property "SKiDL Tag" "r49"
       (at 190.5 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9676,7 +9414,7 @@
     (property "SKiDL Tag" "d60"
       (at 172.72 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9726,7 +9464,7 @@
     (property "SKiDL Tag" "r50"
       (at 190.5 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9777,7 +9515,7 @@
     (property "SKiDL Tag" "d61"
       (at 172.72 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9827,7 +9565,7 @@
     (property "SKiDL Tag" "r51"
       (at 190.5 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9878,7 +9616,7 @@
     (property "SKiDL Tag" "d62"
       (at 172.72 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9928,7 +9666,7 @@
     (property "SKiDL Tag" "r52"
       (at 190.5 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9979,7 +9717,7 @@
     (property "SKiDL Tag" "d63"
       (at 172.72 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 172.72 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10029,7 +9767,7 @@
     (property "SKiDL Tag" "r53"
       (at 190.5 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 190.5 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10045,8 +9783,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c4fd5c79-dfdb-5e2c-839a-7061cf84d7c0)
-    (property "Reference" "#PWR027"
+    (uuid ba896558-a537-55d1-81be-c588b3adf7b9)
+    (property "Reference" "#PWR025"
       (at 228.6 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10062,8 +9800,8 @@
       (at 228.6 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bce83719-9c10-55c2-8310-98689c287243))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR027") (unit 1)))))
+      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR025") (unit 1)))))
   (symbol
     (lib_id "power:+5V")
     (at 236.22 223.52 0)
@@ -10072,8 +9810,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid bd94d69d-2a51-5368-94ac-c9750b86edc3)
-    (property "Reference" "#PWR028"
+    (uuid 79137e5e-e935-597a-868e-ffd46c6a9211)
+    (property "Reference" "#PWR026"
       (at 236.22 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -10089,8 +9827,8 @@
       (at 236.22 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR028") (unit 1)))))
+      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR026") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 284.48 48.26 0)
@@ -10133,7 +9871,7 @@
     (property "SKiDL Tag" "u2"
       (at 284.48 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 284.48 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10185,8 +9923,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid cea63410-c09d-5fb7-b8be-f42a957c1a11)
-    (property "Reference" "#PWR029"
+    (uuid fc5a2df7-ea34-5fa6-9328-96a765925b85)
+    (property "Reference" "#PWR027"
       (at 284.48 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -10202,8 +9940,8 @@
       (at 284.48 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8b163376-88be-522f-9572-39d7d309c379))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR029") (unit 1)))))
+      (uuid bce83719-9c10-55c2-8310-98689c287243))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR027") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 284.48 68.58 0)
@@ -10212,8 +9950,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid cf05f0a4-cec6-570f-9e02-96108230e341)
-    (property "Reference" "#PWR030"
+    (uuid 94e203d2-f9d9-58cb-bfe8-9cf1162aa742)
+    (property "Reference" "#PWR028"
       (at 284.48 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10229,8 +9967,8 @@
       (at 284.48 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR030") (unit 1)))))
+      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR028") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 259.08 63.5 0)
@@ -10273,7 +10011,7 @@
     (property "SKiDL Tag" "c2"
       (at 259.08 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 259.08 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10289,8 +10027,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4059da41-a835-5ee0-9330-7079c3bf5afa)
-    (property "Reference" "#PWR031"
+    (uuid 18d65d5a-496b-5433-be4b-4eeaa2dbe782)
+    (property "Reference" "#PWR029"
       (at 259.08 59.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -10306,8 +10044,8 @@
       (at 259.08 59.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR031") (unit 1)))))
+      (uuid 8b163376-88be-522f-9572-39d7d309c379))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR029") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 259.08 67.31 0)
@@ -10316,8 +10054,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1111f8ba-1ec2-5508-8403-f49c1569d679)
-    (property "Reference" "#PWR032"
+    (uuid d6f9f9c2-0528-5536-9c79-28e7725361b8)
+    (property "Reference" "#PWR030"
       (at 259.08 67.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10333,8 +10071,8 @@
       (at 259.08 67.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR032") (unit 1)))))
+      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR030") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 330.2 27.94 90)
@@ -10377,7 +10115,7 @@
     (property "SKiDL Tag" "r1"
       (at 330.2 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10427,7 +10165,7 @@
     (property "SKiDL Tag" "d1"
       (at 347.98 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10477,7 +10215,7 @@
     (property "SKiDL Tag" "r2"
       (at 330.2 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10527,7 +10265,7 @@
     (property "SKiDL Tag" "d2"
       (at 347.98 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10577,7 +10315,7 @@
     (property "SKiDL Tag" "r3"
       (at 330.2 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10627,7 +10365,7 @@
     (property "SKiDL Tag" "d3"
       (at 347.98 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10677,7 +10415,7 @@
     (property "SKiDL Tag" "r4"
       (at 330.2 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10727,7 +10465,7 @@
     (property "SKiDL Tag" "d4"
       (at 347.98 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10777,7 +10515,7 @@
     (property "SKiDL Tag" "r5"
       (at 330.2 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10827,7 +10565,7 @@
     (property "SKiDL Tag" "d5"
       (at 347.98 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10877,7 +10615,7 @@
     (property "SKiDL Tag" "r6"
       (at 330.2 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10927,7 +10665,7 @@
     (property "SKiDL Tag" "d6"
       (at 347.98 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10977,7 +10715,7 @@
     (property "SKiDL Tag" "r7"
       (at 330.2 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11027,7 +10765,7 @@
     (property "SKiDL Tag" "d7"
       (at 347.98 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11077,7 +10815,7 @@
     (property "SKiDL Tag" "r8"
       (at 330.2 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11127,7 +10865,7 @@
     (property "SKiDL Tag" "d8"
       (at 347.98 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11143,8 +10881,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 77248aee-5b0c-5be7-aef0-abb62f02929c)
-    (property "Reference" "#PWR033"
+    (uuid 664f452a-b8d3-5b14-82cf-84bd42d662f8)
+    (property "Reference" "#PWR031"
       (at 386.08 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11160,8 +10898,8 @@
       (at 386.08 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR033") (unit 1)))))
+      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR031") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 284.48 105.41 0)
@@ -11204,7 +10942,7 @@
     (property "SKiDL Tag" "u4"
       (at 284.48 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 284.48 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11256,8 +10994,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c124d347-f49d-54a0-b7e6-adc8a2e17908)
-    (property "Reference" "#PWR034"
+    (uuid 55626ec8-d4cf-5cfe-b71d-b8877248cea7)
+    (property "Reference" "#PWR032"
       (at 284.48 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -11273,8 +11011,8 @@
       (at 284.48 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR034") (unit 1)))))
+      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR032") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 284.48 125.73 0)
@@ -11283,8 +11021,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6211407f-754f-5614-8bc7-97ae864a8815)
-    (property "Reference" "#PWR035"
+    (uuid 3f536a60-98bf-57ea-b1db-d2c66b0e7b78)
+    (property "Reference" "#PWR033"
       (at 284.48 125.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11300,8 +11038,8 @@
       (at 284.48 125.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR035") (unit 1)))))
+      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR033") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 259.08 120.65 0)
@@ -11344,7 +11082,7 @@
     (property "SKiDL Tag" "c4"
       (at 259.08 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 259.08 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11360,8 +11098,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c683ba69-11ea-5f9a-aefc-93695ad10f98)
-    (property "Reference" "#PWR036"
+    (uuid 163c8826-8e78-5f55-9293-0b39f3d0a7b4)
+    (property "Reference" "#PWR034"
       (at 259.08 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -11377,8 +11115,8 @@
       (at 259.08 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR036") (unit 1)))))
+      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR034") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 259.08 124.46 0)
@@ -11387,8 +11125,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5f33a6cc-f9dc-5506-a655-49ac5df0b242)
-    (property "Reference" "#PWR037"
+    (uuid 661a0d0f-c775-5b49-ac89-ba3705c617e2)
+    (property "Reference" "#PWR035"
       (at 259.08 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11404,8 +11142,8 @@
       (at 259.08 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR037") (unit 1)))))
+      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR035") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 330.2 85.09 90)
@@ -11448,7 +11186,7 @@
     (property "SKiDL Tag" "r55"
       (at 330.2 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11498,7 +11236,7 @@
     (property "SKiDL Tag" "d19"
       (at 347.98 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 85.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11548,7 +11286,7 @@
     (property "SKiDL Tag" "r56"
       (at 330.2 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11598,7 +11336,7 @@
     (property "SKiDL Tag" "d20"
       (at 347.98 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11648,7 +11386,7 @@
     (property "SKiDL Tag" "r57"
       (at 330.2 95.25 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 95.25 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11698,7 +11436,7 @@
     (property "SKiDL Tag" "d21"
       (at 347.98 95.25 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 95.25 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11748,7 +11486,7 @@
     (property "SKiDL Tag" "r58"
       (at 330.2 100.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 100.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11798,7 +11536,7 @@
     (property "SKiDL Tag" "d22"
       (at 347.98 100.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 100.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11848,7 +11586,7 @@
     (property "SKiDL Tag" "r59"
       (at 330.2 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11898,7 +11636,7 @@
     (property "SKiDL Tag" "d23"
       (at 347.98 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11948,7 +11686,7 @@
     (property "SKiDL Tag" "r60"
       (at 330.2 110.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 110.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11998,7 +11736,7 @@
     (property "SKiDL Tag" "d24"
       (at 347.98 110.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 110.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12048,7 +11786,7 @@
     (property "SKiDL Tag" "r61"
       (at 330.2 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12098,7 +11836,7 @@
     (property "SKiDL Tag" "d25"
       (at 347.98 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12148,7 +11886,7 @@
     (property "SKiDL Tag" "r62"
       (at 330.2 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12198,7 +11936,7 @@
     (property "SKiDL Tag" "d26"
       (at 347.98 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12214,8 +11952,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4c15f510-eae8-57ae-8962-2b7613f7a610)
-    (property "Reference" "#PWR038"
+    (uuid dcd1aaa9-2196-5ef6-be59-f663daff9479)
+    (property "Reference" "#PWR036"
       (at 386.08 123.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12231,8 +11969,8 @@
       (at 386.08 123.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR038") (unit 1)))))
+      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR036") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 284.48 162.56 0)
@@ -12275,7 +12013,7 @@
     (property "SKiDL Tag" "u6"
       (at 284.48 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 284.48 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12327,8 +12065,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid be0afe5a-acdd-55f3-9bae-63733ef22b27)
-    (property "Reference" "#PWR039"
+    (uuid 4adbff49-a1b1-5371-8119-6a1912ec3b1f)
+    (property "Reference" "#PWR037"
       (at 284.48 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -12344,8 +12082,8 @@
       (at 284.48 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR039") (unit 1)))))
+      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR037") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 284.48 182.88 0)
@@ -12354,8 +12092,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 0957ecaf-af51-5e49-b932-a2de88cc3469)
-    (property "Reference" "#PWR040"
+    (uuid 311f3b8d-b862-5bfe-92ac-cf68fabc88cd)
+    (property "Reference" "#PWR038"
       (at 284.48 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12371,8 +12109,8 @@
       (at 284.48 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR040") (unit 1)))))
+      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR038") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 259.08 177.8 0)
@@ -12415,7 +12153,7 @@
     (property "SKiDL Tag" "c6"
       (at 259.08 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 259.08 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12431,8 +12169,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3f3343c6-f50f-5f17-9c85-ffb0a2189049)
-    (property "Reference" "#PWR041"
+    (uuid a30c58cc-b513-5391-a6e1-a37c9780b0f0)
+    (property "Reference" "#PWR039"
       (at 259.08 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -12448,8 +12186,8 @@
       (at 259.08 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR041") (unit 1)))))
+      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR039") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 259.08 181.61 0)
@@ -12458,8 +12196,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5c503ef0-ec94-5dc4-b2fa-4d7c56be4b77)
-    (property "Reference" "#PWR042"
+    (uuid ce5a172d-657e-58d9-874d-7327c1879827)
+    (property "Reference" "#PWR040"
       (at 259.08 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12475,8 +12213,8 @@
       (at 259.08 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR042") (unit 1)))))
+      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR040") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 330.2 142.24 90)
@@ -12519,7 +12257,7 @@
     (property "SKiDL Tag" "r9"
       (at 330.2 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12569,7 +12307,7 @@
     (property "SKiDL Tag" "d9"
       (at 347.98 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12619,7 +12357,7 @@
     (property "SKiDL Tag" "r10"
       (at 330.2 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12669,7 +12407,7 @@
     (property "SKiDL Tag" "d10"
       (at 347.98 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12719,7 +12457,7 @@
     (property "SKiDL Tag" "r11"
       (at 330.2 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12769,7 +12507,7 @@
     (property "SKiDL Tag" "d11"
       (at 347.98 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12819,7 +12557,7 @@
     (property "SKiDL Tag" "r12"
       (at 330.2 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12869,7 +12607,7 @@
     (property "SKiDL Tag" "d12"
       (at 347.98 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12919,7 +12657,7 @@
     (property "SKiDL Tag" "r13"
       (at 330.2 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -12969,7 +12707,7 @@
     (property "SKiDL Tag" "d13"
       (at 347.98 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13019,7 +12757,7 @@
     (property "SKiDL Tag" "r14"
       (at 330.2 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13069,7 +12807,7 @@
     (property "SKiDL Tag" "d14"
       (at 347.98 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13119,7 +12857,7 @@
     (property "SKiDL Tag" "r15"
       (at 330.2 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13169,7 +12907,7 @@
     (property "SKiDL Tag" "d15"
       (at 347.98 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13219,7 +12957,7 @@
     (property "SKiDL Tag" "r16"
       (at 330.2 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13269,7 +13007,7 @@
     (property "SKiDL Tag" "d16"
       (at 347.98 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13285,8 +13023,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid bd659de0-8d28-51ae-bcce-711bcbbe589c)
-    (property "Reference" "#PWR043"
+    (uuid 46f5f327-e8cd-5366-86ff-266a776e7868)
+    (property "Reference" "#PWR041"
       (at 386.08 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13302,8 +13040,8 @@
       (at 386.08 180.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR043") (unit 1)))))
+      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR041") (unit 1)))))
   (symbol
     (lib_id "74xx:74AHCT541")
     (at 284.48 219.71 0)
@@ -13346,7 +13084,7 @@
     (property "SKiDL Tag" "u8"
       (at 284.48 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:445"
+    (property "SKiDL Line" "bravo_m6.py:442"
       (at 284.48 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13398,8 +13136,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3b6378d4-0996-5b8a-98fe-f34d3750373c)
-    (property "Reference" "#PWR044"
+    (uuid 5a98dbd3-4c3c-5434-9784-02f0917d7499)
+    (property "Reference" "#PWR042"
       (at 284.48 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -13415,8 +13153,8 @@
       (at 284.48 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR044") (unit 1)))))
+      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR042") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 284.48 240.03 0)
@@ -13425,8 +13163,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 9b66b77c-fa55-5731-acff-22d2c5842ef3)
-    (property "Reference" "#PWR045"
+    (uuid 59d8d330-9ac0-519d-acb4-29bb137fcedc)
+    (property "Reference" "#PWR043"
       (at 284.48 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13442,8 +13180,8 @@
       (at 284.48 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR045") (unit 1)))))
+      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR043") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 259.08 234.95 0)
@@ -13486,7 +13224,7 @@
     (property "SKiDL Tag" "c8"
       (at 259.08 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:476"
+    (property "SKiDL Line" "bravo_m6.py:473"
       (at 259.08 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13502,8 +13240,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f7c845dc-ae47-5763-9802-8bcea536403c)
-    (property "Reference" "#PWR046"
+    (uuid b23c420b-c8a3-5ded-a27f-8ae24619c63b)
+    (property "Reference" "#PWR044"
       (at 259.08 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -13519,8 +13257,8 @@
       (at 259.08 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR046") (unit 1)))))
+      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR044") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 259.08 238.76 0)
@@ -13529,8 +13267,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e16ea3f1-55ed-5a21-8d37-f61db16a3acc)
-    (property "Reference" "#PWR047"
+    (uuid a507e578-60ea-53a8-b8fe-42e6632d395f)
+    (property "Reference" "#PWR045"
       (at 259.08 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13546,8 +13284,8 @@
       (at 259.08 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR047") (unit 1)))))
+      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR045") (unit 1)))))
   (symbol
     (lib_id "Device:LED")
     (at 330.2 199.39 0)
@@ -13591,7 +13329,7 @@
     (property "SKiDL Tag" "d18"
       (at 330.2 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 330.2 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13641,7 +13379,7 @@
     (property "SKiDL Tag" "r18"
       (at 347.98 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 347.98 199.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13692,7 +13430,7 @@
     (property "SKiDL Tag" "d46"
       (at 330.2 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 330.2 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13742,7 +13480,7 @@
     (property "SKiDL Tag" "r36"
       (at 347.98 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 347.98 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13793,7 +13531,7 @@
     (property "SKiDL Tag" "d28"
       (at 330.2 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 330.2 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13843,7 +13581,7 @@
     (property "SKiDL Tag" "r64"
       (at 347.98 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 347.98 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13893,7 +13631,7 @@
     (property "SKiDL Tag" "r37"
       (at 330.2 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13943,7 +13681,7 @@
     (property "SKiDL Tag" "d47"
       (at 347.98 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -13959,8 +13697,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 863f4baf-2382-54a0-8f28-54ea3ec25c5a)
-    (property "Reference" "#PWR048"
+    (uuid 771dd981-f734-5b70-a0b0-5cc3b24cf89c)
+    (property "Reference" "#PWR046"
       (at 259.08 217.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13976,8 +13714,8 @@
       (at 259.08 217.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR048") (unit 1)))))
+      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR046") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 330.2 224.79 90)
@@ -14020,7 +13758,7 @@
     (property "SKiDL Tag" "r63"
       (at 330.2 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14070,7 +13808,7 @@
     (property "SKiDL Tag" "d27"
       (at 347.98 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14120,7 +13858,7 @@
     (property "SKiDL Tag" "r17"
       (at 330.2 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14170,7 +13908,7 @@
     (property "SKiDL Tag" "d17"
       (at 347.98 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14220,7 +13958,7 @@
     (property "SKiDL Tag" "r35"
       (at 330.2 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:558"
+    (property "SKiDL Line" "bravo_m6.py:524"
       (at 330.2 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14270,7 +14008,7 @@
     (property "SKiDL Tag" "d45"
       (at 347.98 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "bravo_m6.py:568"
+    (property "SKiDL Line" "bravo_m6.py:534"
       (at 347.98 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -14286,8 +14024,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid db20699d-1751-5edf-828b-00f2f7d61bb7)
-    (property "Reference" "#PWR049"
+    (uuid 0ee1f558-dc63-570b-b36c-729462b9531f)
+    (property "Reference" "#PWR047"
       (at 386.08 237.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -14303,8 +14041,8 @@
       (at 386.08 237.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 0f8470eb-673b-5d7b-9957-19da490b0d69))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR049") (unit 1)))))
+      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR047") (unit 1)))))
   (symbol
     (lib_id "power:+5V")
     (at 393.7 196.85 0)
@@ -14313,8 +14051,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 344f2184-18cb-5651-88d7-c7c186cb2342)
-    (property "Reference" "#PWR050"
+    (uuid e7651315-b24b-50a6-ad93-fd2d8b292b6d)
+    (property "Reference" "#PWR048"
       (at 393.7 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+5V"
@@ -14330,8 +14068,8 @@
       (at 393.7 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c22d500-f691-5649-8696-9e3675b8f841))
-    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR050") (unit 1)))))
+      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
+    (instances (project "" (path "/f3dd225a-0815-577d-990e-c0093c74ca84" (reference "#PWR048") (unit 1)))))
   (sheet_instances
     (path "/" (page "1")))
   (embedded_fonts no))

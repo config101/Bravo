@@ -81,9 +81,9 @@ def _place_headers_zone(b: sb.SchematicBuilder) -> None:
 
 
 def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
-    """Place +5V/GND PWR_FLAGs, bulk caps C9/C10, direct +5V LED, and /OE blanking."""
+    """Place +5V/GND PWR_FLAGs, bulk caps C9/C10, and direct +5V LED."""
     b.section_box(
-        "2. POWER RAIL, /OE BLANKING & DIRECT +5V LED",
+        "2. POWER RAIL & DIRECT +5V LED",
         15.24,
         170.18,
         88.90,
@@ -93,13 +93,13 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     # +5V rail bar (Y = 182.88) and GND rail bar (Y = 223.52)
     y_5v = 182.88
     y_gnd = 223.52
-    b.wire((22.86, y_5v), (55.88, y_5v))
-    b.wire((22.86, y_gnd), (55.88, y_gnd))
-    b.power("+5V", 22.86, y_5v, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
-    b.power("GND", 22.86, y_gnd, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
+    b.wire((25.40, y_5v), (68.58, y_5v))
+    b.wire((25.40, y_gnd), (68.58, y_gnd))
+    b.power("+5V", 25.40, y_5v, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
+    b.power("GND", 25.40, y_gnd, pwr_flag=True, pwr_flag_offset=(-5.08, 0.0))
 
     # Bulk caps C9, C10 across +5V and GND
-    for ref, cx in (("C9", 27.94), ("C10", 40.64)):
+    for ref, cx in (("C9", 35.56), ("C10", 50.80)):
         b.place(
             ref,
             cx,
@@ -115,14 +115,14 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     # Direct Always-ON +5V White LED: +5V -> R54 (2.2k) -> D64 (LED_White) -> GND
     b.place(
         "R54",
-        55.88,
+        68.58,
         193.04,
         ref_offset=(3.81, -1.27),
         val_offset=(3.81, 1.27),
     )
     b.place(
         "D64",
-        55.88,
+        68.58,
         210.82,
         angle=90,
         ref_offset=(3.81, -1.27),
@@ -135,37 +135,6 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     b.wire((r1x, r1y), (r1x, y_5v))
     b.wire((r2x, r2y), (da_x, da_y))
     b.wire((dk_x, dk_y), (dk_x, y_gnd))
-
-    # Global /OE blanking: JP1 (DNP, +5V <-> LED_NOE) + R65 (10k, LED_NOE <-> GND)
-    b.place(
-        "JP1",
-        76.20,
-        190.50,
-        angle=0,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    j1x, j1y = b.pin("JP1", 1)  # Left (LED_NOE)
-    j2x, j2y = b.pin("JP1", 2)  # Right (+5V)
-    b.wire((j2x, j2y), (j2x, y_5v))
-    b.power("+5V", j2x, y_5v)
-
-    b.place(
-        "R65",
-        71.12,
-        210.82,
-        ref_offset=(3.81, -1.27),
-        val_offset=(3.81, 1.27),
-    )
-    r65_1x, r65_1y = b.pin("R65", 1)
-    r65_2x, r65_2y = b.pin("R65", 2)
-    b.wire((j1x, j1y), (r65_1x, r65_1y))
-    b.wire((r65_1x, 200.66), (83.82, 200.66))
-    b.label("LED_NOE", 83.82, 200.66, justify="right bottom")
-    b.wire((r65_2x, r65_2y), (r65_2x, y_gnd))
-    b.power("GND", r65_2x, y_gnd)
 
 
 def _place_mechanical_zone(b: sb.SchematicBuilder) -> None:
@@ -241,13 +210,12 @@ def _place_buffer_stage(
     b.power("+5V", c1x, c1y)
     b.power("GND", c2x, c2y)
 
-    # /OE1 (pin 1) -> LED_NOE; /OE2 (pin 19) routed cleanly down to IC GND (pin 10)
+    # /OE1 (pin 1) and /OE2 (pin 19) tied directly to IC GND (pin 10)
     g1x, g1y = b.pin(ic_ref, 1)
     g2x, g2y = b.pin(ic_ref, 19)
-    b.wire((g1x, g1y), (_snap(g1x - 7.62), g1y))
-    b.label("LED_NOE", _snap(g1x - 7.62), g1y, justify="left bottom")
-    x_g2 = _snap(g2x - 2.54)
-    b.wire((g2x, g2y), (x_g2, g2y), (x_g2, gnd_y), (gnd_x, gnd_y))
+    x_oe = _snap(g2x - 2.54)
+    b.wire((g1x, g1y), (x_oe, g1y), (x_oe, gnd_y), (gnd_x, gnd_y))
+    b.wire((g2x, g2y), (x_oe, g2y))
 
     # 8 channels: A1..A8 (pins 2..9) -> Y1..Y8 (pins 18..11)
     channels = BUFFER_CHANNELS[ic_ref]
@@ -432,8 +400,8 @@ def generate_m6_schematic(
         rev="1.0",
         company="Bravo Project",
         comments={
-            1: "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (147 F.Cu SMD Placements)",
-            2: "Drop-In Bravo V1.0 M6 Replacement; Global /OE Blanking via B.Cu JP1 (DNP)",
+            1: "64x 0805 LEDs + 8x SN74AHCT541PWR Octal Buffers (146 F.Cu SMD Placements)",
+            2: "Drop-In Bravo V1.0 M6 Replacement; All Buffer /OE Pins Tied to GND",
         },
     )
 
