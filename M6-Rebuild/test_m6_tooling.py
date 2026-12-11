@@ -336,6 +336,37 @@ class TestLivePcbInvariants(unittest.TestCase):
             f"Expected 5x5 mm JLCPCB QR placeholder gr_rect on B.SilkS (found: {qr_rects})",
         )
 
+    def test_enig_stackup_and_imported_brutalist_panel_art(self) -> None:
+        self.assertIn(
+            '(copper_finish "ENIG")',
+            self.pcb_text,
+            "Expected ENIG copper finish in PCB stackup for F.Mask gold artwork",
+        )
+        f_silks_polys = len(
+            re.findall(
+                r'\(gr_poly\b.*?\(layer "F\.SilkS"\)',
+                self.pcb_text,
+                re.DOTALL,
+            )
+        )
+        f_mask_polys = len(
+            re.findall(
+                r'\(gr_poly\b.*?\(layer "F\.Mask"\)',
+                self.pcb_text,
+                re.DOTALL,
+            )
+        )
+        self.assertGreaterEqual(
+            f_silks_polys,
+            100,
+            f"Expected imported brutalist F.SilkS polygons, found {f_silks_polys}",
+        )
+        self.assertGreaterEqual(
+            f_mask_polys,
+            20,
+            f"Expected imported ENIG F.Mask polygons, found {f_mask_polys}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
