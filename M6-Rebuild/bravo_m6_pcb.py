@@ -59,6 +59,7 @@ CLEARANCE = 0.15
 EDGE_CLEARANCE = 0.40
 VIA_DIAM = 0.50
 VIA_DRILL = 0.30
+TRACE_FILLET_RADIUS_MM = 1.00
 
 TRUNK_WIDTH = 0.60
 BRANCH_WIDTH = 0.30
@@ -1371,6 +1372,18 @@ def _route_all_nets(
     _stitch_remaining_gnd_islands(
         board, router, gnd_net, extra_exclude_rects=enig_via_excludes
     )
+
+    # 11. Add 1.0 mm trace fillets (PCB_ARC) after all GND stitching vias are placed,
+    #     then refill GND zones cleanly around the curved arcs.
+    _fillet_board_tracks(
+        board,
+        footprints,
+        radius_mm=TRACE_FILLET_RADIUS_MM,
+        enig_rects=enig_rects,
+    )
+    board.BuildConnectivity()
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.BuildConnectivity()
     return clk_len, TRUNK_WIDTH
 
 
@@ -1385,6 +1398,648 @@ def _seg_dist_mm(
         else max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / l2))
     )
     return math.hypot(px - (x0 + t * dx), py - (y0 + t * dy))
+
+
+def _pt_arc_dist_mm(
+    px: float,
+    py: float,
+    cx: float,
+    cy: float,
+    r: float,
+    a1: float,
+    sweep: float,
+) -> float:
+    """Return exact Euclidean distance (mm) from point (px, py) to circular arc."""
+    ang = math.atan2(py - cy, px - cx)
+    two_pi = 2.0 * math.pi
+    if sweep >= 0.0:
+        if (ang - a1) % two_pi <= sweep:
+            return abs(math.hypot(px - cx, py - cy) - r)
+    else:
+        if (a1 - ang) % two_pi <= -sweep:
+            return abs(math.hypot(px - cx, py - cy) - r)
+    e1x, e1y = cx + r * math.cos(a1), cy + r * math.sin(a1)
+    e2x, e2y = cx + r * math.cos(a1 + sweep), cy + r * math.sin(a1 + sweep)
+    return min(math.hypot(px - e1x, py - e1y), math.hypot(px - e2x, py - e2y))
+
+
+def _sample_arc_points(
+    cx: float,
+    cy: float,
+    r: float,
+    a1: float,
+    sweep: float,
+    step_mm: float = 0.06,
+) -> list[tuple[float, float]]:
+    """Sample points along a circular arc from a1 through a1 + sweep."""
+    arc_len = abs(sweep) * r
+    n = max(4, math.ceil(arc_len / step_mm))
+    return [
+        (
+            cx + r * math.cos(a1 + sweep * (idx / n)),
+            cy + r * math.sin(a1 + sweep * (idx / n)),
+        )
+        for idx in range(n + 1)
+    ]
+
+
+def _arc_from_three_pts(
+    sx: float, sy: float, mx: float, my: float, ex: float, ey: float
+) -> tuple[float, float, float, float, float] | None:
+    """Recover (cx, cy, r, a1, sweep) from arc start, mid, and end points."""
+    d = 2.0 * (sx * (my - ey) + mx * (ey - sy) + ex * (sy - my))
+    if abs(d) < 1e-10:
+        return None
+    s2 = sx * sx + sy * sy
+    m2 = mx * mx + my * my
+    e2 = ex * ex + ey * ey
+    cx = (s2 * (my - ey) + m2 * (ey - sy) + e2 * (sy - my)) / d
+    cy = (s2 * (ex - mx) + m2 * (sx - ex) + e2 * (mx - sx)) / d
+    r = math.hypot(sx - cx, sy - cy)
+    if r < 1e-6:
+        return None
+    a1 = math.atan2(sy - cy, sx - cx)
+    am = math.atan2(my - cy, mx - cx)
+    dm = (am - a1 + math.pi) % (2.0 * math.pi) - math.pi
+    return cx, cy, r, a1, 2.0 * dm
+
+
+def _board_edge_dist_mm(px: float, py: float) -> float:
+    """Return signed distance (mm) inside rounded board outline (negative if outside)."""
+    # Distance to straight edges
+    dx_l = px - BOARD_X0
+    dx_r = BOARD_X1 - px
+    dy_t = py - BOARD_Y0
+    dy_b = BOARD_Y1 - py
+    # Check if inside any of the 4 corner squares of size CORNER_R
+    cx_min = BOARD_X0 + CORNER_R
+    cx_max = BOARD_X1 - CORNER_R
+    cy_min = BOARD_Y0 + CORNER_R
+    cy_max = BOARD_Y1 - CORNER_R
+    if (px < cx_min or px > cx_max) and (py < cy_min or py > cy_max):
+        cx = cx_min if px < cx_min else cx_max
+        cy = cy_min if py < cy_min else cy_max
+        return CORNER_R - math.hypot(px - cx, py - cy)
+    return min(dx_l, dx_r, dy_t, dy_b)
+
+
+def _fillet_board_tracks(
+    board: pcbnew.BOARD,
+    footprints: dict[str, pcbnew.FOOTPRINT],
+    radius_mm: float = TRACE_FILLET_RADIUS_MM,
+    *,
+    enig_rects: list[tuple[float, float, float, float]] | None = None,
+    min_radius_mm: float = 0.05,
+) -> tuple[int, int]:
+    """Replace sharp degree-2 trace corners with clearance-verified PCB_ARC fillets.
+
+    Runs multi-wave full-radius passes first so nested parallel buses (such as the
+    8-bit header buses) curve from inner lane to outer lane at the full target radius,
+    followed by an adaptive radius backoff pass for tight corners near pads/vias.
+    """
+    enig_rects = enig_rects or []
+    gnd_net = board.FindNet("GND")
+    gnd_code = gnd_net.GetNetCode() if gnd_net is not None else -1
+    clk_net = board.FindNet("CLK")
+    clk_code = clk_net.GetNetCode() if clk_net is not None else -1
+
+    # Collect static obstacles: pads, vias, mounting holes, fiducials
+    # Pads: (layer_mask, x0, y0, x1, y1, net_code, cx, cy, drill_r)
+    # layer_mask: 1=F.Cu, 2=B.Cu, 3=both
+    pad_obs: list[tuple[int, float, float, float, float, int, float, float, float]] = []
+    pinned_pts: list[tuple[int, int]] = []  # (x_nm, y_nm)
+    for ref, fp in footprints.items():
+        if ref.startswith(("MH", "FID")):
+            continue
+        for pad in fp.Pads():
+            pos = pad.GetPosition()
+            pinned_pts.append((pos.x, pos.y))
+            bb = pad.GetBoundingBox()
+            x0, y0 = pcbnew.ToMM(bb.GetX()), pcbnew.ToMM(bb.GetY())
+            x1 = pcbnew.ToMM(bb.GetRight())
+            y1 = pcbnew.ToMM(bb.GetBottom())
+            drill_r = pcbnew.ToMM(pad.GetDrillSize().x) * 0.5
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                lmask = 1 if pad.IsOnLayer(pcbnew.F_Cu) else 2
+            else:
+                lmask = 3
+            pad_obs.append(
+                (
+                    lmask,
+                    x0,
+                    y0,
+                    x1,
+                    y1,
+                    pad.GetNetCode(),
+                    pcbnew.ToMM(pos.x),
+                    pcbnew.ToMM(pos.y),
+                    drill_r,
+                )
+            )
+
+    via_obs: list[tuple[float, float, float, float, int]] = []
+    segs: dict[int, dict[str, object]] = {}
+    orig_tracks: list[pcbnew.PCB_TRACK] = []
+    next_id = 0
+
+    for item in list(board.GetTracks()):
+        if isinstance(item, pcbnew.PCB_VIA):
+            pos = item.GetPosition()
+            pinned_pts.append((pos.x, pos.y))
+            via_obs.append(
+                (
+                    pcbnew.ToMM(pos.x),
+                    pcbnew.ToMM(pos.y),
+                    pcbnew.ToMM(item.GetWidth(pcbnew.F_Cu)) * 0.5,
+                    pcbnew.ToMM(item.GetDrillValue()) * 0.5,
+                    item.GetNetCode(),
+                )
+            )
+        elif isinstance(item, pcbnew.PCB_ARC):
+            pinned_pts.append((item.GetStart().x, item.GetStart().y))
+            pinned_pts.append((item.GetEnd().x, item.GetEnd().y))
+        else:
+            orig_tracks.append(item)
+            s, e = item.GetStart(), item.GetEnd()
+            if s.x == e.x and s.y == e.y:
+                continue
+            segs[next_id] = {
+                "layer": item.GetLayer(),
+                "net": item.GetNet(),
+                "net_code": item.GetNetCode(),
+                "width_nm": item.GetWidth(),
+                "width_mm": pcbnew.ToMM(item.GetWidth()),
+                "p0": (s.x, s.y),
+                "p1": (e.x, e.y),
+                "p0_mm": (pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)),
+                "p1_mm": (pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)),
+            }
+            next_id += 1
+
+    # Mounting hole & fiducial static circles: (layer_mask, cx, cy, min_center_r)
+    mech_circles: list[tuple[int, float, float, float]] = []
+    for ref in ("MH1", "MH2", "MH3", "MH4"):
+        p = footprints[ref].GetPosition()
+        mech_circles.append((3, pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), 3.00 + 0.02))
+    for ref in ("FID1", "FID2", "FID3", "FID4"):
+        p = footprints[ref].GetPosition()
+        mech_circles.append(
+            (1, pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), 1.25 + CLEARANCE + 0.02)
+        )
+
+    # Spatial grid (2.0 mm cells) for fast pinned-point and obstacle lookup
+    pinned_buckets: set[tuple[int, int]] = set()
+    for px_nm, py_nm in pinned_pts:
+        bx, by = round(px_nm / 20000), round(py_nm / 20000)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                pinned_buckets.add((bx + dx, by + dy))
+
+    def _is_pinned_pt(
+        pt_nm: tuple[int, int],
+        layer: int | None = None,
+        net_code: int | None = None,
+    ) -> bool:
+        px_nm, py_nm = pt_nm
+        if (round(px_nm / 20000), round(py_nm / 20000)) in pinned_buckets:
+            for ox, oy in pinned_pts:
+                if (
+                    abs(px_nm - ox) <= 20000
+                    and abs(py_nm - oy) <= 20000
+                    and math.hypot(px_nm - ox, py_nm - oy) <= 20000
+                ):
+                    return True
+        if layer is not None and net_code is not None:
+            px, py = pcbnew.ToMM(px_nm), pcbnew.ToMM(py_nm)
+            lbit = 1 if layer == pcbnew.F_Cu else 2
+            for lmask, x0, y0, x1, y1, pnet, _pcx, _pcy, _dr in pad_obs:
+                if (
+                    pnet == net_code
+                    and (lmask & lbit)
+                    and x0 - 0.05 <= px <= x1 + 0.05
+                    and y0 - 0.05 <= py <= y1 + 0.05
+                ):
+                    return True
+            for vx, vy, vr, _vdr, vnet in via_obs:
+                if vnet == net_code and math.hypot(px - vx, py - vy) <= vr + 0.05:
+                    return True
+        return False
+
+    # Committed arcs: (layer, net_code, width_mm, cx, cy, r, a1, sweep, net, width_nm, s_nm, m_nm, e_nm, bb)
+    arcs: list[
+        tuple[
+            int,
+            int,
+            float,
+            float,
+            float,
+            float,
+            float,
+            float,
+            pcbnew.NETINFO_ITEM,
+            int,
+            tuple[int, int],
+            tuple[int, int],
+            tuple[int, int],
+            tuple[float, float, float, float],
+        ]
+    ] = []
+
+    clr_margin = CLEARANCE + 0.02
+    hole_margin = 0.25 + 0.02
+    edge_margin = EDGE_CLEARANCE + 0.02
+    qr_x0, qr_y0, qr_x1, qr_y1 = QR_RECT_MM
+
+    def _arc_is_clear(
+        layer: int,
+        net_code: int,
+        width_mm: float,
+        cx: float,
+        cy: float,
+        r: float,
+        a1: float,
+        sweep: float,
+        skip_seg_ids: tuple[int, int],
+    ) -> bool:
+        hw = width_mm * 0.5
+        samples = _sample_arc_points(cx, cy, r, a1, sweep, step_mm=0.05)
+        ax0 = min(p[0] for p in samples)
+        ay0 = min(p[1] for p in samples)
+        ax1 = max(p[0] for p in samples)
+        ay1 = max(p[1] for p in samples)
+        lbit = 1 if layer == pcbnew.F_Cu else 2
+
+        # 1. Board outline & QR keepout & ENIG keepout
+        for px, py in samples:
+            if _board_edge_dist_mm(px, py) < edge_margin + hw:
+                return False
+            if layer == pcbnew.B_Cu:
+                dx = max(qr_x0 - px, 0.0, px - qr_x1)
+                dy = max(qr_y0 - py, 0.0, py - qr_y1)
+                if math.hypot(dx, dy) < 0.25 + hw:
+                    return False
+            if layer == pcbnew.F_Cu and net_code != gnd_code and enig_rects:
+                for bx0, by0, bx1, by1 in enig_rects:
+                    dx = max(bx0 - px, 0.0, px - bx1)
+                    dy = max(by0 - py, 0.0, py - by1)
+                    if math.hypot(dx, dy) < ENIG_CLEARANCE_MM + 0.02 + hw:
+                        return False
+
+        # 2. Mounting holes & fiducials
+        for lmask, mcx, mcy, mr in mech_circles:
+            if not (lmask & lbit):
+                continue
+            lim = mr + hw
+            if ax1 + lim < mcx or ax0 - lim > mcx or ay1 + lim < mcy or ay0 - lim > mcy:
+                continue
+            for px, py in samples:
+                if math.hypot(px - mcx, py - mcy) < lim:
+                    return False
+
+        # 3. Pads of other nets
+        pad_pad = hw + max(clr_margin, hole_margin)
+        for lmask, x0, y0, x1, y1, pnet, pcx, pcy, drill_r in pad_obs:
+            if pnet == net_code or not (lmask & lbit):
+                continue
+            if (
+                ax1 + pad_pad < x0
+                or ax0 - pad_pad > x1
+                or ay1 + pad_pad < y0
+                or ay0 - pad_pad > y1
+            ):
+                continue
+            c_lim = hw + clr_margin
+            h_lim = hw + hole_margin + drill_r if drill_r > 0.0 else 0.0
+            for px, py in samples:
+                dx = max(x0 - px, 0.0, px - x1)
+                dy = max(y0 - py, 0.0, py - y1)
+                if math.hypot(dx, dy) < c_lim:
+                    return False
+                if h_lim > 0.0 and math.hypot(px - pcx, py - pcy) < h_lim:
+                    return False
+
+        # 4. Vias of other nets
+        for vx, vy, vr, vdr, vnet in via_obs:
+            if vnet == net_code:
+                continue
+            lim = hw + max(vr + clr_margin, vdr + hole_margin)
+            if ax1 + lim < vx or ax0 - lim > vx or ay1 + lim < vy or ay0 - lim > vy:
+                continue
+            for px, py in samples:
+                if math.hypot(px - vx, py - vy) < lim:
+                    return False
+
+        # 5. Other-net straight segments on the same layer
+        skip_a, skip_b = skip_seg_ids
+        for sid, sdata in segs.items():
+            if sid == skip_a or sid == skip_b:
+                continue
+            if sdata["layer"] != layer or sdata["net_code"] == net_code:
+                continue
+            sx0, sy0 = sdata["p0_mm"]
+            sx1, sy1 = sdata["p1_mm"]
+            sw = float(sdata["width_mm"])
+            # Preserve CLK 3W halo clearance if either net is CLK
+            extra_clr = (
+                0.55
+                if (net_code == clk_code or sdata["net_code"] == clk_code)
+                and layer == pcbnew.F_Cu
+                else clr_margin
+            )
+            lim = hw + sw * 0.5 + extra_clr
+            if (
+                ax1 + lim < min(sx0, sx1)
+                or ax0 - lim > max(sx0, sx1)
+                or ay1 + lim < min(sy0, sy1)
+                or ay0 - lim > max(sy0, sy1)
+            ):
+                continue
+            for px, py in samples:
+                if _seg_dist_mm(px, py, sx0, sy0, sx1, sy1) < lim:
+                    return False
+
+        # 6. Other-net committed arcs on the same layer
+        for (
+            alayer,
+            anet,
+            aw,
+            acx,
+            acy,
+            ar,
+            aa1,
+            asweep,
+            _net_obj,
+            _wnm,
+            _snm,
+            _mnm,
+            _enm,
+            (abx0, aby0, abx1, aby1),
+        ) in arcs:
+            if alayer != layer or anet == net_code:
+                continue
+            extra_clr = (
+                0.55
+                if (net_code == clk_code or anet == clk_code) and layer == pcbnew.F_Cu
+                else clr_margin
+            )
+            lim = hw + aw * 0.5 + extra_clr
+            if (
+                ax1 + lim < abx0
+                or ax0 - lim > abx1
+                or ay1 + lim < aby0
+                or ay0 - lim > aby1
+            ):
+                continue
+            for px, py in samples:
+                if _pt_arc_dist_mm(px, py, acx, acy, ar, aa1, asweep) < lim:
+                    return False
+
+        return True
+
+    def _build_vertex_index() -> dict[tuple[int, int, tuple[int, int]], list[int]]:
+        vmap: dict[tuple[int, int, tuple[int, int]], list[int]] = {}
+        for sid, sdata in segs.items():
+            lyr = int(sdata["layer"])
+            nc = int(sdata["net_code"])
+            vmap.setdefault((lyr, nc, sdata["p0"]), []).append(sid)
+            vmap.setdefault((lyr, nc, sdata["p1"]), []).append(sid)
+        return vmap
+
+    def _try_fillet_corner(
+        v_nm: tuple[int, int],
+        sid1: int,
+        sid2: int,
+        vmap: dict[tuple[int, int, tuple[int, int]], list[int]],
+        arc_endpoints: set[tuple[int, int, tuple[int, int]]],
+        radii: tuple[float, ...],
+    ) -> float:
+        if sid1 not in segs or sid2 not in segs:
+            return 0.0
+        s1, s2 = segs[sid1], segs[sid2]
+        if s1["width_nm"] != s2["width_nm"]:
+            return 0.0
+        lyr = int(s1["layer"])
+        nc = int(s1["net_code"])
+        w_mm = float(s1["width_mm"])
+        w_nm = int(s1["width_nm"])
+        net_obj = s1["net"]
+
+        a_nm = s1["p1"] if s1["p0"] == v_nm else s1["p0"]
+        b_nm = s2["p1"] if s2["p0"] == v_nm else s2["p0"]
+        vx, vy = pcbnew.ToMM(v_nm[0]), pcbnew.ToMM(v_nm[1])
+        ax, ay = pcbnew.ToMM(a_nm[0]), pcbnew.ToMM(a_nm[1])
+        bx, by = pcbnew.ToMM(b_nm[0]), pcbnew.ToMM(b_nm[1])
+
+        l1 = math.hypot(ax - vx, ay - vy)
+        l2 = math.hypot(bx - vx, by - vy)
+        if l1 < 0.02 or l2 < 0.02:
+            return 0.0
+
+        u1x, u1y = (ax - vx) / l1, (ay - vy) / l1
+        u2x, u2y = (bx - vx) / l2, (by - vy) / l2
+        dot = max(-1.0, min(1.0, u1x * u2x + u1y * u2y))
+        theta = math.acos(dot)
+        if theta > math.radians(177.0) or theta < math.radians(20.0):
+            return 0.0
+        half = theta * 0.5
+        tan_half = math.tan(half)
+        sin_half = math.sin(half)
+
+        def _endpoint_is_corner(pt_nm: tuple[int, int]) -> bool:
+            if (lyr, nc, pt_nm) in arc_endpoints or _is_pinned_pt(pt_nm, lyr, nc):
+                return False
+            return len(vmap.get((lyr, nc, pt_nm), ())) == 2
+
+        avail1 = l1 * 0.495 if _endpoint_is_corner(a_nm) else l1
+        avail2 = l2 * 0.495 if _endpoint_is_corner(b_nm) else l2
+        max_t = min(avail1, avail2)
+        max_r = max_t * tan_half
+        if max_r < min_radius_mm:
+            return 0.0
+
+        bx_v, by_v = u1x + u2x, u1y + u2y
+        blen = math.hypot(bx_v, by_v)
+        if blen < 1e-9:
+            return 0.0
+        bx_v /= blen
+        by_v /= blen
+
+        for cand_r in radii:
+            r = min(cand_r, max_r)
+            if r < min_radius_mm:
+                continue
+            t = r / tan_half
+            t1x, t1y = vx + u1x * t, vy + u1y * t
+            t2x, t2y = vx + u2x * t, vy + u2y * t
+            cx = vx + bx_v * (r / sin_half)
+            cy = vy + by_v * (r / sin_half)
+            mx = cx - bx_v * r
+            my = cy - by_v * r
+
+            a1 = math.atan2(t1y - cy, t1x - cx)
+            am = math.atan2(my - cy, mx - cx)
+            dm = (am - a1 + math.pi) % (2.0 * math.pi) - math.pi
+            sweep = 2.0 * dm
+
+            if not _arc_is_clear(lyr, nc, w_mm, cx, cy, r, a1, sweep, (sid1, sid2)):
+                continue
+
+            # Snap tangent point to A/B if remaining straight stub is negligible
+            if math.hypot(t1x - ax, t1y - ay) < 0.005:
+                t1_nm = a_nm
+                del segs[sid1]
+            else:
+                t1_nm = (pcbnew.FromMM(t1x), pcbnew.FromMM(t1y))
+                t1_mm = (pcbnew.ToMM(t1_nm[0]), pcbnew.ToMM(t1_nm[1]))
+                if s1["p0"] == v_nm:
+                    s1["p0"] = t1_nm
+                    s1["p0_mm"] = t1_mm
+                else:
+                    s1["p1"] = t1_nm
+                    s1["p1_mm"] = t1_mm
+
+            if math.hypot(t2x - bx, t2y - by) < 0.005:
+                t2_nm = b_nm
+                del segs[sid2]
+            else:
+                t2_nm = (pcbnew.FromMM(t2x), pcbnew.FromMM(t2y))
+                t2_mm = (pcbnew.ToMM(t2_nm[0]), pcbnew.ToMM(t2_nm[1]))
+                if s2["p0"] == v_nm:
+                    s2["p0"] = t2_nm
+                    s2["p0_mm"] = t2_mm
+                else:
+                    s2["p1"] = t2_nm
+                    s2["p1_mm"] = t2_mm
+
+            m_nm = (pcbnew.FromMM(mx), pcbnew.FromMM(my))
+            samples = _sample_arc_points(cx, cy, r, a1, sweep, step_mm=0.10)
+            bb = (
+                min(p[0] for p in samples),
+                min(p[1] for p in samples),
+                max(p[0] for p in samples),
+                max(p[1] for p in samples),
+            )
+            arcs.append(
+                (
+                    lyr,
+                    nc,
+                    w_mm,
+                    cx,
+                    cy,
+                    r,
+                    a1,
+                    sweep,
+                    net_obj,
+                    w_nm,
+                    t1_nm,
+                    m_nm,
+                    t2_nm,
+                    bb,
+                )
+            )
+            arc_endpoints.add((lyr, nc, t1_nm))
+            arc_endpoints.add((lyr, nc, t2_nm))
+            return r
+
+        return 0.0
+
+    arc_endpoints: set[tuple[int, int, tuple[int, int]]] = set()
+    full_count = 0
+    backoff_count = 0
+
+    # Wave 1: Multi-pass full-radius filleting (peels nested parallel buses inside-out)
+    for _wave in range(12):
+        vmap = _build_vertex_index()
+        candidates: list[tuple[tuple[int, int], int, int]] = []
+        for (lyr, nc, v_nm), sids in vmap.items():
+            if len(sids) != 2:
+                continue
+            if (lyr, nc, v_nm) in arc_endpoints or _is_pinned_pt(v_nm, lyr, nc):
+                continue
+            candidates.append((v_nm, sids[0], sids[1]))
+        added = 0
+        for v_nm, sid1, sid2 in candidates:
+            used_r = _try_fillet_corner(
+                v_nm, sid1, sid2, vmap, arc_endpoints, (radius_mm,)
+            )
+            if used_r > 0.0:
+                added += 1
+                if used_r >= radius_mm - 1e-3:
+                    full_count += 1
+                else:
+                    backoff_count += 1
+        if added == 0:
+            break
+
+    # Wave 2: Adaptive backoff for remaining tight corners near pads/vias/edges
+    backoff_radii = tuple(
+        r
+        for r in (0.80, 0.65, 0.50, 0.40, 0.30, 0.22, 0.15, 0.10, 0.06)
+        if min_radius_mm <= r < radius_mm
+    )
+    for _wave in range(4):
+        vmap = _build_vertex_index()
+        candidates = []
+        for (lyr, nc, v_nm), sids in vmap.items():
+            if len(sids) != 2:
+                continue
+            if (lyr, nc, v_nm) in arc_endpoints or _is_pinned_pt(v_nm, lyr, nc):
+                continue
+            candidates.append((v_nm, sids[0], sids[1]))
+        added = 0
+        for v_nm, sid1, sid2 in candidates:
+            used_r = _try_fillet_corner(
+                v_nm, sid1, sid2, vmap, arc_endpoints, backoff_radii
+            )
+            if used_r > 0.0:
+                added += 1
+                backoff_count += 1
+        if added == 0:
+            break
+
+    # Commit modified straight segments and new PCB_ARC fillets back to board
+    for trk in orig_tracks:
+        board.Remove(trk)
+    for sdata in segs.values():
+        p0 = sdata["p0"]
+        p1 = sdata["p1"]
+        trk = pcbnew.PCB_TRACK(board)
+        trk.SetLayer(int(sdata["layer"]))
+        trk.SetNet(sdata["net"])
+        trk.SetWidth(int(sdata["width_nm"]))
+        trk.SetStart(pcbnew.VECTOR2I(p0[0], p0[1]))
+        trk.SetEnd(pcbnew.VECTOR2I(p1[0], p1[1]))
+        board.Add(trk)
+    for (
+        lyr,
+        _nc,
+        _w_mm,
+        _cx,
+        _cy,
+        _r,
+        _a1,
+        _sweep,
+        net_obj,
+        w_nm,
+        s_nm,
+        m_nm,
+        e_nm,
+        _bb,
+    ) in arcs:
+        arc = pcbnew.PCB_ARC(board)
+        arc.SetLayer(lyr)
+        arc.SetNet(net_obj)
+        arc.SetWidth(w_nm)
+        arc.SetStart(pcbnew.VECTOR2I(s_nm[0], s_nm[1]))
+        arc.SetMid(pcbnew.VECTOR2I(m_nm[0], m_nm[1]))
+        arc.SetEnd(pcbnew.VECTOR2I(e_nm[0], e_nm[1]))
+        board.Add(arc)
+
+    print(
+        f"  Applied {radius_mm:.2f} mm trace fillets: {len(arcs)} arcs "
+        f"({full_count} at full {radius_mm:.2f} mm, {backoff_count} adaptive)"
+    )
+    return full_count, backoff_count
 
 
 def _stitch_remaining_gnd_islands(
@@ -1879,8 +2534,26 @@ def _verify_enig_clearances(
             x0, y0 = pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)
             x1, y1 = pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)
             hw = pcbnew.ToMM(item.GetWidth()) * 0.5
+            arc_samples: list[tuple[float, float]] | None = None
+            if isinstance(item, pcbnew.PCB_ARC):
+                m = item.GetMid()
+                geom = _arc_from_three_pts(
+                    x0, y0, pcbnew.ToMM(m.x), pcbnew.ToMM(m.y), x1, y1
+                )
+                if geom is not None:
+                    arc_samples = _sample_arc_points(*geom, step_mm=0.08)
             for bi, (bx0, by0, bx1, by1) in enumerate(enig_rects):
-                clr = _seg_box_dist_mm(x0, y0, x1, y1, bx0, by0, bx1, by1) - hw
+                if arc_samples is not None:
+                    best = min(
+                        math.hypot(
+                            max(bx0 - px, 0.0, px - bx1),
+                            max(by0 - py, 0.0, py - by1),
+                        )
+                        for px, py in arc_samples
+                    )
+                    clr = best - hw
+                else:
+                    clr = _seg_box_dist_mm(x0, y0, x1, y1, bx0, by0, bx1, by1) - hw
                 min_trk_clr = min(min_trk_clr, clr)
                 if clr < min_clearance_mm - 1e-4:
                     trk_hits.append(

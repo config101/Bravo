@@ -367,6 +367,46 @@ class TestLivePcbInvariants(unittest.TestCase):
             f"Expected imported ENIG F.Mask polygons, found {f_mask_polys}",
         )
 
+    def test_trace_fillet_arcs_present(self) -> None:
+        arc_matches = re.findall(
+            r"\t\(arc\s+\(start\s+(-?[0-9.]+)\s+(-?[0-9.]+)\)\s+"
+            r"\(mid\s+(-?[0-9.]+)\s+(-?[0-9.]+)\)\s+"
+            r"\(end\s+(-?[0-9.]+)\s+(-?[0-9.]+)\)",
+            self.pcb_text,
+        )
+        self.assertGreaterEqual(
+            len(arc_matches),
+            500,
+            f"Expected filleted copper trace arcs in PCB, found {len(arc_matches)}",
+        )
+        full_1mm = 0
+        for sx, sy, mx, my, ex, ey in arc_matches:
+            x1, y1 = float(sx), float(sy)
+            x2, y2 = float(mx), float(my)
+            x3, y3 = float(ex), float(ey)
+            d = 2.0 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+            if abs(d) < 1e-9:
+                continue
+            cx = (
+                (x1 * x1 + y1 * y1) * (y2 - y3)
+                + (x2 * x2 + y2 * y2) * (y3 - y1)
+                + (x3 * x3 + y3 * y3) * (y1 - y2)
+            ) / d
+            cy = (
+                (x1 * x1 + y1 * y1) * (x3 - x2)
+                + (x2 * x2 + y2 * y2) * (x1 - x3)
+                + (x3 * x3 + y3 * y3) * (x2 - x1)
+            ) / d
+            r = math.hypot(x1 - cx, y1 - cy)
+            self.assertLessEqual(r, 1.02, f"Fillet arc radius exceeded 1.0mm: {r:.3f}")
+            if math.isclose(r, 1.0, abs_tol=0.02):
+                full_1mm += 1
+        self.assertGreaterEqual(
+            full_1mm,
+            250,
+            f"Expected >= 250 full 1.0mm fillet arcs, found {full_1mm}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
