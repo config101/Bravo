@@ -155,15 +155,15 @@ def _place_power_oe_zone(b: sb.SchematicBuilder) -> None:
     b.place(
         "R65",
         71.12,
-        208.28,
+        210.82,
         ref_offset=(3.81, -1.27),
         val_offset=(3.81, 1.27),
     )
     r65_1x, r65_1y = b.pin("R65", 1)
     r65_2x, r65_2y = b.pin("R65", 2)
     b.wire((j1x, j1y), (r65_1x, r65_1y))
-    b.wire((r65_1x, 198.12), (83.82, 198.12))
-    b.label("LED_NOE", 83.82, 198.12, justify="right bottom")
+    b.wire((r65_1x, 200.66), (83.82, 200.66))
+    b.label("LED_NOE", 83.82, 200.66, justify="right bottom")
     b.wire((r65_2x, r65_2y), (r65_2x, y_gnd))
     b.power("GND", r65_2x, y_gnd)
 
@@ -208,7 +208,7 @@ def _place_buffer_stage(
     b.section_box(title, x0, y0, x0 + box_w, y0 + box_h)
 
     ic_x = _snap(x0 + 33.02)
-    ic_y = _snap(y0 + 30.48, 2.54)
+    ic_y = _snap(y0 + 30.48, 1.27)
     b.place(
         ic_ref,
         ic_x,
@@ -226,7 +226,7 @@ def _place_buffer_stage(
 
     # Local 100nF decoupling capacitor in open bottom-left corner
     cap_x = _snap(x0 + 7.62)
-    cap_y = _snap(y0 + box_h - 8.89, 1.27)
+    cap_y = _snap(y0 + box_h - 10.16, 1.27)
     b.place(
         cap_ref,
         cap_x,
@@ -241,18 +241,18 @@ def _place_buffer_stage(
     b.power("+5V", c1x, c1y)
     b.power("GND", c2x, c2y)
 
-    # /OE1 (pin 1) -> LED_NOE, /OE2 (pin 19) -> GND
+    # /OE1 (pin 1) -> LED_NOE; /OE2 (pin 19) routed cleanly down to IC GND (pin 10)
     g1x, g1y = b.pin(ic_ref, 1)
     g2x, g2y = b.pin(ic_ref, 19)
     b.wire((g1x, g1y), (_snap(g1x - 7.62), g1y))
     b.label("LED_NOE", _snap(g1x - 7.62), g1y, justify="left bottom")
-    b.wire((g2x, g2y), (_snap(g2x - 2.54), g2y))
-    b.power("GND", _snap(g2x - 2.54), g2y)
+    x_g2 = _snap(g2x - 2.54)
+    b.wire((g2x, g2y), (x_g2, g2y), (x_g2, gnd_y), (gnd_x, gnd_y))
 
     # 8 channels: A1..A8 (pins 2..9) -> Y1..Y8 (pins 18..11)
     channels = BUFFER_CHANNELS[ic_ref]
     row_pitch = 5.08
-    row_y0 = _snap(y0 + 10.16, 2.54)
+    row_y0 = _snap(y0 + 10.16, 1.27)
     x_row_in = _snap(ic_x + 35.56)
     x_first_comp = _snap(x_row_in + 10.16)
     x_second_comp = _snap(x_row_in + 27.94)
@@ -280,9 +280,10 @@ def _place_buffer_stage(
         yx, yy = b.pin(ic_ref, out_pin)
 
         if sig_name is None:
-            # Grounded spare channel on U8: A5 -> GND, Y5 -> NC
-            b.wire((ax, ay), (_snap(ax - 2.54), ay))
-            b.power("GND", _snap(ax - 2.54), ay)
+            # Grounded spare channel on U8: A5 -> GND (clear of FLC/FLN), Y5 -> NC
+            x_spare = _snap(ax - 12.70)
+            b.wire((ax, ay), (x_spare, ay))
+            b.power("GND", x_spare, ay)
             b.no_connect((yx, yy))
             continue
 
@@ -307,10 +308,11 @@ def _place_buffer_stage(
                 x_first_comp,
                 ry,
                 angle=90,
-                ref_offset=(0.0, -2.54),
-                val_offset=(0.0, 2.54),
-                ref_justify="center",
-                hide_val=True,
+                ref_offset=(-0.635, -2.54),
+                val_offset=(0.635, -2.54),
+                ref_justify="right",
+                val_justify="left",
+                val_size=1.016,
             )
             b.place(
                 led_ref,
@@ -332,11 +334,13 @@ def _place_buffer_stage(
             gnd_taps.append(ry)
         else:
             # Sink: Y <- LED(K=p1 <- A=p2) <- R(p2 <- p1) <- +5V
+            # mirror="x" flips LED emission arrows upward to clear the row below.
             b.place(
                 led_ref,
                 x_first_comp,
                 ry,
                 angle=0,
+                mirror="x",
                 ref_offset=(0.0, -2.54),
                 val_offset=(0.0, 2.54),
                 ref_justify="center",
@@ -347,10 +351,11 @@ def _place_buffer_stage(
                 x_second_comp,
                 ry,
                 angle=270,
-                ref_offset=(0.0, -2.54),
-                val_offset=(0.0, 2.54),
-                ref_justify="center",
-                hide_val=True,
+                ref_offset=(-0.635, -2.54),
+                val_offset=(0.635, -2.54),
+                ref_justify="right",
+                val_justify="left",
+                val_size=1.016,
             )
             dk_x, dk_y = b.pin(led_ref, 1)
             da_x, da_y = b.pin(led_ref, 2)
@@ -361,10 +366,11 @@ def _place_buffer_stage(
             b.wire((r1x, r1y), (x_5v_bus, ry))
             v5_taps.append(ry)
 
-    # Vertical GND bus for source LEDs
+    # Vertical GND bus for source LEDs — always terminate below Row 8 so the
+    # GND symbol never straddles lower horizontal +5V sink wires.
     if gnd_taps:
         y_top = min(gnd_taps)
-        y_bot = _snap(max(gnd_taps) + 2.54)
+        y_bot = _snap(max(row_ys) + 2.54)
         b.wire((x_gnd_bus, y_top), (x_gnd_bus, y_bot))
         b.power("GND", x_gnd_bus, y_bot)
 
@@ -437,23 +443,28 @@ def generate_m6_schematic(
 
     # Column 1 (LH Buffers): U1, U3, U5, U7
     col1_specs = (
-        ("U1", "C1", "4. U1: ADDRESS BUS LO (ADD0-ADD7)", 17.78),
-        ("U3", "C3", "5. U3: ADDRESS BUS HI (ADD8-ADD15)", 78.74),
-        ("U5", "C5", "6. U5: MICROCODE CONTROL LO (CI-#EO)", 139.70),
-        ("U7", "C7", "7. U7: MICROCODE CONTROL HI (HI-#BO)", 200.66),
+        ("U1", "C1", "4. U1: ADDRESS BUS LO (ADD0-ADD7) [Yellow / 2.2k]", 17.78),
+        ("U3", "C3", "5. U3: ADDRESS BUS HI (ADD8-ADD15) [Yellow / 2.2k]", 78.74),
+        ("U5", "C5", "6. U5: MICROCODE CONTROL LO (CI-#EO) [Blue / 2.2k]", 139.70),
+        ("U7", "C7", "7. U7: MICROCODE CONTROL HI (HI-#BO) [Blue / 2.2k]", 200.66),
     )
     for ic_ref, cap_ref, title, y0 in col1_specs:
         _place_buffer_stage(b, ic_ref, cap_ref, title, 93.98, y0, 152.40, 55.88)
 
     # Column 2 (RH Buffers): U2, U4, U6, U8 (ends above title block at Y=243.84)
     col2_specs = (
-        ("U2", "C2", "8. U2: A REGISTER (A7-A0)", 17.78),
-        ("U4", "C4", "9. U4: 8-BIT DATA BUS (BUS7-BUS0)", 74.93),
-        ("U6", "C6", "10. U6: B REGISTER (B7-B0)", 132.08),
-        ("U8", "C8", "11. U8: SYS / UART / CLK / FLAGS", 189.23),
+        ("U2", "C2", "8. U2: A REGISTER (A7-A0) [Red / 2.2k]", 17.78),
+        ("U4", "C4", "9. U4: 8-BIT DATA BUS (BUS7-BUS0) [Emerald Green / 10k]", 74.93),
+        ("U6", "C6", "10. U6: B REGISTER (B7-B0) [Red / 2.2k]", 132.08),
+        (
+            "U8",
+            "C8",
+            "11. U8: SYS / UART / CLK / FLAGS [10k Green, 2.2k Other]",
+            189.23,
+        ),
     )
     for ic_ref, cap_ref, title, y0 in col2_specs:
-        _place_buffer_stage(b, ic_ref, cap_ref, title, 251.46, y0, 152.40, 54.61)
+        _place_buffer_stage(b, ic_ref, cap_ref, title, 251.46, y0, 152.40, 55.88)
 
     written = b.write(out_sch)
     if export_pdf:
