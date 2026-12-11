@@ -40,7 +40,7 @@ Schematic PDF: [`bravo_m7.pdf`](bravo_m7.pdf)
 
 ## Manual THT BOM (Hand-Solder After JLCPCB SMT Assembly)
 
-These 5 through-hole connectors are intentionally excluded from `production/bom.csv` and `production/cpl.csv`:
+These 5 through-hole connectors are intentionally excluded from `production/bom.csv` and `production/cpl.csv` (see [`docs/tht-bom.md`](docs/tht-bom.md) for LCSC part numbers, alternates, and 5-board ordering quantities):
 
 | Ref | Value / Function | Footprint | Qty | Notes |
 | :--- | :--- | :--- | :---: | :--- |
