@@ -22,7 +22,7 @@ IPC_OUT := $(OUT_DIR)/netlist.ipc
 
 IMAGES_DIR ?= docs/images
 IMAGE_FILES := $(IMAGES_DIR)/top-populated.png $(IMAGES_DIR)/top-unpopulated.png $(IMAGES_DIR)/bottom.png
-SILK_SCRIPT := ../.agents/skills/kicad-silkscreen-markup/scripts/silk_annotator.py
+SILK_SCRIPT := panel_art/audit_m6_panel_art.py
 KICAD_TEMPLATE_DIR ?= $(firstword $(wildcard /Applications/KiCad/KiCad.app/Contents/SharedSupport/template /usr/share/kicad/template))
 KICAD_3DMODEL_DIR ?= $(firstword $(wildcard /Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels /usr/share/kicad/3dmodels))
 RENDER_3D_VAR := $(if $(KICAD_3DMODEL_DIR),-D KICAD10_3DMODEL_DIR=$(KICAD_3DMODEL_DIR))
@@ -131,7 +131,7 @@ drc:
 	$(PYTHON) -c 'import json, sys; d = json.load(open(sys.argv[1])); v = len(d.get("violations", [])); u = len(d.get("unconnected_items", [])); p = len(d.get("schematic_parity", [])); print(f"DRC: violations={v}, unconnected={u}, parity={p}"); sys.exit(1 if (v or u or p) else 0)' "$$tmpcfg/drc.json"
 
 silk:
-	"$(KICAD_PYTHON)" $(SILK_SCRIPT) --inspect $(PCB)
+	"$(KICAD_PYTHON)" $(SILK_SCRIPT) --pcb $(PCB)
 
 check: erc drc silk
 
@@ -141,8 +141,8 @@ test:
 lint:
 	$(RUFF) check .
 	$(RUFF) format --check .
-	$(RUFF) check --target-version py39 $(BOARD)_pcb.py
-	$(RUFF) format --check $(BOARD)_pcb.py
+	$(RUFF) check --target-version py39 $(BOARD)_pcb.py panel_art/audit_m6_panel_art.py
+	$(RUFF) format --check $(BOARD)_pcb.py panel_art/audit_m6_panel_art.py
 
 images: $(IMAGE_FILES)
 
