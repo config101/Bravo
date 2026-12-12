@@ -50,3 +50,4 @@ A clean-sheet, JLCPCB-ready 2-layer rebuild of the **Bravo M7** stack controller
 
 - **Hardware, JLCPCB Standard PCBA package & 3D renders:** [`M7-Rebuild/README.md`](M7-Rebuild/README.md)
 - **Firmware BSP (`bravo_m7`), `BravoM7.h` library & 10 ported Bravo sketches:** [`M7-Rebuild/software/README.md`](M7-Rebuild/software/README.md)
+- **Underside LiPo battery feasibility & JLCPCB/LCSC cost research:** [`docs/research/m7-underside-lipo-battery.md`](docs/research/m7-underside-lipo-battery.md)

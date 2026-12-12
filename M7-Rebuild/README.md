@@ -80,3 +80,11 @@ make -C M7-Rebuild lint         # Run ruff check & format verification
 ```
 
 For firmware, BSP (`bravo_m7`), `BravoM7.h`, and the 10 ported Bravo test sketches, see [`software/README.md`](software/README.md).
+
+---
+
+## Design Research
+
+- [`../docs/research/m7-underside-lipo-battery.md`](../docs/research/m7-underside-lipo-battery.md) — Underside 1S LiPo battery feasibility, power/runtime budget, architecture tradeoffs (`BQ25606` + `TPS61023` vs. `BQ25895`), and live JLCPCB/LCSC per-board cost estimate.
+- [`../docs/research/m7-lcsc-cpl-rotations.md`](../docs/research/m7-lcsc-cpl-rotations.md) — Verified JLCPCB/EasyEDA Pin-1 rotations and local centroid offsets for M7 SMT parts.
+- [`../docs/research/py32f071-hal-mcp23s17-boot.md`](../docs/research/py32f071-hal-mcp23s17-boot.md) — PY32F071 HAL, `MCP23S17` `SPI2` expander, and USB-HID ROM ISP boot reference.
