@@ -10675,7 +10675,7 @@
     (property "Value" "STACK PWR"
       (at 146.05 220.98 0)
       (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal"
       (at 146.05 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
@@ -10690,7 +10690,7 @@
     (property "Silkscreen" "STACK PWR"
       (at 146.05 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Fit shunt to power Bravo stack from M7 USB-C/VIN; remove shunt to isolate M7 when M4 FTDI USB is also plugged in"
+    (property "Notes" "Top-edge right-angle jumper; fit shunt to power Bravo stack from M7 USB-C/VIN, remove shunt to isolate M7 when M4 FTDI USB is also plugged in"
       (at 146.05 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "j3_stack_pwr"

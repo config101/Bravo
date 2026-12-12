@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "bravo_m7.py")
-    (date "12/11/2026 04:17 PM")
+    (date "12/13/2026 07:32 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -1640,18 +1640,18 @@
       (ref "J3")
       (value "STACK PWR")
       (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal")
       (fields
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "STACK PWR")
         (field
-          (name "Notes") "Fit shunt to power Bravo stack from M7 USB-C/VIN; remove shunt to isolate M7 when M4 FTDI USB is also plugged in")
+          (name "Notes") "Top-edge right-angle jumper; fit shunt to power Bravo stack from M7 USB-C/VIN, remove shunt to isolate M7 when M4 FTDI USB is also plugged in")
         (field
           (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
         (field
-          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal")
         (field
           (name "Datasheet"))
         (field

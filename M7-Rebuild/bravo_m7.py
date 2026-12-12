@@ -717,13 +717,13 @@ def power_supply(
     c33 = c_0402_100n(ref="C33", tag="c33_5v_stack")
     p5v_stack & c33 & gnd
 
-    # J3 STACK PWR 2-pin jumper (+5V_LOCAL <-> +5V_STACK).
+    # J3 STACK PWR 2-pin right-angle jumper (+5V_LOCAL <-> +5V_STACK), top edge.
     j3 = Part(
         "Connector_Generic",
         "Conn_01x02",
         ref="J3",
         value="STACK PWR",
-        footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal",
         tag="j3_stack_pwr",
     )
     set_meta(
@@ -731,8 +731,8 @@ def power_supply(
         jlc_class="Manual THT",
         silkscreen="STACK PWR",
         notes=(
-            "Fit shunt to power Bravo stack from M7 USB-C/VIN; remove shunt to "
-            "isolate M7 when M4 FTDI USB is also plugged in"
+            "Top-edge right-angle jumper; fit shunt to power Bravo stack from M7 "
+            "USB-C/VIN, remove shunt to isolate M7 when M4 FTDI USB is also plugged in"
         ),
     )
     p5v_local += j3[1]

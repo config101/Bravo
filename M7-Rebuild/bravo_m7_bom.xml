@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/Bravo/M7-Rebuild/bravo_m7.py</source>
-    <date>12/11/2026 04:17 PM</date>
+    <date>12/13/2026 07:32 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -380,11 +380,11 @@
     </comp>
     <comp ref="J3">
       <value>"STACK PWR"</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal</footprint>
       <fields>
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "STACK PWR")
-        (field (name "Notes") "Fit shunt to power Bravo stack from M7 USB-C/VIN; remove shunt to isolate M7 when M4 FTDI USB is also plugged in")
+        (field (name "Notes") "Top-edge right-angle jumper; fit shunt to power Bravo stack from M7 USB-C/VIN, remove shunt to isolate M7 when M4 FTDI USB is also plugged in")
       </fields>
       <libsource lib="Connector_Generic" part=""Conn_01x02""/>
     </comp>
@@ -1164,7 +1164,6 @@
       <node ref="U11" pin="16"/>
       <node ref="R25" pin="2"/>
       <node ref="C3" pin="2"/>
-      <node ref="C19" pin="2"/>
       <node ref="C1" pin="2"/>
       <node ref="C9" pin="2"/>
       <node ref="U11" pin="17"/>
@@ -1183,7 +1182,6 @@
       <node ref="C36" pin="2"/>
       <node ref="TP3" pin="1"/>
       <node ref="J2" pin="A12"/>
-      <node ref="C14" pin="2"/>
       <node ref="Y2" pin="2"/>
       <node ref="U11" pin="10"/>
       <node ref="J2" pin="SH"/>
@@ -1199,8 +1197,9 @@
       <node ref="C5" pin="2"/>
       <node ref="U10" pin="15"/>
       <node ref="C27" pin="2"/>
-      <node ref="U7" pin="1"/>
+      <node ref="J1" pin="1"/>
       <node ref="H701" pin="1"/>
+      <node ref="U7" pin="1"/>
       <node ref="C24" pin="2"/>
       <node ref="C32" pin="2"/>
       <node ref="U6" pin="3"/>
@@ -1213,7 +1212,6 @@
       <node ref="C31" pin="2"/>
       <node ref="SW703" pin="1"/>
       <node ref="C17" pin="2"/>
-      <node ref="J1" pin="1"/>
       <node ref="U1" pin="31"/>
       <node ref="U10" pin="17"/>
       <node ref="U1" pin="65"/>
@@ -1227,14 +1225,16 @@
       <node ref="J4" pin="2"/>
       <node ref="C12" pin="2"/>
       <node ref="C13" pin="2"/>
+      <node ref="C14" pin="2"/>
       <node ref="U10" pin="10"/>
+      <node ref="C19" pin="2"/>
       <node ref="U9" pin="1"/>
     </net>
     <net code="10" name="MCU_RST">
       <node ref="U1" pin="7"/>
+      <node ref="C16" pin="1"/>
       <node ref="SW2" pin="2"/>
       <node ref="R13" pin="2"/>
-      <node ref="C16" pin="1"/>
     </net>
     <net code="11" name="BOOT0">
       <node ref="R4" pin="2"/>
@@ -1613,8 +1613,8 @@
     </net>
     <net code="100" name="MCU_DP_HUB">
       <node ref="U4" pin="8"/>
-      <node ref="R17" pin="1"/>
       <node ref="R1" pin="1"/>
+      <node ref="R17" pin="1"/>
       <node ref="D5" pin="2"/>
     </net>
     <net code="101" name="MCU_DM_HUB">
@@ -1715,8 +1715,8 @@
     </net>
     <net code="122" name="HSE_OUT">
       <node ref="C5" pin="1"/>
-      <node ref="Y1" pin="3"/>
       <node ref="U1" pin="6"/>
+      <node ref="Y1" pin="3"/>
     </net>
     <net code="123" name="PF8_BOOT0">
       <node ref="R4" pin="1"/>

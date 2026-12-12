@@ -162,6 +162,9 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "R3": (51.00, 12.00, 90.0, False),
         "U5": (45.00, 15.50, 0.0, False),
         "F1": (33.50, 12.00, 0.0, False),
+        # Top-Center: STACK PWR 1x2 Horizontal Jumper flush along Y=0, pins outward (-Y)
+        # Orientation A: Pin 1 (+5V_LOCAL) left, Pin 2 (+5V_STACK) right — mirrors U9 pinout
+        "J3": (58.50, 10.40, 90.0, False),
         # Top-Right: SWD 1x4 Horizontal Header flush along Y=0, pins outward (-Y)
         "J1": (113.50, 10.40, 90.0, False),
         # Power Muxes (U7: LDO_5V/VBUS_FUSED -> +5V_LOCAL, U9: +5V_LOCAL/+5V_STACK -> +5V)
@@ -171,8 +174,8 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "R21": (51.00, 20.50, 0.0, False),
         "R22": (51.00, 24.50, 0.0, False),
         "R23": (51.00, 28.50, 0.0, False),
-        "C33": (58.50, 8.50, 0.0, False),
-        "C32": (58.50, 13.50, 0.0, False),
+        "C32": (53.50, 16.00, 90.0, False),
+        "C33": (65.00, 14.00, 90.0, False),
         "U9": (58.50, 20.00, 0.0, False),
         "R24": (55.50, 26.50, 0.0, False),
         "R25": (60.50, 26.50, 0.0, False),
@@ -254,7 +257,6 @@ def _board_placements() -> dict[str, tuple[float, float, float, bool]]:
         "TP3": (35.00, 84.00, 0.0, False),
         "TP4": (52.00, 74.00, 0.0, False),
         "TP5": (21.00, 76.50, 0.0, False),
-        "J3": (29.50, 76.50, 90.0, False),
         "TP6": (110.00, 72.50, 0.0, False),
     }
 
@@ -3532,6 +3534,22 @@ def _annotate_silkscreen(
         1,
         "J1 SWD",
         target=(j1_cx, j1_py + 8.0),
+        height=0.85,
+        thickness=0.15,
+        max_distance=3.0,
+        rotations=(0.0,),
+    )
+
+    # J3 STACK PWR underside label on B.SilkS so it is readable from the bottom of the stack
+    j3_fp = footprints["J3"]
+    j3_cx = sum(pcbnew.ToMM(p.GetPosition().x) for p in j3_fp.Pads()) / 2.0
+    j3_py = pcbnew.ToMM(j3_fp.Pads()[0].GetPosition().y)
+    sa.place_board_label(
+        grid,
+        board,
+        1,
+        "J3 STACK PWR",
+        target=(j3_cx, j3_py + 3.5),
         height=0.85,
         thickness=0.15,
         max_distance=3.0,

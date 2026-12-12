@@ -45,7 +45,7 @@ These 5 through-hole connectors are intentionally excluded from `production/bom.
 | Ref | Value / Function | Footprint | Qty | Notes |
 | :--- | :--- | :--- | :---: | :--- |
 | `J1` | `SWD` (1×4 right-angle) | `PinHeader_1x04_P2.54mm_Horizontal` | 1 | Top edge, pins facing outward (`-Y`) for ST-Link / DAPLink |
-| `J3` | `STACK PWR` (1×2 jumper) | `PinHeader_1x02_P2.54mm_Vertical` | 1 | Connects `+5V_LOCAL` to `+5V_STACK` when powering stack from M7 |
+| `J3` | `STACK PWR` (1×2 right-angle) | `PinHeader_1x02_P2.54mm_Horizontal` | 1 | Top edge, pins facing outward (`-Y`); bridges `+5V_LOCAL` ↔ `+5V_STACK` without disassembling stack |
 | `J4` | `Barrel 7–12V` | `BarrelJack_Horizontal` | 1 | Standard `2.1 × 5.5 mm` center-positive DC barrel jack (top edge) |
 | `H701` | `LH` (2×20 stack header) | `PinHeader_2x20_P2.54mm_Vertical` | 1 | Left Bravo stack bus header (Pin 1 at `(6.35, 21.59) mm`) |
 | `H702` | `RH` (2×20 stack header) | `PinHeader_2x20_P2.54mm_Vertical` | 1 | Right Bravo stack bus header (Pin 1 at `(130.81, 21.59) mm`) |

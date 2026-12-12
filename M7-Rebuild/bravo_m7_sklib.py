@@ -84,7 +84,7 @@ bravo_m7 = SchLib(tool=SKIDL).add_parts(*[
             Pin(num='5',name='MODE',func=pin_types.INPUT,unit=1),
             Pin(num='6',name='VIN2',func=pin_types.PWRIN,unit=1),
             Pin(num='8',name='ST',func=pin_types.OPENCOLL,unit=1)], 'unit_defs':[] }),
-        Part(**{ 'name':'Conn_01x02', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Conn_01x02'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', 'keywords':'connector', 'description':'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', 'datasheet':'', 'pins':[
+        Part(**{ 'name':'Conn_01x02', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Conn_01x02'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal', 'keywords':'connector', 'description':'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', 'datasheet':'', 'pins':[
             Pin(num='1',name='Pin_1',func=pin_types.PASSIVE,unit=1),
             Pin(num='2',name='Pin_2',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] }),
         Part(**{ 'name':'Barrel_Jack_Switch', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Barrel_Jack_Switch'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Connector_BarrelJack:BarrelJack_Horizontal', 'keywords':'DC power barrel jack connector', 'description':'DC Barrel Jack with an internal switch', 'datasheet':'', 'pins':[
