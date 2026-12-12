@@ -34,6 +34,9 @@ for _p in (HERE, PCBNEW_SKILL_SCRIPTS, SILK_SKILL_SCRIPTS):
 import pcbnew_layout_template as tpl
 import power_trunk_check as ptc
 import silk_annotator as sa
+import silk_layout as sl
+
+SILK_LAYOUT_PATH = HERE / "silk_layout.json"
 
 BOARD_X0 = 0.0
 BOARD_Y0 = 0.0
@@ -3710,6 +3713,8 @@ def build_board(
     net_path: pathlib.Path,
     sch_path: pathlib.Path,
     out_path: pathlib.Path,
+    *,
+    regenerate_silk: bool = False,
 ) -> pathlib.Path:
     """Create, populate, route, pour, annotate, and save bravo_m7.kicad_pcb."""
     comps, nets = tpl.parse_netlist(net_path)
@@ -3754,7 +3759,10 @@ def build_board(
     print("Step 3/5: Verify power trunks...", flush=True)
     _verify_power_trunks(board, footprints)
     print("Step 4/5: Annotate silkscreen & fab notes...", flush=True)
-    _annotate_silkscreen(board, footprints, comps)
+    if SILK_LAYOUT_PATH.exists() and not regenerate_silk:
+        sl.apply_silk_layout_file(board, SILK_LAYOUT_PATH, add_fab_notes=True)
+    else:
+        _annotate_silkscreen(board, footprints, comps)
     print(
         "Step 5/5: Sync schematic parity, build connectivity & save PCB...", flush=True
     )
@@ -3774,8 +3782,18 @@ def main() -> None:
     parser.add_argument("--net", type=pathlib.Path, default=HERE / "bravo_m7.net")
     parser.add_argument("--sch", type=pathlib.Path, default=HERE / "bravo_m7.kicad_sch")
     parser.add_argument("--out", type=pathlib.Path, default=HERE / "bravo_m7.kicad_pcb")
+    parser.add_argument(
+        "--regenerate-silk",
+        action="store_true",
+        help="Ignore silk_layout.json and regenerate silkscreen procedurally.",
+    )
     args = parser.parse_args()
-    build_board(args.net, args.sch, args.out)
+    build_board(
+        args.net,
+        args.sch,
+        args.out,
+        regenerate_silk=args.regenerate_silk,
+    )
 
 
 if __name__ == "__main__":

@@ -138,9 +138,7 @@ drc:
 
 silk:
 	set -e; \
-	out=$$("$(KICAD_PYTHON)" $(SILK_SCRIPT) --inspect $(PCB) --no-fail); \
-	printf '%s\n' "$$out"; \
-	printf '%s\n' "$$out" | $(PYTHON) -c 'import re, sys; txt = sys.stdin.read(); allowed = {"H701", "H702"}; unl = re.findall(r"^\s*UNLABELED:\s+(\S+)", txt, re.M); bad_unl = [r for r in unl if r not in allowed]; metrics = ["Raw Values on Silk", "Text/shape overlaps", "Keepout/pad hits", "Out-of-bounds", "QR via/track hits", "Tether drift hits", "Split pair hits"]; bad = [f"{m}={int(mo.group(1))}" for m in metrics for mo in [re.search(rf"{re.escape(m)}:\s+(\d+)", txt)] if not mo or int(mo.group(1)) != 0]; sys.exit(0 if (not bad_unl and not bad) else f"Silkscreen check failed: unlabeled={bad_unl}, violations={bad}")'
+	"$(KICAD_PYTHON)" $(SILK_SCRIPT) --inspect $(PCB) --max-pair-split 12.0
 
 check: erc drc silk
 

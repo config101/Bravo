@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "coordinate_system": "board-local mm relative to origin=(0.0, 0.0)",
+  "board_origin_mm": [0.0, 0.0],
+  "board_size_mm": [139.7, 104.14],
+  "qr_rects": [
+    {"layer": "B.SilkS", "x0": 116.0, "y0": 76.0, "x1": 121.0, "y1": 81.0, "filled": true, "width": 0.15}
+  ],
+  "dots": [
+    {"layer": "F.SilkS", "x": 16.2, "y": 23.75, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 33.55, "y": 51.125, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 43.21, "y": 23.75, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 44.462, "y": 13.35, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 56.71, "y": 19.25, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 65.0, "y": 45.0, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 81.025, "y": 20.495, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 88.013, "y": 67.05, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 94.475, "y": 19.545, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 102.85, "y": 43.775, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 103.5, "y": 81.287, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 108.5, "y": 81.287, "radius": 0.25, "filled": true, "width": 0.15},
+    {"layer": "F.SilkS", "x": 113.5, "y": 81.287, "radius": 0.25, "filled": true, "width": 0.15}
+  ],
+  "segments": [],
+  "board_texts": [
+    {"layer": "B.SilkS", "text": "+5V", "x": 121.12, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "BRAVO M7 REV 1.0", "x": 70.0, "y": 82.5, "deg": 0.0, "height": 1.2, "thickness": 0.2},
+    {"layer": "B.SilkS", "text": "GND", "x": 113.5, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "J1 SWD", "x": 117.31, "y": 18.4, "deg": 0.0, "height": 0.85, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "J3 STACK PWR", "x": 59.77, "y": 13.9, "deg": 0.0, "height": 0.85, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "SWCLK", "x": 116.04, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "SWDIO", "x": 118.58, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "https://github.com/domesticmouse/Bravo", "x": 70.0, "y": 86.0, "deg": 0.0, "height": 1.0, "thickness": 0.18},
+    {"layer": "F.SilkS", "text": "#AI", "x": 3.197, "y": 62.23, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#AO", "x": 2.968, "y": 64.77, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#BI", "x": 3.14, "y": 67.31, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#BO", "x": 2.911, "y": 69.85, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#EO", "x": 2.949, "y": 49.53, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#HI", "x": 3.12, "y": 29.21, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#IC", "x": 3.14, "y": 41.91, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#RO", "x": 2.911, "y": 59.69, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "#RST", "x": 127.104, "y": 69.85, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "+5V", "x": 121.12, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "5V_S", "x": 12.53, "y": 21.59, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A0", "x": 136.304, "y": 21.59, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A1", "x": 136.304, "y": 24.13, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A2", "x": 136.304, "y": 26.67, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A3", "x": 136.304, "y": 29.21, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A4", "x": 136.304, "y": 31.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A5", "x": 136.304, "y": 34.29, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A6", "x": 136.304, "y": 36.83, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "A7", "x": 136.304, "y": 39.37, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD0", "x": 12.644, "y": 31.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD1", "x": 12.644, "y": 34.29, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD10", "x": 13.025, "y": 57.15, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD11", "x": 13.025, "y": 59.69, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD12", "x": 13.025, "y": 62.23, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD13", "x": 13.025, "y": 64.77, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD14", "x": 13.025, "y": 67.31, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD15", "x": 13.025, "y": 69.85, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD2", "x": 12.644, "y": 36.83, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD3", "x": 12.644, "y": 39.37, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD4", "x": 12.644, "y": 41.91, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD5", "x": 12.644, "y": 44.45, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD6", "x": 12.644, "y": 46.99, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD7", "x": 12.644, "y": 49.53, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD8", "x": 12.644, "y": 52.07, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ADD9", "x": 12.644, "y": 54.61, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B0", "x": 136.361, "y": 52.07, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B1", "x": 136.361, "y": 54.61, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B2", "x": 136.361, "y": 57.15, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B3", "x": 136.361, "y": 59.69, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B4", "x": 136.361, "y": 62.23, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B5", "x": 136.361, "y": 64.77, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B6", "x": 136.361, "y": 67.31, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "B7", "x": 136.361, "y": 69.85, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BRAVO M7 REV 1.0", "x": 70.0, "y": 71.0, "deg": 0.0, "height": 1.2, "thickness": 0.2},
+    {"layer": "F.SilkS", "text": "BUS0", "x": 127.009, "y": 21.59, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS1", "x": 127.009, "y": 24.13, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS2", "x": 127.009, "y": 26.67, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS3", "x": 127.009, "y": 29.21, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS4", "x": 127.009, "y": 31.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS5", "x": 127.009, "y": 34.29, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS6", "x": 127.009, "y": 36.83, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "BUS7", "x": 127.009, "y": 39.37, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "CEME", "x": 2.549, "y": 36.83, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "CI", "x": 3.54, "y": 31.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "CLK", "x": 127.466, "y": 62.23, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "CO", "x": 3.311, "y": 34.29, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "EC", "x": 3.368, "y": 44.45, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "ES", "x": 3.387, "y": 46.99, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "FLC", "x": 12.187, "y": 29.21, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "FLN", "x": 12.206, "y": 26.67, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "FLZ", "x": 12.168, "y": 24.13, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "GND", "x": 2.911, "y": 21.59, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "GND", "x": 113.5, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "HI", "x": 3.52, "y": 52.07, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "LED_NOE", "x": 126.0, "y": 46.99, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "MI", "x": 3.482, "y": 54.61, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 41.91, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 44.45, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 49.53, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 52.07, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 54.61, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 57.15, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 127.771, "y": 59.69, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 136.399, "y": 41.91, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 136.399, "y": 44.45, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 136.399, "y": 46.99, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "NC", "x": 136.399, "y": 49.53, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "RI", "x": 3.54, "y": 57.15, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "RX", "x": 127.809, "y": 64.77, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "SWCLK", "x": 116.04, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "SWDIO", "x": 118.58, "y": 14.8, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "TI", "x": 3.635, "y": 26.67, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "TO", "x": 3.406, "y": 24.13, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "TR", "x": 3.425, "y": 39.37, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "F.SilkS", "text": "TX", "x": 127.904, "y": 67.31, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+  ],
+  "footprints": {
+    "C1": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 79.5, "y": 65.2, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C2": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 66.5, "y": 30.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C3": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 59.5, "y": 63.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C4": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "18pF", "x": 55.25, "y": 43.5, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C5": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "18pF", "x": 55.25, "y": 47.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C9": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 89.5, "y": 62.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C11": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 94.0, "y": 62.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C12": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1uF", "x": 94.5, "y": 68.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C13": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10uF", "x": 18.5, "y": 25.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C14": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7uF", "x": 35.5, "y": 26.65, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C16": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 59.5, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C17": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1uF", "x": 72.5, "y": 30.5, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C19": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 37.5, "y": 9.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C20": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1uF", "x": 37.5, "y": 27.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C22": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1uF", "x": 37.5, "y": 22.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C24": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7uF", "x": 70.25, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C25": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 75.0, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C26": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7uF", "x": 79.25, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C27": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 84.0, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C28": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7uF", "x": 88.25, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C29": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 93.0, "y": 5.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C30": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 89.75, "y": 22.5, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C31": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 98.0, "y": 30.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C32": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1uF", "x": 51.5, "y": 16.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C33": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 65.0, "y": 17.25, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C34": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 103.0, "y": 35.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C35": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 42.0, "y": 56.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "C36": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100nF", "x": 75.0, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "D1": {
+      "ref": {"layer": "F.SilkS", "x": 15.826, "y": 18.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "1N4007", "x": 19.631, "y": 18.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "D2": {
+      "ref": {"layer": "F.SilkS", "x": 101.5, "y": 80.683, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "STAT", "x": 101.5, "y": 77.869, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "D3": {
+      "ref": {"layer": "F.SilkS", "x": 106.5, "y": 80.074, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "5V", "x": 106.5, "y": 77.869, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "D4": {
+      "ref": {"layer": "F.SilkS", "x": 111.5, "y": 80.455, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "3V3", "x": 111.5, "y": 77.869, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "D5": {
+      "ref": {"layer": "F.SilkS", "x": 83.25, "y": 37.06, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "BAT54C", "x": 83.25, "y": 33.369, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "F1": {
+      "ref": {"layer": "F.SilkS", "x": 30.25, "y": 13.776, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "500mA Hold", "x": 30.25, "y": 8.676, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "FB1": {
+      "ref": {"layer": "F.SilkS", "x": 54.064, "y": 61.25, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "600R@100MHz", "x": 55.936, "y": 61.25, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "H701": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "H701 LH", "x": 7.62, "y": 18.0, "deg": 0.0, "height": 1.0, "thickness": 0.18}]},
+    "H702": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "H702 RH", "x": 132.08, "y": 18.0, "deg": 0.0, "height": 1.0, "thickness": 0.18}]},
+    "J1": {
+      "ref": {"layer": "F.SilkS", "x": 110.7, "y": 10.95, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "SWD 5V!", "x": 110.7, "y": 4.15, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "J2": {
+      "ref": {"layer": "F.SilkS", "x": 41.555, "y": 9.3, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "USB-C", "x": 45.036, "y": 9.3, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "J3": {
+      "ref": {"layer": "F.SilkS", "x": 63.5, "y": 12.14, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "STACK PWR", "x": 63.5, "y": 7.364, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "J4": {
+      "ref": {"layer": "F.SilkS", "x": 16.25, "y": 14.1, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "7-12V VIN", "x": 16.2, "y": 4.7, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "R1": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1k5", "x": 90.0, "y": 34.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R2": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 39.5, "y": 14.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R3": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 49.5, "y": 12.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R4": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 41.5, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R9": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "2k2", "x": 101.5, "y": 85.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R12": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 107.0, "y": 85.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R13": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 55.0, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R14": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "2k", "x": 112.0, "y": 85.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R15": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100k", "x": 46.0, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R16": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "47R", "x": 86.0, "y": 39.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R17": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "47R", "x": 81.5, "y": 39.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R18": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "2k", "x": 97.5, "y": 74.9, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R19": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "5k1", "x": 103.5, "y": 73.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R20": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7R", "x": 101.5, "y": 62.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R21": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 51.0, "y": 19.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R22": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "3k3", "x": 51.0, "y": 23.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R23": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100k", "x": 51.0, "y": 27.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R24": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 55.5, "y": 25.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R25": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "3k3", "x": 60.5, "y": 25.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R26": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "100k", "x": 65.5, "y": 25.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R27": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1k", "x": 104.5, "y": 27.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R28": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "1k", "x": 104.5, "y": 31.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R29": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4.7R", "x": 69.5, "y": 11.35, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R30": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 108.5, "y": 60.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R31": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 42.0, "y": 63.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R32": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 46.0, "y": 63.5, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R33": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "330R", "x": 96.0, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R34": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "220R", "x": 89.5, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R35": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "220R", "x": 114.5, "y": 34.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R701": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "10k", "x": 70.5, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "R702": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "4k7", "x": 84.5, "y": 82.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
+    "SW2": {
+      "ref": {"layer": "F.SilkS", "x": 62.35, "y": 93.7, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "MCU RESET", "x": 62.35, "y": 101.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "SW3": {
+      "ref": {"layer": "F.SilkS", "x": 47.35, "y": 93.7, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "BOOT", "x": 47.35, "y": 101.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "SW701": {
+      "ref": {"layer": "F.SilkS", "x": 77.35, "y": 93.7, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "MANUAL CLK", "x": 77.35, "y": 101.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "SW703": {
+      "ref": {"layer": "F.SilkS", "x": 92.35, "y": 93.7, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "SYSTEM RESET", "x": 92.35, "y": 101.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP1": {
+      "ref": {"layer": "F.SilkS", "x": 19.107, "y": 81.25, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "VBUS", "x": 22.436, "y": 81.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP2": {
+      "ref": {"layer": "F.SilkS", "x": 25.479, "y": 86.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "LDO_5V", "x": 29.436, "y": 86.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP3": {
+      "ref": {"layer": "F.SilkS", "x": 33.431, "y": 81.25, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "GND", "x": 36.436, "y": 81.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP4": {
+      "ref": {"layer": "F.SilkS", "x": 50.164, "y": 71.25, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "VCCA", "x": 53.436, "y": 71.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP5": {
+      "ref": {"layer": "F.SilkS", "x": 18.29, "y": 73.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "+5V_STK", "x": 22.686, "y": 73.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "TP6": {
+      "ref": {"layer": "F.SilkS", "x": 108.431, "y": 69.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "+5V", "x": 111.436, "y": 69.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U1": {
+      "ref": {"layer": "F.SilkS", "x": 64.755, "y": 42.5, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "PY32F071R1xU6", "x": 71.15, "y": 42.5, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U2": {
+      "ref": {"layer": "F.SilkS", "x": 90.5, "y": 65.2, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "MIC5504-3.3YM5", "x": 90.5, "y": 70.95, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U3": {
+      "ref": {"layer": "F.SilkS", "x": 28.5, "y": 17.5, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "LDL1117S50R", "x": 28.5, "y": 26.95, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U4": {
+      "ref": {"layer": "F.SilkS", "x": 77.5, "y": 8.8, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "SL2.1A", "x": 77.5, "y": 21.35, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U5": {
+      "ref": {"layer": "F.SilkS", "x": 42.138, "y": 18.25, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "SRV05-4", "x": 46.4, "y": 18.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U6": {
+      "ref": {"layer": "F.SilkS", "x": 100.35, "y": 72.55, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "CJ431", "x": 102.05, "y": 67.3, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U7": {
+      "ref": {"layer": "F.SilkS", "x": 45.314, "y": 27.0, "deg": 90.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "TPS2116DRLR", "x": 47.186, "y": 27.0, "deg": 90.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U8": {
+      "ref": {"layer": "F.SilkS", "x": 98.0, "y": 18.85, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "CH340N", "x": 98.0, "y": 26.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U9": {
+      "ref": {"layer": "F.SilkS", "x": 56.517, "y": 22.25, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "TPS2116DRLR", "x": 62.15, "y": 22.25, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U10": {
+      "ref": {"layer": "F.SilkS", "x": 102.395, "y": 41.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "MCP23S17T-E/SS", "x": 109.781, "y": 41.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "U11": {
+      "ref": {"layer": "F.SilkS", "x": 23.395, "y": 39.75, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "MCP23S17T-E/SS", "x": 30.781, "y": 39.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "Y1": {
+      "ref": {"layer": "F.SilkS", "x": 58.6, "y": 44.0, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "24MHz", "x": 59.75, "y": 49.55, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    },
+    "Y2": {
+      "ref": {"layer": "F.SilkS", "x": 69.45, "y": 14.5, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+      "texts": [
+        {"layer": "F.SilkS", "text": "12MHz", "x": 68.5, "y": 19.95, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+      ]
+    }
+  }
+}

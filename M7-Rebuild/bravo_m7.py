@@ -1450,7 +1450,7 @@ def user_io_and_debug(
     set_meta(
         j1,
         jlc_class="Manual THT",
-        silkscreen="SWD 5V! 1:GND 2:CLK 3:DIO 4:5V",
+        silkscreen="SWD 5V!",
         notes="Recessed 5V SWD right-angle header; requires 5V-tolerant SWD probe",
     )
     gnd += j1[1]
@@ -1468,7 +1468,7 @@ def user_io_and_debug(
 
     # SW701: Manual Clock (active-HIGH to match Bravo sketches, 10k pull-down + 100nF).
     sw701 = sw_t(ref="SW701", value="MANUAL CLK", tag="sw701_mclk")
-    set_meta(sw701, silkscreen="M-CLK")
+    set_meta(sw701, silkscreen="MANUAL CLK")
     p5v & sw701 & manual_clk_net
 
     r701 = Part(
@@ -1493,7 +1493,7 @@ def user_io_and_debug(
 
     # SW703: Bravo System Reset (#RST active-LOW, 4.7k pull-up + 220R MCU guard).
     sw703 = sw_t(ref="SW703", value="SYS RST", tag="sw703_sys_rst")
-    set_meta(sw703, silkscreen="SYS RST")
+    set_meta(sw703, silkscreen="SYSTEM RESET")
     gnd & sw703 & sys_rst
 
     r702 = Part(
@@ -1562,7 +1562,7 @@ def user_io_and_debug(
 
     # SW2: MCU Reset (PY32 NRST) & SW3: PY32 BOOT0.
     sw2 = sw_t(ref="SW2", value="MCU RST", tag="sw2_rst")
-    set_meta(sw2, silkscreen="MCU RST")
+    set_meta(sw2, silkscreen="MCU RESET")
     gnd & sw2 & mcu_rst
 
     sw3 = sw_t(ref="SW3", value="BOOT", tag="sw3_boot")
